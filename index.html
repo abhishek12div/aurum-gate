@@ -138,10 +138,80 @@
     if (raw.indexOf('ENTRY GRANTED') === 0) return ['Gate open. Please go in now.', 'good'];
     if (raw.indexOf('revoked') >= 0) return ['This pass was cancelled by the owner. Please ask the owner for a new link.', 'bad'];
     if (raw.indexOf('expired') >= 0) return ['This pass has expired. Please ask the owner for a new link.', 'bad'];
-    if (raw.indexOf('already used') >= 0) return ['This pass has already been used. Please ask the owner for a new link.', 'bad'];
+    if (raw.indexOf('already used') >= 0) return ['This pass has already been used. It cannot be used again. Please ask the owner for a new link.', 'bad'];
     if (raw.indexOf('wrong gate') >= 0) return ['This pass is for a different gate. Please ask the owner to check it.', 'bad'];
     if (raw.indexOf('unknown plot') >= 0) return ['This pass is for a different plot. Please ask the owner to check it.', 'bad'];
     return ['The gate did not accept this pass. Please ask the owner for a new link.', 'bad'];
+  }
+
+  function isTerminalResult(raw) {
+    return raw.indexOf('ENTRY GRANTED') === 0 || raw.indexOf('DENIED') === 0;
+  }
+
+  function decodeResult(value) {
+    return new TextDecoder().decode(value).trim();
+  }
+
+  // Bluetooth notifications are not acknowledged. Bluefy and Chrome can
+  // miss every notification even though the gate granted entry and set the
+  // result characteristic. Therefore the phone also reads that same result
+  // characteristic repeatedly after the one token submission. READY and
+  // CHECKING are deliberately ignored: only a terminal grant/deny answers.
+  function watchGateResult(device, resultChar, timeoutMs) {
+    var startPolling = function () {};
+    var promise = new Promise(function (resolve) {
+      var settled = false;
+      var pollTimer = null;
+      var timeoutTimer = null;
+      var reading = false;
+
+      function finish(raw) {
+        if (settled) return;
+        settled = true;
+        if (pollTimer) clearInterval(pollTimer);
+        if (timeoutTimer) clearTimeout(timeoutTimer);
+        resultChar.oncharacteristicvaluechanged = null;
+        device.removeEventListener('gattserverdisconnected', onDisconnected);
+        resolve(raw || '');
+      }
+
+      function accept(raw) {
+        if (isTerminalResult(raw)) finish(raw);
+      }
+
+      function onDisconnected() {
+        // One last notification may already be queued in the browser.
+        // Give it a brief chance, then report an unconfirmed result rather
+        // than pretending the pass was not used.
+        setTimeout(function () { finish(''); }, 350);
+      }
+
+      resultChar.oncharacteristicvaluechanged = function (e) {
+        accept(decodeResult(e.target.value));
+      };
+      device.addEventListener('gattserverdisconnected', onDisconnected);
+
+      async function poll() {
+        if (settled || reading || !device.gatt.connected) return;
+        reading = true;
+        try {
+          accept(decodeResult(await resultChar.readValue()));
+        } catch (e) {
+          // A transient GATT error is not a gate decision. Keep polling
+          // until the timeout or a real disconnect.
+        } finally {
+          reading = false;
+        }
+      }
+
+      startPolling = function () {
+        if (settled || pollTimer) return;
+        poll();
+        pollTimer = setInterval(poll, 250);
+        timeoutTimer = setTimeout(function () { finish(''); }, timeoutMs);
+      };
+    });
+    return { promise: promise, startPolling: startPolling };
   }
 
   // After the gate grants entry, count the 10 open seconds down on screen
@@ -184,13 +254,16 @@
       var resultChar = await service.getCharacteristic(RES);
       var enc = new TextEncoder();
 
-      var answered = new Promise(function (resolve) {
-        resultChar.oncharacteristicvaluechanged = function (e) {
-          resolve(new TextDecoder().decode(e.target.value));
-        };
-        setTimeout(function () { resolve(''); }, 10000);
-      });
-      await resultChar.startNotifications();
+      // Subscribe before submitting the pass, but do not poll yet: reads
+      // must not compete with the token writes. Polling starts immediately
+      // after the single final END write below.
+      var resultWatch = watchGateResult(device, resultChar, 12000);
+      try {
+        await resultChar.startNotifications();
+      } catch (e) {
+        // Notifications are only one path. Result read-back polling below
+        // is the reliable path if subscription fails or is missed.
+      }
 
       await tokenChar.writeValue(enc.encode('END'));            // flush any stale half-pass
       // Sync the gate clock once so expiry is really checked (the gate
@@ -201,10 +274,12 @@
         await tokenChar.writeValue(enc.encode(token.slice(i, i + 20)));
       }
       await tokenChar.writeValue(enc.encode('END'));
+      say('Checking with the gate…');
+      resultWatch.startPolling();
 
-      var raw = await answered;
+      var raw = await resultWatch.promise;
       if (!raw) {
-        say('The gate did not answer. Please stand within one metre of the gate board and tap Open Gate again.', 'bad');
+        say('The gate did not confirm the result. If the gate light is on, please go in now. Your pass may already have been used, so please ask the owner before trying again.', 'bad');
       } else if (raw.indexOf('ENTRY GRANTED') === 0) {
         startCountdown();
       } else {
