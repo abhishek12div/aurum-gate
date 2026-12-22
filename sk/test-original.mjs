@@ -1,0 +1,13 @@
+import fs from 'node:fs';import assert from 'node:assert';
+const s=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const orig=fs.readFileSync(process.env.HOME+'/workspace/ts-spaces/silver-kites-app-prototype/index.html','utf8');
+let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name)};
+t('original GUI markers',()=>{for(const x of ['Marcellus','Manrope','--gold:#c9a45c','class="bottomnav public-only"','class="bottomnav owner-only"','Land, composed','site-lake-plots.jpg'])assert(s.includes(x),x)});
+t('diff small vs original',()=>assert(Math.abs(s.length-orig.length)<3000));
+t('public first owner login',()=>{assert(s.includes('owner-link-ready'));assert(s.includes('Explore Silver Kites, then tap Owner login'));assert(!s.includes('\nenterOwnerAccess();'))});
+t('aurum platform modules',()=>{for(const x of ['Aurum Gate Platform','Visitor pass','Family / Friends','Guard','Estate Admin','Demo today','Pilot needs'])assert(s.includes(x),x)});
+t('secret safety',()=>{assert(s.includes('GATE_KEY_FINGERPRINT="aa0a352a"'));assert(s.includes('fingerprint===GATE_KEY_FINGERPRINT'));assert(s.includes('$("#ownerSeed").value=""'));assert(!/localStorage[^\n]*(seed|secret|ownerKey)/i.test(s))});
+t('visitor gate preserved',()=>{assert(s.includes('https://abhishek12div.github.io/aurum-gate/#pass='));assert(s.includes('Send to Visitor on WhatsApp'))});
+t('setup sk link',()=>assert(s.includes('https://abhishek12div.github.io/aurum-gate/sk/')));
+t('assets exist',()=>{for(const f of ['site-lake-plots.jpg','site-avenue.jpg','site-lake-tower.jpg','nearby-map.png','nacl.min.js','qrcode.min.js','hatch-maps.css','hatch-maps.js','map_helpers.js'])assert(fs.existsSync(new URL('./assets/'+f,import.meta.url)),f)});
+console.log(n+'/'+n+' passed');
