@@ -1,688 +1,304 @@
 <!doctype html>
-<html lang="en" data-mode="public">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Silver Kites</title>
-<script>
-/* First-paint routing only. No libraries, images or fonts are loaded.
-   GitHub Pages preserves the fragment. A visitor pass opens the gate
-   card directly; an owner link opens the public Silver Kites page first,
-   then Owner login enters the owner area. No blank wait. */
-(function(){var h=location.hash||"";document.documentElement.dataset.mode=
- /(?:^|[#&])pass=/.test(h)?"visitor":/(?:^|[#&])setup(?:=|&|$)/.test(h)?"setup":"public";})();
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Gate — Visitor Pass</title>
 <style>
-*{box-sizing:border-box}html{background:#07140f}body{margin:0;min-height:100vh;padding:22px 18px 118px;
-font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5ecd7;
-background:radial-gradient(120% 90% at 50% 0%,#173528 0%,#0b1f17 55%,#07140f 100%)}
-main{max-width:460px;margin:auto}.brand{text-align:center;margin:4px 0 22px}
-.mark{letter-spacing:.34em;color:#c9a44c;font-size:14px;margin:0 0 7px}
-h1{font-family:Georgia,serif;font-size:36px;line-height:1.08;margin:0;color:#e8c873;font-weight:600}
-.card{background:linear-gradient(160deg,#173528,#0f271d);border:1px solid #c9a44c;border-radius:22px;
-padding:24px 22px;margin:0 0 18px;box-shadow:0 18px 42px rgba(0,0,0,.42)}
-.label{letter-spacing:.2em;color:#c9a44c;font-size:13px;font-weight:700;margin:0 0 10px}
-h2{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 12px;color:#fff}
-p{font-size:18px;line-height:1.55;color:#eadfc2}.small{font-size:15px;color:#cbbd93}
-.pill{display:inline-block;background:rgba(201,164,76,.16);border:1px solid rgba(201,164,76,.55);
-border-radius:999px;padding:8px 13px;font-weight:700;color:#f2dc9b;margin:4px 0 16px}
-button,.biglink{display:block;width:100%;border:0;border-radius:18px;padding:21px 18px;text-align:center;
-font:inherit;font-size:21px;font-weight:800;text-decoration:none;cursor:pointer;margin:14px 0}
-.gold{background:linear-gradient(180deg,#e8c873,#c9a44c);color:#0b1f17;box-shadow:0 12px 28px rgba(201,164,76,.3)}
-.green{background:#1f7a4d;color:#fff;box-shadow:0 12px 28px rgba(31,122,77,.32)}
-.ghost{background:transparent;color:#f5ecd7;border:1px solid rgba(245,236,215,.45);font-size:17px;padding:16px}
-button:disabled{opacity:.45;box-shadow:none}.hidden{display:none!important}
-input,select{width:100%;border-radius:14px;border:1px solid #6b5d35;background:#081a12;color:#f5ecd7;padding:16px;font:inherit;font-size:18px;margin:6px 0 14px}label{display:block;font-weight:800;color:#f2dc9b;margin-top:14px}textarea{width:100%;min-height:112px;border-radius:14px;border:1px solid #6b5d35;background:#081a12;
-color:#f5ecd7;padding:14px;font:inherit;font-size:16px;line-height:1.45}
-.status{font-size:19px;line-height:1.5;text-align:center;min-height:30px}.good{color:#9be29b;font-weight:800}
-.bad{color:#ffb09d}.steps{display:grid;gap:13px;margin:18px 0}.step{display:flex;gap:13px;align-items:flex-start}
-.n{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#c9a44c;color:#0b1f17;
-display:flex;align-items:center;justify-content:center;font-weight:900}.step p{margin:3px 0}
-details{margin-top:18px}summary{font-size:17px;font-weight:700;color:#e8c873;cursor:pointer;padding:8px 0}
-html[data-mode="public"] #ownerView,html[data-mode="public"] #visitorView,html[data-mode="public"] #loginView,
-html[data-mode="owner"] #publicView,html[data-mode="owner"] #visitorView,html[data-mode="owner"] #loginView,
-html[data-mode="login"] #publicView,html[data-mode="login"] #visitorView,html[data-mode="login"] #ownerView,
-html[data-mode="visitor"] #publicView,html[data-mode="visitor"] #ownerView,html[data-mode="visitor"] #loginView,
-html[data-mode="public"] #setupView,html[data-mode="owner"] #setupView,html[data-mode="login"] #setupView,
-html[data-mode="visitor"] #setupView,html[data-mode="setup"] #publicView,html[data-mode="setup"] #ownerView,
-html[data-mode="setup"] #loginView,html[data-mode="setup"] #visitorView{display:none}
-.hero{text-align:center;padding:34px 22px 28px}.hero h2{font-size:42px}.hero p{font-size:20px}
-.badge{display:inline-block;border:1px solid #c9a44c;border-radius:999px;padding:8px 14px;color:#f2dc9b;font-weight:800;margin:8px 0}
-.nav{position:fixed;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 24px));bottom:12px;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#0b1f17;
-border:1px solid rgba(201,164,76,.65);border-radius:18px;padding:8px;margin-top:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.nav button{margin:0;padding:13px 2px;border-radius:12px;background:transparent;color:#eadfc2;font-size:15px}
-.nav button.active{background:#c9a44c;color:#0b1f17}.nav button.ownerNav{color:#e8c873}
-.nav button.ownerNav.active{color:#0b1f17}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.stat{background:rgba(255,255,255,.05);
-border:1px solid rgba(201,164,76,.4);border-radius:16px;padding:16px}.stat b{display:block;font-family:Georgia,serif;
-font-size:30px;color:#e8c873}.stat span{color:#eadfc2}
-.page{display:none}.page.active{display:block}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.tabs button{margin:0;padding:15px 8px;font-size:18px;background:transparent;color:#eadfc2;border:1px solid rgba(201,164,76,.55)}
-.tabs button.active{background:#c9a44c;color:#0b1f17}
-.ownerReady{background:rgba(201,164,76,.16);border:1px solid #c9a44c;border-radius:16px;padding:16px;margin:16px 0}
-.heroArt{height:150px;border-radius:18px;margin:18px 0;position:relative;overflow:hidden;border:1px solid rgba(232,200,115,.55);
-background:linear-gradient(180deg,#f2dc9b 0%,#c9a44c 28%,#58785a 29%,#173528 72%,#0b1f17 100%)}
-.heroArt:before{content:"";position:absolute;left:50%;bottom:-20px;width:110px;height:190px;transform:translateX(-50%) perspective(120px) rotateX(58deg);
-background:linear-gradient(90deg,transparent 46%,#f5ecd7 47%,#f5ecd7 53%,transparent 54%),linear-gradient(180deg,#8a6d2f,#3d2f16);border-radius:50% 50% 0 0}
-.heroArt:after{content:"";position:absolute;inset:auto 0 0;height:72px;background:
-radial-gradient(circle at 12% 20%,#0b1f17 0 24px,transparent 25px),radial-gradient(circle at 88% 18%,#0b1f17 0 28px,transparent 29px),
-radial-gradient(circle at 28% 55%,#123524 0 20px,transparent 21px),radial-gradient(circle at 72% 58%,#123524 0 22px,transparent 23px)}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.feature{background:rgba(255,255,255,.05);
-border:1px solid rgba(201,164,76,.4);border-radius:16px;padding:16px;text-align:left}.feature b{color:#e8c873;display:block;font-size:18px;margin-bottom:6px}
-.feature span{color:#eadfc2;line-height:1.45}.route{display:flex;align-items:center;gap:10px;margin:16px 0;color:#eadfc2}
-.route i{flex:1;height:2px;background:linear-gradient(90deg,#c9a44c,#f2dc9b)}
-@media(max-width:380px){.hero h2{font-size:36px}.nav button{font-size:14px}}
-@media(max-width:380px){h1{font-size:32px}h2{font-size:27px}.card{padding:21px 18px}}
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; min-height: 100vh;
+         background: radial-gradient(120% 90% at 50% 0%, #173528 0%, #0b1f17 55%, #07140f 100%);
+         color: #f5ecd7; padding: 28px 20px 40px; }
+  main { max-width: 440px; margin: 0 auto; }
+  .brand { text-align: center; margin-bottom: 22px; }
+  .brand .mark { font-size: 15px; letter-spacing: .35em; color: #c9a44c; margin: 0 0 6px; }
+  h1 { font-size: 34px; margin: 0; font-family: Georgia, serif; font-weight: 600; color: #e8c873; }
+  .pass { background: linear-gradient(160deg, #173528, #0f271d); border: 1px solid #c9a44c;
+          border-radius: 20px; padding: 22px; margin-bottom: 18px;
+          box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .pass .label { font-size: 13px; letter-spacing: .22em; color: #c9a44c; margin: 0 0 8px; }
+  .pass .who { font-size: 28px; font-weight: 700; margin: 0 0 8px; color: #fff; }
+  .pass .meta { color: #d8c9a3; margin: 0; line-height: 1.6; font-size: 17px; }
+  .steps { background: rgba(245,236,215,.06); border: 1px solid rgba(201,164,76,.45);
+           border-radius: 20px; padding: 20px 22px; margin-bottom: 20px; }
+  .steps h2 { font-size: 19px; margin: 0 0 14px; color: #e8c873; }
+  .step { display: flex; gap: 14px; margin-bottom: 14px; }
+  .step:last-child { margin-bottom: 0; }
+  .step .n { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+             background: #c9a44c; color: #0b1f17; font-weight: 700; font-size: 18px;
+             display: flex; align-items: center; justify-content: center; }
+  .step p { margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: #eadfc2; }
+  button { width: 100%; padding: 26px; font-size: 27px; font-weight: 700;
+           background: linear-gradient(180deg, #e8c873, #c9a44c); color: #0b1f17;
+           border: 0; border-radius: 20px; cursor: pointer;
+           box-shadow: 0 14px 30px rgba(201,164,76,.35); }
+  button:disabled { opacity: .45; box-shadow: none; }
+  #status { font-size: 20px; line-height: 1.5; min-height: 60px; margin: 20px 0 0; text-align: center; }
+  #status.good { color: #9be29b; font-weight: 700; }
+  #status.bad { color: #ff9d8a; }
+  .note { color: #cbbd93; font-size: 15px; line-height: 1.6; margin-top: 16px; text-align: center; }
+  details { margin-top: 28px; color: #cbbd93; font-size: 15px; }
+  textarea { width: 100%; height: 90px; margin-top: 10px; border-radius: 12px;
+             border: 1px solid #554d33; background: #0f271d; color: #f5ecd7; padding: 12px; }
 </style>
 </head>
-<body><main>
-<header class="brand"><p class="mark">SILVER KITES</p><h1>Silver Kites</h1></header>
-
-<section id="publicView">
- <div class="card hero" id="heroCard">
-  <p class="label">JANGAMAKOTE CROSS · NORTH BENGALURU</p>
-  <h2>Land to build a life on.</h2>
-  <p>Premium plots near Devanahalli, in a green township made for families.</p>
-  <div id="ownerReadyBox" class="ownerReady hidden">
-   <p><strong>Welcome, Owner.</strong><br>Your owner link is ready. Tap Owner in the bar at the bottom to enter your owner area. No login form and no secret to paste.</p>
+<body>
+<main>
+  <div class="brand">
+    <p class="mark">SILVER KITES</p>
+    <h1>Aurum Gate</h1>
   </div>
-  <div class="heroArt" aria-hidden="true"></div>
-  <div class="badge">All plots sold · Next project list open</div>
-  <button class="gold" type="button" data-goto="plots">Explore the plots</button>
-  <button class="ghost" type="button" data-goto="visit">Book a visit</button>
- </div>
- <div class="card page active" id="page-about">
-  <p class="label">ABOUT</p><h2>Quiet land. Clear ownership.</h2>
-  <p>Silver Kites is a premium plotted township at Jangamakote Cross, near Devanahalli in North Bengaluru.</p>
-  <div class="stats">
-   <div class="stat"><b>1,500–3,000</b><span>sq ft plot sizes</span></div>
-   <div class="stat"><b>Sold out</b><span>current plots</span></div>
-   <div class="stat"><b>Next list</b><span>now open</span></div>
-   <div class="stat"><b>Owner app</b><span>plot + visitors</span></div>
-  </div>
-  <div class="features">
-   <div class="feature"><b>Green avenues</b><span>Tree-lined roads and open sky, made for slow evenings.</span></div>
-   <div class="feature"><b>Clear ownership</b><span>Registered plots with an owner app for plot and visitors.</span></div>
-   <div class="feature"><b>Visitor passes</b><span>Owner sends a signed pass on WhatsApp. No guard phone call.</span></div>
-   <div class="feature"><b>Gate checks itself</b><span>The gate verifies the pass offline and accepts it once.</span></div>
-  </div>
-  <p>Owners use this same app to see their plot and send visitor passes. The gate checks the signed pass by itself.</p>
- </div>
- <div class="card page" id="page-plots">
-  <p class="label">PLOTS</p><h2>All plots here are sold.</h2>
-  <p>The list for the next project is open. Plot sizes here were 1,500 to 3,000 square feet.</p>
-  <button class="gold" type="button" data-goto="visit">Join the next project list</button>
- </div>
- <div class="card page" id="page-nearby">
-  <p class="label">NEARBY</p><h2>Near Devanahalli.</h2>
-  <p>Silver Kites is at Jangamakote Cross, North Bengaluru, on the Devanahalli side of the city.</p>
-  <div class="route"><span>Silver Kites</span><i></i><span>Devanahalli</span></div>
-  <p class="small">Please check the live driving route before you travel. Road time changes with traffic.</p>
-  <a class="biglink ghost" href="https://www.google.com/maps/search/?api=1&query=Jangamakote+Cross+Devanahalli" rel="noopener">Open directions</a>
- </div>
- <div class="card page" id="page-visit">
-  <p class="label">VISIT</p><h2>Come and see the land.</h2>
-  <p>Book a visit, walk the avenues, and see the township with your own eyes.</p>
-  <p class="small">Owner? Tap <strong>Owner</strong> in the bottom bar. Your private owner link is your login.</p>
- </div>
- <nav class="nav" aria-label="Silver Kites">
-  <button type="button" data-goto="about" class="active">About</button>
-  <button type="button" data-goto="plots">Plots</button>
-  <button type="button" data-goto="nearby">Nearby</button>
-  <button type="button" data-goto="visit">Visit</button>
-  <button type="button" id="ownerNavBtn" class="ownerNav">Owner</button>
- </nav>
-</section>
 
-<section id="loginView" class="card">
- <p class="label">OWNER LOGIN</p>
- <h2>Open your owner area</h2>
- <p>Your private owner link is your login. There is no plot-number login and no secret to paste.</p>
- <p>If you opened Silver Kites without your private link, paste the whole WhatsApp message we sent you:</p>
- <textarea id="loginPaste" placeholder="Paste the whole private owner-link message"></textarea>
- <button id="loginBtn" class="gold" type="button">Enter owner area</button>
- <p id="loginStatus" class="status"></p>
- <button id="loginBackBtn" class="ghost" type="button">Back to Silver Kites</button>
-</section>
+  <section class="pass" id="passCard" hidden>
+    <p class="label">VISITOR PASS</p>
+    <p class="who" id="passWho"></p>
+    <p class="meta" id="passMeta"></p>
+  </section>
 
-<section id="setupView" class="card">
- <p class="label">PRIVATE OWNER SETUP</p>
- <h2>Make the one app link</h2>
- <p class="small">For the person preparing the Owner link only. Restore the owner secret once here, create signed passes, and send the finished app link. The secret is used only in this tab, is never stored, and is never inside the link. The Owner never sees this page or the secret.</p>
- <label for="setupVisitor">Visitor name on every pass</label>
- <input id="setupVisitor" type="text" maxlength="40" autocomplete="off" placeholder="Visitor name">
- <label for="setupCount">One-time passes</label>
- <select id="setupCount"><option value="3">3 passes</option><option value="7" selected>7 passes</option><option value="14">14 passes</option></select>
- <label for="setupDays">Valid for</label>
- <select id="setupDays"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select>
- <label for="setupWhatsApp">Visitor WhatsApp number (optional)</label>
- <input id="setupWhatsApp" type="tel" inputmode="tel" autocomplete="off" placeholder="Country code first, or leave blank">
- <label for="setupSecret">Owner secret backup</label>
- <input id="setupSecret" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the 64-character secret backup">
- <p class="small">Plot 247 · Main Gate. If the secret does not match this gate, no link is made.</p>
- <button id="makeLinkBtn" class="gold" type="button">Create signed one app link</button>
- <p id="makeLinkStatus" class="status" role="status"></p>
- <div id="makeLinkOut" class="hidden">
-  <textarea id="makeLinkText" readonly aria-label="One app private link message"></textarea>
-  <a id="makeLinkCheck" class="biglink ghost" href="#" target="_blank" rel="noopener">Check this link opens</a>
-  <a id="makeLinkWhatsApp" class="biglink green" href="#" target="_blank" rel="noopener">Send private link on WhatsApp</a>
-  <button id="makeLinkCopy" class="ghost" type="button">Copy private-link message</button>
- </div>
- <button id="setupBackBtn" class="ghost" type="button">Back to Silver Kites</button>
-</section>
+  <section class="steps">
+    <h2>How to open the gate</h2>
+    <div class="step"><div class="n">1</div>
+      <p><strong>Stand close to the gate.</strong> Please stand within about one metre of the small gate board — roughly one arm's length away. If you are farther away, your phone may not find the gate.</p></div>
+    <div class="step"><div class="n">2</div>
+      <p><strong>Tap Open Gate once.</strong> Your phone will show a list. Please choose the gate called <strong>AGate</strong>. You do not need to type or copy anything.</p></div>
+    <div class="step"><div class="n">3</div>
+      <p><strong>Go in while the light is on.</strong> When the gate accepts your pass, the light stays on for 10 seconds. Please go in during those 10 seconds. After that, the gate locks again by itself.</p></div>
+  </section>
 
-<section id="ownerView" class="card" aria-live="polite">
- <p class="label">OWNER AREA</p>
- <h2 id="ownerTitle">Welcome, Owner</h2>
- <p id="ownerText">Checking your private passes… No login and no secret to paste.</p>
- <div class="tabs" role="tablist">
-  <button id="tabPlot" type="button">My Plot</button>
-  <button id="tabVisitors" type="button" class="active">Visitors</button>
- </div>
- <div id="myPlotBox" class="hidden">
-  <p><strong id="myPlotTitle">Your plot</strong></p>
-  <p id="myPlotText">Your plot is in Silver Kites, Jangamakote Cross, North Bengaluru. Use Visitors to let a guest in.</p>
-  <div class="ownerReady">
-   <p><strong>Show this to a colleague</strong></p>
-   <p>“Owner signs permission, gate verifies offline, pass works once.”</p>
-   <p class="small">1. Open this app. 2. Tap Owner. 3. Create visitor pass. 4. Send on WhatsApp. Visitor taps Open Gate at the gate.</p>
-  </div>
- </div>
- <div id="visitorsBox">
- <div class="pill" id="ownerLeft">Checking passes</div>
- <button id="createBtn" class="gold" type="button" disabled>Create visitor pass</button>
- <div id="createdBox" class="hidden">
-  <p id="createdText"></p>
-  <a id="whatsAppBtn" class="biglink green" href="#" target="_blank" rel="noopener">Send to Visitor on WhatsApp</a>
-  <button id="copyMsgBtn" class="ghost" type="button">WhatsApp didn't open? Copy message</button>
-  <button id="copyLinkBtn" class="ghost" type="button">Copy visitor link</button>
-  <button id="nextPassBtn" class="ghost" type="button" disabled>Send this pass first</button>
-  <button id="minBtn" class="ghost" type="button">Minimize — hide options</button>
-  <textarea id="msgBox" readonly aria-label="Visitor pass message"></textarea>
- </div>
- <button id="expandBtn" class="ghost hidden" type="button">Expand — show send options</button>
- <p class="small">Stay in this tab for the next pass. Do not reopen the original WhatsApp private link, or passes may appear again. Please do not forward your private link.</p>
- </div>
- <button id="ownerBackBtn" class="ghost" type="button">Back to Silver Kites public page</button>
- <details><summary>Link did not open correctly?</summary>
-  <p class="small">Paste the whole WhatsApp message here. Nothing is sent to a server.</p>
-  <textarea id="ownerPaste" placeholder="Paste the whole private-link message"></textarea>
-  <button id="ownerPasteBtn" class="gold" type="button">Open my private pass page</button>
- </details>
-</section>
+  <button id="openBtn" type="button">Open Gate</button>
+  <p id="status" role="status"></p>
+  <p class="note" id="help"></p>
+  <p class="note">This link is your pass, like a signed paper pass. Please do not forward it to anyone. Whoever opens it first can use it.</p>
 
-<section id="visitorView" class="card" aria-live="polite">
- <p class="label">VISITOR PASS</p>
- <h2 id="visitorTitle">Your gate pass</h2>
- <p id="visitorMeta">Checking this pass…</p>
- <div class="steps">
-  <div class="step"><span class="n">1</span><p><strong>Stand close to the gate</strong>, within about one metre of the small gate board.</p></div>
-  <div class="step"><span class="n">2</span><p><strong>Tap Open Gate once.</strong> Choose <strong>AGate</strong> from the list.</p></div>
-  <div class="step"><span class="n">3</span><p><strong>Go in while the light is on.</strong> The gate stays open for 10 seconds.</p></div>
- </div>
- <button id="openBtn" class="gold" type="button" disabled>Open Gate</button>
- <p id="gateStatus" class="status" role="status"></p>
- <p id="gateHelp" class="small"></p>
- <p class="small">This link is your pass. Please do not forward it. Whoever opens it first can use it.</p>
- <details><summary>Were you sent a private pass link?</summary>
-  <textarea id="visitorPaste" placeholder="Paste the whole WhatsApp message"></textarea>
-  <button id="visitorPasteBtn" class="gold" type="button">Open the correct page</button>
- </details>
-</section>
-
+  <details>
+    <summary>No pass in this link? Paste a pass instead</summary>
+    <textarea id="pasteBox" placeholder="Paste the visitor pass here"></textarea>
+  </details>
 </main>
 <script>
-"use strict";
-/*PURE-START*/
-var GATE_PUBLIC_KEY="aa0a352ae184e36bef9c9d63670c1bade41fedda7a4ae9853378cb63ada07a15";
-var OWNER_GATES=["Main Gate","Lake Gate","Clubhouse Gate"];
-function bytesToHex(b){var o="";for(var i=0;i<b.length;i++)o+=("0"+b[i].toString(16)).slice(-2);return o}
-function hexToBytes(hex){var b=new Uint8Array(hex.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(hex.substr(i*2,2),16);return b}
-function b64urlFromBytes(bytes){var bin="";for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function bytesFromB64url(text){if(!/^[A-Za-z0-9_-]+$/.test(text))return null;var b64=text.replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";try{var bin=atob(b64),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}catch(e){return null}}
-function parseToken(token){
- if(typeof token!=="string")return null;var dot=token.lastIndexOf(".");if(dot<1)return null;
- var payload=token.slice(0,dot),sig=token.slice(dot+1).toLowerCase();
- if(!/^[0-9a-f]{128}$/.test(sig))return null;var f=payload.split("|");
- var m=f.length===6?/^Plot(\d{1,4})$/.exec(f[5]):null;if(!m||!f[0]||!f[1]||!/^[0-9a-f]{8}$/i.test(f[4]))return null;
- var expiry=parseInt(f[2],10),entries=parseInt(f[3],10);
- if(!expiry||String(expiry)!==f[2]||!entries||entries<1||String(entries)!==f[3])return null;
- return{name:f[0],gate:f[1],expiry:expiry,entries:entries,keyId:f[4].toLowerCase(),
-  plot:String(parseInt(m[1],10)),payload:payload,sig:sig,token:payload+"."+sig};
-}
-function parseOwnerBook(text,nowSec){
- var m=/(?:^|[#?&\s])(?:owner|dada)=([^&#\s]*)/.exec(text||"");if(!m)return null;
- var roleMatch=/(?:^|[#?&\s])role=(family|owner)\b/.exec(text||"");
- var parts=m[1].split("."),tokens=[],wa="",role=roleMatch?roleMatch[1]:"owner",dropped=0,expired=0,meta=null;
- var bookIdMatch=/(?:^|[#?&\s])book=([A-Za-z0-9._-]+)/.exec(text||""),bookId=bookIdMatch?bookIdMatch[1]:"";
- nowSec=nowSec||Math.floor(Date.now()/1000);
- function noteMeta(v){if(v&&!meta)meta={name:v.name,gate:v.gate,plot:v.plot}}
- if(parts[0]==="v2"&&parts.length>=8){
-  wa=/^\d{8,15}$/.test(parts[1])?parts[1]:"";role=parts[2]==="f"?"family":"owner";
-  var gate=OWNER_GATES[parseInt(parts[3],10)]||"",baseExpiry=parseInt(parts[4],36);
-  var plot=/^\d{1,4}$/.test(parts[5])?String(parseInt(parts[5],10)):"";
-  var nameBytes=bytesFromB64url(parts[6]),name="";
-  try{name=nameBytes?new TextDecoder().decode(nameBytes):""}catch(e){}
-  if(gate&&plot&&name&&name.indexOf("|")<0)meta={name:name,gate:gate,plot:plot};
-  if(!gate||!(baseExpiry>0)||!plot||!name||name.indexOf("|")>=0)dropped++;
-  else parts.slice(7).join(".").split("~").forEach(function(entry){
-   if(!entry)return;if(entry.length!==95){dropped++;return}
-   var offset=parseInt(entry.charAt(0),36),keyId=entry.slice(1,9),sigBytes=bytesFromB64url(entry.slice(9));
-   if(!(offset>=0&&offset<36)||!/^[0-9a-f]{8}$/i.test(keyId)||!sigBytes||sigBytes.length!==64){dropped++;return}
-   var token=name+"|"+gate+"|"+(baseExpiry+offset*86400)+"|1|"+keyId.toLowerCase()+"|Plot"+plot+"."+bytesToHex(sigBytes);
-   var v=parseToken(token);noteMeta(v);
-   if(v&&v.expiry>nowSec)tokens.push(v.token);else if(v){expired++;dropped++}else dropped++;
-  });
- }else if(parts[0]==="v1"&&parts.length>=3){
-  wa=/^\d{8,15}$/.test(parts[1])?parts[1]:"";
-  parts.slice(2).join(".").split("~").forEach(function(enc){
-   if(!enc)return;var token;try{token=decodeURIComponent(enc)}catch(e){dropped++;return}
-   var v=parseToken(token);noteMeta(v);
-   if(v&&v.expiry>nowSec)tokens.push(v.token);else if(v){expired++;dropped++}else dropped++;
-  });
- }else return{error:"broken",wa:"",tokens:[],role:role,dropped:1,expired:0,meta:null,bookId:bookId};
- tokens.sort(function(a,b){return parseToken(a).expiry-parseToken(b).expiry});
- if(tokens.length)noteMeta(parseToken(tokens[0]));
- return{error:tokens.length?"":(expired&&meta?"expired":"empty"),wa:wa,tokens:tokens,role:role,
-  dropped:dropped,expired:expired,meta:meta,bookId:bookId};
-}
-function bookFingerprint(tokens){
- var text=(tokens||[]).slice().sort().join("~"),h1=2166136261,h2=42424242;
- for(var i=0;i<text.length;i++){h1^=text.charCodeAt(i);h1=Math.imul(h1,16777619);
-  h2^=text.charCodeAt(i)+i;h2=Math.imul(h2,16777619)}
- return(h1>>>0).toString(36)+"-"+(h2>>>0).toString(36);
-}
-function bookIdentity(book){
- if(!book||!book.meta)return"";
- if(book.bookId)return book.bookId;
- return[book.role||"owner",book.meta.plot,book.meta.name,book.meta.gate,book.wa||"",
-  bookFingerprint(book.tokens)].join("|");
-}
-function pendingMatchesBook(pending,book){
- return !!(pending&&pending.token&&pending.bookId&&book&&pending.bookId===bookIdentity(book));
-}
-function ownerEntryState(book,checking){
- if(checking||book)return"owner";return"login";
-}
-function validateOwnerBook(text,nowSec){
- var book=parseOwnerBook(text,nowSec);
- if(!book)return{ok:false,reason:"not-found",book:null};
- if(book.error==="broken")return{ok:false,reason:"broken",book:book};
- if(!book.tokens.length)return{ok:false,reason:book.error==="expired"?"expired":"empty",book:book};
- var first=parseToken(book.tokens[0]);
- var uniform=book.tokens.every(function(t){var v=parseToken(t);return v&&v.name===first.name&&
-  v.plot===first.plot&&v.gate===first.gate&&v.entries===1});
- if(!uniform)return{ok:false,reason:"mixed",book:book};
- return{ok:true,reason:"",book:book};
-}
-function encodeEmptyOwnerBook(book){
- var meta=book&&book.meta?book.meta:{name:"Visitor",gate:"Main Gate",plot:"247"};
- var gateCode=Math.max(0,OWNER_GATES.indexOf(meta.gate));
- return"#owner=v2."+((book&&book.wa)||"-")+"."+(book&&book.role==="family"?"f":"o")+"."+gateCode+"."+
-  (Math.floor(Date.now()/1000)+86400).toString(36)+"."+meta.plot+"."+
-  b64urlFromBytes(new TextEncoder().encode(meta.name))+"."+
-  (book&&book.bookId?"&book="+encodeURIComponent(book.bookId):"");
-}
-function encodeOwnerBook(tokens,wa,role,bookId){
- var fields=tokens.map(parseToken),first=fields[0],gateCode=first?OWNER_GATES.indexOf(first.gate):-1;
- var compact=!!first&&gateCode>=0&&fields.every(function(v){return v&&v.name===first.name&&v.gate===first.gate&&
-  v.plot===first.plot&&v.entries===1&&(v.expiry-first.expiry)%86400===0&&
-  (v.expiry-first.expiry)/86400>=0&&(v.expiry-first.expiry)/86400<36});
- var suffix=(bookId?"&book="+encodeURIComponent(bookId):"");
- if(!compact)return"#owner=v1."+(wa||"-")+"."+tokens.map(encodeURIComponent).join("~")+(role==="family"?"&role=family":"")+suffix;
- var entries=fields.map(function(v){return((v.expiry-first.expiry)/86400).toString(36)+v.keyId+
-  b64urlFromBytes(hexToBytes(v.sig))}).join("~");
- return"#owner=v2."+(wa||"-")+"."+(role==="family"?"f":"o")+"."+gateCode+"."+first.expiry.toString(36)+
-  "."+first.plot+"."+b64urlFromBytes(new TextEncoder().encode(first.name))+"."+entries+suffix;
-}
-function extractFragment(text){
- var m=/(?:^|[#?&\s])((?:owner|dada|pass)=[^&#\s]*(?:&(?:book|role)=[^&#\s]*)?)/.exec(text||"");return m?"#"+m[1]:"";
-}
-function cleanSetupName(name){
- return String(name||"").replace(/[|\r\n]/g," ").trim().replace(/\s+/g," ").slice(0,40);
-}
-function setupPlan(name,count,days,wa,nowSec){
- name=cleanSetupName(name);count=parseInt(count,10);days=parseInt(days,10);
- wa=String(wa||"").replace(/[^\d]/g,"");nowSec=nowSec||Math.floor(Date.now()/1000);
- if(!name)return{ok:false,reason:"name"};
- if(!(count>=1&&count<=14))return{ok:false,reason:"count"};
- if(!(days>=1&&days<=30))return{ok:false,reason:"days"};
- if(wa&&!/^\d{8,15}$/.test(wa))return{ok:false,reason:"whatsapp"};
- return{ok:true,name:name,count:count,days:days,wa:wa,expiry:nowSec+days*86400,gate:"Main Gate",plot:"247"};
-}
-function setupPayload(plan,keyId){
- return plan.name+"|"+plan.gate+"|"+plan.expiry+"|1|"+keyId+"|Plot"+plan.plot;
-}
-function whatsappHref(text,number){
- return number?"https://wa.me/"+number+"?text="+encodeURIComponent(text):
-  "https://api.whatsapp.com/send?text="+encodeURIComponent(text);
-}
-function visitorLink(base,token){return base.split("#")[0]+"#pass="+encodeURIComponent(token)}
-function visitorMessage(base,token){
- var v=parseToken(token),when=new Date(v.expiry*1000).toLocaleString();
- return"Hello, here is your Silver Kites visitor pass for Plot "+v.plot+", "+v.gate+
- ". Stand within about 1 metre of the gate, open this link and tap Open Gate: "+visitorLink(base,token)+
- " Valid until "+when+". This pass works once, and the gate stays open for 10 seconds."+
- " On an iPhone, please open the link in the Bluefy browser. Please do not forward this pass."+
- " If the gate says this pass has already been used, please ask the Owner for a new link.";
-}
-function friendlyGateResult(raw){
- if(raw.indexOf("ENTRY GRANTED")===0)return["Gate open. Please go in now.","good"];
- if(raw.indexOf("already used")>=0)return["This pass has already been used. It cannot be used again. Please ask the owner for a new link.","bad"];
- if(raw.indexOf("expired")>=0)return["This pass has expired. Please ask the owner for a new link.","bad"];
- if(raw.indexOf("revoked")>=0)return["This pass was cancelled by the owner. Please ask the owner for a new link.","bad"];
- if(raw.indexOf("wrong gate")>=0)return["This pass is for a different gate. Please ask the owner to check it.","bad"];
- return["The gate did not accept this pass. Please ask the owner for a new link.","bad"];
-}
-/*PURE-END*/
+  var SVC = 'a1b2c3d4-0001-4000-8000-000000000001';
+  var TOK = 'a1b2c3d4-0002-4000-8000-000000000002';
+  var RES = 'a1b2c3d4-0003-4000-8000-000000000003';
 
-var $=function(id){return document.getElementById(id)};
-var baseUrl=location.href.split("#")[0].split("?")[0];
-var book=null,pendingToken="",bookChecking=false,initSeq=0,visitorUsable=false,nextArmed=false,passSent=false;
-function setMode(mode){document.documentElement.dataset.mode=mode;window.scrollTo(0,0)}
-function showPublicPage(name){
- document.querySelectorAll("#publicView .page").forEach(function(el){el.classList.toggle("active",el.id==="page-"+name)});
- document.querySelectorAll("#publicView .nav button[data-goto]").forEach(function(el){el.classList.toggle("active",el.dataset.goto===name)});
- $("heroCard").classList.toggle("hidden",name!=="about");
- var page=$("page-"+name);if(page&&name!=="about")page.scrollIntoView({behavior:"smooth",block:"start"});
-}
-document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){setMode("public");showPublicPage(el.dataset.goto);if(el.dataset.goto==="about")window.scrollTo(0,0)})});
-$("ownerNavBtn").addEventListener("click",function(){
- if(ownerEntryState(book,bookChecking)==="owner"){setMode("owner");renderOwner()}
- else setMode("login");
-});
-$("loginBackBtn").addEventListener("click",function(){setMode("public")});
-$("setupBackBtn").addEventListener("click",function(){try{history.replaceState(null,"",location.pathname)}catch(e){}setMode("public")});
-$("ownerBackBtn").addEventListener("click",function(){setMode("public")});
-$("tabPlot").addEventListener("click",function(){
- $("myPlotBox").classList.remove("hidden");$("visitorsBox").classList.add("hidden");
- $("tabPlot").classList.add("active");$("tabVisitors").classList.remove("active");});
-$("tabVisitors").addEventListener("click",function(){
- $("myPlotBox").classList.add("hidden");$("visitorsBox").classList.remove("hidden");
- $("tabVisitors").classList.add("active");$("tabPlot").classList.remove("active");});
-function copyText(text,box,statusEl){
- function done(){if(statusEl)statusEl.textContent="Copied. Paste it in WhatsApp."}
- function manual(){if(box){box.focus();box.select();try{if(document.execCommand("copy")){done();return}}catch(e){}}
-  if(statusEl)statusEl.textContent="Please long-press the text and tap Copy."}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,manual);else manual();
-}
-async function verifySignature(token){
- var v=parseToken(token);if(!v)return false;
- if(!window.crypto||!crypto.subtle||!crypto.subtle.importKey)return null; /* gate still verifies */
- try{
-  var key=await crypto.subtle.importKey("raw",hexToBytes(GATE_PUBLIC_KEY),{name:"Ed25519"},false,["verify"]);
-  return await crypto.subtle.verify({name:"Ed25519"},key,hexToBytes(v.sig),new TextEncoder().encode(v.payload));
- }catch(e){return null}
-}
-async function filterVerified(tokens){
- var out=[],dropped=0,unverified=0;
- for(var i=0;i<tokens.length;i++){var ok=await verifySignature(tokens[i]);
-  if(ok===false)dropped++;else{out.push(tokens[i]);if(ok===null)unverified++}}
- return{tokens:out,dropped:dropped,unverified:unverified};
-}
-function keepBookInAddress(){
- if(!book)return;
- var hash=book.tokens.length?encodeOwnerBook(book.tokens,book.wa,book.role,bookIdentity(book)):encodeEmptyOwnerBook(book);
- try{history.replaceState(null,"",location.pathname+hash)}catch(e){}
-}
-function renderOwner(){
- var role=book&&book.role==="family"?"Family / Friends":"Owner";
- var meta=book&&book.meta?book.meta:null;
- $("ownerTitle").textContent="Welcome, "+role+(meta?" · Plot "+meta.plot:"");
- $("myPlotTitle").textContent=meta?("Plot "+meta.plot+" · "+meta.gate):"Your plot";
- $("myPlotText").textContent=meta?("Plot "+meta.plot+" is in Silver Kites, Jangamakote Cross, North Bengaluru. Use Visitors to let a guest in at "+meta.gate+"."):
-  "Your plot is in Silver Kites, Jangamakote Cross, North Bengaluru. Use Visitors to let a guest in.";
- if(bookChecking){
-  $("ownerText").textContent="Checking your private passes… Please wait a moment. No login and no secret to paste.";
-  $("ownerLeft").textContent="Checking passes";$("createBtn").disabled=true;$("createBtn").textContent="Create visitor pass";return;
- }
- if(!book||book.error==="broken"){
-  $("ownerText").textContent="This private link could not be read. Nothing is broken on your phone, and no pass has been used. Please ask the person who sent it for a new private link.";
-  $("ownerLeft").textContent="No passes could be read";$("createBtn").disabled=true;return;
- }
- if(book.error==="expired"&&!book.tokens.length&&!pendingToken){
-  $("ownerText").textContent="These passes have finished. Please ask for a new private link. No pass has been used by opening this page.";
-  $("ownerLeft").textContent="These passes have finished";$("createBtn").disabled=true;return;
- }
- var n=book.tokens.length;
- $("ownerLeft").textContent=n===0?"No passes left in this private link":n===1?"1 pass left in this private link":n+" passes left in this private link";
- var prepared=meta?(" Passes in this private link are prepared for "+meta.name+". For another visitor, a new private link is needed."):"";
- $("ownerText").textContent=(n?"Two taps, that is all. Tap Create visitor pass, then Send to Visitor on WhatsApp. No login and no secret to paste.":
-  pendingToken?"Your created pass is ready below. After sending it, there are no passes left in this private link.":
-  "No passes are left. Please ask for a new private link.")+prepared+
-  (book.dropped&&n?" Some passes could not be read or have finished; the good passes are ready.":"");
- $("createBtn").disabled=!!pendingToken||n===0;
- $("createBtn").textContent=pendingToken?"Pass ready below":"Create visitor pass";
-}
-function showCreated(token){
- pendingToken=token;nextArmed=false;passSent=false;var v=parseToken(token),msg=visitorMessage(baseUrl,token);
- $("createdText").textContent="Pass ready for "+v.name+" · Plot "+v.plot+" · "+v.gate+" · valid until "+new Date(v.expiry*1000).toLocaleString()+".";
- $("msgBox").value=msg;$("whatsAppBtn").href=whatsappHref(msg,book?book.wa:"");
- $("createdBox").classList.remove("hidden");$("expandBtn").classList.add("hidden");
- try{sessionStorage.setItem("aurumPendingPass2",JSON.stringify({token:token,bookId:bookIdentity(book)}))}catch(e){}
- $("nextPassBtn").disabled=true;$("nextPassBtn").textContent="Send this pass first";
- renderOwner();
-}
-async function initOwner(text,enterNow){
- var seq=++initSeq;
- if(enterNow)setMode("owner");
- book=parseOwnerBook(text||location.hash+" "+location.search);
- if(book&&book.tokens.length)$("ownerReadyBox").classList.remove("hidden");
- bookChecking=!!(book&&book.tokens.length);
- renderOwner();
- if(book&&book.tokens.length){
-  var checked=await filterVerified(book.tokens);
-  if(seq!==initSeq)return;
-  book.dropped+=checked.dropped;book.tokens=checked.tokens;
-  if(!book.tokens.length)book.error=book.expired?"expired":"empty";
- }
- bookChecking=false;
- pendingToken="";
- try{
-  var saved=JSON.parse(sessionStorage.getItem("aurumPendingPass2")||"null");
-  if(pendingMatchesBook(saved,book))pendingToken=saved.token;
-  else sessionStorage.removeItem("aurumPendingPass2");
- }catch(e){}
- if(pendingToken&&book&&book.tokens.indexOf(pendingToken)>=0){
-  book.tokens=book.tokens.filter(function(t){return t!==pendingToken});
-  if(!book.tokens.length&&book.error==="")book.error="empty";
-  keepBookInAddress();
- }
- if(pendingToken&&(!parseToken(pendingToken)||parseToken(pendingToken).expiry<=Math.floor(Date.now()/1000))){
-  pendingToken="";try{sessionStorage.removeItem("aurumPendingPass2")}catch(e){}
- }
- renderOwner();if(pendingToken)showCreated(pendingToken);
- if(book&&(book.tokens.length||pendingToken))$("ownerReadyBox").classList.remove("hidden");
- else $("ownerReadyBox").classList.add("hidden");
-}
-function createNextPass(){
- if(bookChecking||!book||!book.tokens.length){renderOwner();return}
- var token=book.tokens.shift();keepBookInAddress();showCreated(token);
- $("createdBox").scrollIntoView({behavior:"smooth",block:"center"});
-}
-$("createBtn").addEventListener("click",function(){
- if(pendingToken){$("createdBox").classList.remove("hidden");$("expandBtn").classList.add("hidden");
-  $("createdBox").scrollIntoView({behavior:"smooth",block:"center"});return}
- createNextPass();
-});
-function markPassSent(){
- passSent=true;nextArmed=false;$("nextPassBtn").disabled=false;
- $("nextPassBtn").textContent=book&&book.tokens.length?"Sent it — create next pass":"Sent it — finish";
-}
-$("whatsAppBtn").addEventListener("click",markPassSent);
-$("nextPassBtn").addEventListener("click",function(){
- if(!passSent)return;
- if(book&&book.tokens.length&&!nextArmed){
-  nextArmed=true;$("nextPassBtn").textContent="Tap again to use one more pass";return;
- }
- pendingToken="";nextArmed=false;passSent=false;
- try{sessionStorage.removeItem("aurumPendingPass2")}catch(e){}
- if(!book||!book.tokens.length){
-  $("createdBox").classList.add("hidden");$("expandBtn").classList.add("hidden");renderOwner();
-  $("ownerLeft").scrollIntoView({behavior:"smooth",block:"center"});return;
- }
- createNextPass();
-});
-$("copyMsgBtn").addEventListener("click",function(){copyText($("msgBox").value,$("msgBox"),$("createdText"));markPassSent()});
-$("copyLinkBtn").addEventListener("click",function(){copyText(visitorLink(baseUrl,pendingToken),$("msgBox"),$("createdText"));markPassSent()});
-$("minBtn").addEventListener("click",function(){$("createdBox").classList.add("hidden");$("expandBtn").classList.remove("hidden")});
-$("expandBtn").addEventListener("click",function(){$("createdBox").classList.remove("hidden");$("expandBtn").classList.add("hidden")});
-function openPasted(text,statusEl){
- var frag=extractFragment(text);
- if(!frag){if(statusEl)statusEl.textContent="No private pass or visitor pass was found in that message. Please copy the whole WhatsApp message and paste it again.";return}
- try{history.replaceState(null,"",location.pathname+frag)}catch(e){location.hash=frag}
- if(frag.indexOf("#pass=")===0)initVisitor();else initOwner(frag,true);
- window.scrollTo(0,0);
-}
-$("ownerPasteBtn").addEventListener("click",function(){openPasted($("ownerPaste").value,null)});
-$("visitorPasteBtn").addEventListener("click",function(){openPasted($("visitorPaste").value,$("gateStatus"))});
-$("loginBtn").addEventListener("click",function(){openPasted($("loginPaste").value,$("loginStatus"))});
-function randomHex(bytes){
- var b=new Uint8Array(bytes);crypto.getRandomValues(b);return bytesToHex(b);
-}
-async function importOwnerSecret(seedHex){
- if(!window.crypto||!crypto.subtle||!crypto.getRandomValues)return null;
- var prefix=hexToBytes("302e020100300506032b657004220420"),seed=hexToBytes(seedHex);
- var pkcs8=new Uint8Array(prefix.length+seed.length);pkcs8.set(prefix);pkcs8.set(seed,prefix.length);
- try{
-  var key=await crypto.subtle.importKey("pkcs8",pkcs8,{name:"Ed25519"},true,["sign"]);
-  var jwk=await crypto.subtle.exportKey("jwk",key);
-  var pub=jwk&&jwk.x?bytesFromB64url(jwk.x):null;
-  if(!pub||bytesToHex(pub)!==GATE_PUBLIC_KEY)return{wrong:true};
-  return{key:key};
- }catch(e){return null}
-}
-$("makeLinkBtn").addEventListener("click",async function(){
- var status=$("makeLinkStatus"),secretInput=$("setupSecret");
- $("makeLinkOut").classList.add("hidden");status.textContent="";
- var plan=setupPlan($("setupVisitor").value,$("setupCount").value,$("setupDays").value,$("setupWhatsApp").value);
- if(!plan.ok){
-  status.textContent=plan.reason==="name"?"Please type the visitor name. Every pass in this link will carry that name.":
-   plan.reason==="whatsapp"?"That WhatsApp number does not look complete. Use country code first, or leave it blank and choose the visitor in WhatsApp.":
-   "Please check the number of passes and valid days.";
-  return;
- }
- var seed=secretInput.value.trim().toLowerCase().replace(/\s+/g,"");
- secretInput.value="";
- if(location.protocol!=="https:"||/(^|\.)muse\.ai$/i.test(location.hostname)){
-  seed="";status.textContent="For secret safety, create the link only on the published GitHub Silver Kites app link with #setup at the end. Nothing was created.";
-  return;
- }
- if(!/^[0-9a-f]{64}$/.test(seed)){
-  status.textContent="That does not look like the 64-character owner secret backup. Nothing was created.";
-  return;
- }
- status.textContent="Checking the owner secret and signing the passes in this tab…";
- var imported=await importOwnerSecret(seed);seed="";
- if(!imported){
-  status.textContent="This browser cannot sign with Ed25519 here. Please open this same setup page in current Chrome on your personal computer. Nothing was created.";
-  return;
- }
- if(imported.wrong){
-  status.textContent="That secret does not match the Plot 247 gate key aa0a352a. Nothing was created.";
-  return;
- }
- try{
-  var tokens=[],usedIds={};
-  for(var i=0;i<plan.count;i++){
-   var keyId;do{keyId=randomHex(4)}while(usedIds[keyId]);usedIds[keyId]=true;
-   var payload=setupPayload(plan,keyId);
-   var sig=await crypto.subtle.sign({name:"Ed25519"},imported.key,new TextEncoder().encode(payload));
-   tokens.push(payload+"."+bytesToHex(new Uint8Array(sig)));
+  var btn = document.getElementById('openBtn');
+  var statusEl = document.getElementById('status');
+  var helpEl = document.getElementById('help');
+  var pasteBox = document.getElementById('pasteBox');
+  var busy = false;
+  var countdownTimer = null;
+
+  function passFromLink() {
+    var q = new URLSearchParams(location.hash.slice(1));
+    return (q.get('pass') || '').trim();
   }
-  imported.key=null;imported=null;
-  var verified=await filterVerified(tokens);
-  if(verified.tokens.length!==tokens.length||verified.unverified)throw new Error("verify");
-  var bookId="book-"+randomHex(6);
-  var frag=encodeOwnerBook(tokens,plan.wa,"owner",bookId);
-  var roundTrip=parseOwnerBook(frag);
-  if(!roundTrip||roundTrip.tokens.length!==tokens.length||roundTrip.bookId!==bookId||
-     !roundTrip.meta||roundTrip.meta.name!==plan.name||roundTrip.meta.plot!==plan.plot)throw new Error("roundtrip");
-  var msg="This is your private Silver Kites app link. Please do not forward it to anyone. Open it, see Silver Kites, tap Owner, tap Create visitor pass, then tap Send to Visitor on WhatsApp. No login form and no secret to paste: "+baseUrl+frag;
-  $("makeLinkText").value=msg;$("makeLinkWhatsApp").href=whatsappHref(msg,"");$("makeLinkCheck").href=baseUrl+frag;
-  $("makeLinkOut").classList.remove("hidden");
-  status.textContent="Ready: "+plan.count+(plan.count===1?" signed pass":" signed passes")+" for "+plan.name+" · Plot "+plan.plot+" · "+plan.gate+", valid "+plan.days+" days. Check the link opens, tap Owner there, then send it. The secret is not in the link.";
- }catch(e){
-  status.textContent="The signed link could not be checked, so it was not made ready to send. Please try once more in current Chrome.";
- }
-});
-$("makeLinkCopy").addEventListener("click",function(){copyText($("makeLinkText").value,$("makeLinkText"),$("makeLinkStatus"))});
+  function currentPass() {
+    return passFromLink() || pasteBox.value.trim();
+  }
+  function say(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = kind || '';
+  }
 
-/* Visitor gate: proven Aurum visitor-page pattern, unchanged protocol. */
-var SVC="a1b2c3d4-0001-4000-8000-000000000001",TOK="a1b2c3d4-0002-4000-8000-000000000002",
- RES="a1b2c3d4-0003-4000-8000-000000000003",busy=false,countdownTimer=null,visitorToken="";
-function sayGate(text,kind){$("gateStatus").textContent=text;$("gateStatus").className="status "+(kind||"")}
-async function initVisitor(){
- setMode("visitor");
- var m=/(?:^|[#?&\s])pass=([^&#\s]+)/.exec(location.hash+" "+location.search),token="";
- if(m){try{token=decodeURIComponent(m[1])}catch(e){token=m[1]}}
- var v=parseToken(token);visitorToken=v?v.token:"";visitorUsable=false;$("openBtn").disabled=true;
- if(!v){$("visitorTitle").textContent="This pass link could not be read";
-  $("visitorMeta").textContent="No pass has been used. Please ask the owner for a new link. Do not log in anywhere.";
-  $("openBtn").disabled=true;return}
- $("visitorTitle").textContent="Pass for "+v.name;
- $("visitorMeta").textContent="Plot "+v.plot+" · "+v.gate+" · "+v.entries+(v.entries===1?" entry":" entries")+
-  " · Please use it before "+new Date(v.expiry*1000).toLocaleString()+".";
- var ok=await verifySignature(token);
- if(ok===false){visitorUsable=false;sayGate("This pass could not be checked. Please ask the owner for a new link.","bad");$("openBtn").disabled=true;return}
- if(v.expiry<=Math.floor(Date.now()/1000)){visitorUsable=false;$("openBtn").disabled=true;
-  sayGate("This pass has expired. Please ask the owner for a new link.","bad");return}
- if(!navigator.bluetooth){visitorUsable=false;$("openBtn").disabled=true;sayGate("This browser cannot open the gate.","bad");
-  $("gateHelp").textContent="On an iPhone, please open this same link in the Bluefy browser app. On an Android phone, please open this link in Chrome."}
- else{visitorUsable=true;$("openBtn").disabled=false}
-}
-function watchGateResult(device,resultChar,timeoutMs){
- var startPolling=function(){};
- var promise=new Promise(function(resolve){
-  var settled=false,pollTimer=null,timeoutTimer=null,reading=false;
-  function finish(raw){if(settled)return;settled=true;if(pollTimer)clearInterval(pollTimer);
-   if(timeoutTimer)clearTimeout(timeoutTimer);resultChar.oncharacteristicvaluechanged=null;
-   device.removeEventListener("gattserverdisconnected",onDisconnected);resolve(raw||"")}
-  function accept(raw){if(raw.indexOf("ENTRY GRANTED")===0||raw.indexOf("DENIED")===0)finish(raw)}
-  function onDisconnected(){setTimeout(function(){finish("")},350)}
-  resultChar.oncharacteristicvaluechanged=function(e){accept(new TextDecoder().decode(e.target.value).trim())};
-  device.addEventListener("gattserverdisconnected",onDisconnected);
-  async function poll(){if(settled||reading||!device.gatt.connected)return;reading=true;
-   try{accept(new TextDecoder().decode(await resultChar.readValue()).trim())}catch(e){}finally{reading=false}}
-  startPolling=function(){if(settled||pollTimer)return;poll();pollTimer=setInterval(poll,250);
-   timeoutTimer=setTimeout(function(){finish("")},timeoutMs)};
- });
- return{promise:promise,startPolling:startPolling};
-}
-function startCountdown(){
- var left=10;sayGate("Gate open. Please go in now. The gate locks again in 10 seconds.","good");
- if(countdownTimer)clearInterval(countdownTimer);
- countdownTimer=setInterval(function(){left--;if(left>0)sayGate("Gate open. Please go in now. The gate locks again in "+left+(left===1?" second.":" seconds."),"good");
-  else{clearInterval(countdownTimer);countdownTimer=null;sayGate("The gate has locked again. Thank you.","good")}},1000);
-}
-$("openBtn").addEventListener("click",async function(){
- if(busy||!visitorToken)return;busy=true;$("openBtn").disabled=true;var device=null;
- try{
-  sayGate("Please choose the gate from the list. It is called AGate. If you cannot see it, please move closer to the gate board.");
-  device=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]});
-  sayGate("Connecting to the gate…");var server=await device.gatt.connect();
-  var service=await server.getPrimaryService(SVC);
-  var tokenChar=await service.getCharacteristic(TOK),resultChar=await service.getCharacteristic(RES);
-  var enc=new TextEncoder(),watch=watchGateResult(device,resultChar,12000);
-  try{await resultChar.startNotifications()}catch(e){}
-  await tokenChar.writeValue(enc.encode("END"));
-  await tokenChar.writeValue(enc.encode("TIME "+Math.floor(Date.now()/1000)));
-  sayGate("Sending your pass…");
-  for(var i=0;i<visitorToken.length;i+=20)await tokenChar.writeValue(enc.encode(visitorToken.slice(i,i+20)));
-  await tokenChar.writeValue(enc.encode("END"));sayGate("Checking with the gate…");watch.startPolling();
-  var raw=await watch.promise;
-  if(!raw)sayGate("The gate did not confirm the result. If the gate light is on, please go in now. Your pass may already have been used, so please ask the owner before trying again.","bad");
-  else if(raw.indexOf("ENTRY GRANTED")===0)startCountdown();
-  else{var f=friendlyGateResult(raw);sayGate(f[0],f[1])}
- }catch(e){
-  sayGate(e&&e.name==="NotFoundError"?"No gate was chosen. Please stand within one metre of the gate board, tap Open Gate, and choose AGate from the list.":
-   "Could not reach the gate. Please check that Bluetooth is on, stand within one metre of the gate board, and try again.","bad");
- }finally{try{if(device&&device.gatt.connected)device.gatt.disconnect()}catch(e){}
-  busy=false;$("openBtn").disabled=!visitorUsable}
-});
-if(document.documentElement.dataset.mode==="visitor")initVisitor();
-else if(/(?:^|[#&])(?:owner|dada)=/.test(location.hash))initOwner();
+  // Show the visitor, in plain words, whose pass this link carries and
+  // until when it can be used. The token itself stays hidden.
+  function showPass() {
+    var token = currentPass();
+    var card = document.getElementById('passCard');
+    if (!token) { card.hidden = true; return; }
+    var payload = token.split('.')[0] || '';
+    var f = payload.split('|');
+    if (f.length < 5) { card.hidden = true; return; }
+    var expiry = new Date(Number(f[2]) * 1000);
+    document.getElementById('passWho').textContent = 'Pass for ' + f[0];
+    document.getElementById('passMeta').textContent =
+      (f[5] ? f[5] + ' · ' : '') + f[1] +
+      ' · ' + f[3] + (f[3] === '1' ? ' entry' : ' entries') +
+      ' · Please use it before ' + expiry.toLocaleString();
+    card.hidden = false;
+    if (expiry.getTime() < Date.now() && !busy) {
+      say('This pass has expired. Please ask the owner for a new link.', 'bad');
+    }
+  }
+  pasteBox.addEventListener('input', showPass);
+  showPass();
+
+  if (!navigator.bluetooth) {
+    // iPhone Safari has no Web Bluetooth. Say so plainly, with the way out.
+    btn.disabled = true;
+    say('This browser cannot open the gate.', 'bad');
+    helpEl.textContent =
+      'On an iPhone, please open this same link in the Bluefy browser app. ' +
+      'On an Android phone, please open this link in Chrome.';
+  } else if (!currentPass()) {
+    say('This link has no pass in it.', 'bad');
+    helpEl.textContent = 'Please ask the owner to send you a new link. You do not need to copy anything.';
+  }
+
+  function friendlyResult(raw) {
+    if (raw.indexOf('ENTRY GRANTED') === 0) return ['Gate open. Please go in now.', 'good'];
+    if (raw.indexOf('revoked') >= 0) return ['This pass was cancelled by the owner. Please ask the owner for a new link.', 'bad'];
+    if (raw.indexOf('expired') >= 0) return ['This pass has expired. Please ask the owner for a new link.', 'bad'];
+    if (raw.indexOf('already used') >= 0) return ['This pass has already been used. It cannot be used again. Please ask the owner for a new link.', 'bad'];
+    if (raw.indexOf('wrong gate') >= 0) return ['This pass is for a different gate. Please ask the owner to check it.', 'bad'];
+    if (raw.indexOf('unknown plot') >= 0) return ['This pass is for a different plot. Please ask the owner to check it.', 'bad'];
+    return ['The gate did not accept this pass. Please ask the owner for a new link.', 'bad'];
+  }
+
+  function isTerminalResult(raw) {
+    return raw.indexOf('ENTRY GRANTED') === 0 || raw.indexOf('DENIED') === 0;
+  }
+
+  function decodeResult(value) {
+    return new TextDecoder().decode(value).trim();
+  }
+
+  // Bluetooth notifications are not acknowledged. Bluefy and Chrome can
+  // miss every notification even though the gate granted entry and set the
+  // result characteristic. Therefore the phone also reads that same result
+  // characteristic repeatedly after the one token submission. READY and
+  // CHECKING are deliberately ignored: only a terminal grant/deny answers.
+  function watchGateResult(device, resultChar, timeoutMs) {
+    var startPolling = function () {};
+    var promise = new Promise(function (resolve) {
+      var settled = false;
+      var pollTimer = null;
+      var timeoutTimer = null;
+      var reading = false;
+
+      function finish(raw) {
+        if (settled) return;
+        settled = true;
+        if (pollTimer) clearInterval(pollTimer);
+        if (timeoutTimer) clearTimeout(timeoutTimer);
+        resultChar.oncharacteristicvaluechanged = null;
+        device.removeEventListener('gattserverdisconnected', onDisconnected);
+        resolve(raw || '');
+      }
+
+      function accept(raw) {
+        if (isTerminalResult(raw)) finish(raw);
+      }
+
+      function onDisconnected() {
+        // One last notification may already be queued in the browser.
+        // Give it a brief chance, then report an unconfirmed result rather
+        // than pretending the pass was not used.
+        setTimeout(function () { finish(''); }, 350);
+      }
+
+      resultChar.oncharacteristicvaluechanged = function (e) {
+        accept(decodeResult(e.target.value));
+      };
+      device.addEventListener('gattserverdisconnected', onDisconnected);
+
+      async function poll() {
+        if (settled || reading || !device.gatt.connected) return;
+        reading = true;
+        try {
+          accept(decodeResult(await resultChar.readValue()));
+        } catch (e) {
+          // A transient GATT error is not a gate decision. Keep polling
+          // until the timeout or a real disconnect.
+        } finally {
+          reading = false;
+        }
+      }
+
+      startPolling = function () {
+        if (settled || pollTimer) return;
+        poll();
+        pollTimer = setInterval(poll, 250);
+        timeoutTimer = setTimeout(function () { finish(''); }, timeoutMs);
+      };
+    });
+    return { promise: promise, startPolling: startPolling };
+  }
+
+  // After the gate grants entry, count the 10 open seconds down on screen
+  // so the visitor knows exactly how long she has to go in.
+  function startCountdown() {
+    var left = 10;
+    say('Gate open. Please go in now. The gate locks again in ' + left + ' seconds.', 'good');
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(function () {
+      left -= 1;
+      if (left > 0) {
+        say('Gate open. Please go in now. The gate locks again in ' + left +
+            (left === 1 ? ' second.' : ' seconds.'), 'good');
+      } else {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        say('The gate has locked again. Thank you.', 'good');
+      }
+    }, 1000);
+  }
+
+  btn.addEventListener('click', async function () {
+    if (busy) return;               // one tap at a time: a double tap must not burn the pass twice
+    var token = currentPass();
+    if (!token) {
+      say('This link has no pass in it. Please ask the owner to send you a new link.', 'bad');
+      return;
+    }
+    busy = true;
+    btn.disabled = true;
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    var device = null;
+    try {
+      say('Please choose the gate from the list. It is called AGate. If you cannot see it, please move closer to the gate board.');
+      device = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }] });
+      say('Connecting to the gate…');
+      var server = await device.gatt.connect();
+      var service = await server.getPrimaryService(SVC);
+      var tokenChar = await service.getCharacteristic(TOK);
+      var resultChar = await service.getCharacteristic(RES);
+      var enc = new TextEncoder();
+
+      // Subscribe before submitting the pass, but do not poll yet: reads
+      // must not compete with the token writes. Polling starts immediately
+      // after the single final END write below.
+      var resultWatch = watchGateResult(device, resultChar, 12000);
+      try {
+        await resultChar.startNotifications();
+      } catch (e) {
+        // Notifications are only one path. Result read-back polling below
+        // is the reliable path if subscription fails or is missed.
+      }
+
+      await tokenChar.writeValue(enc.encode('END'));            // flush any stale half-pass
+      // Sync the gate clock once so expiry is really checked (the gate
+      // ignores later phones trying to move its clock).
+      await tokenChar.writeValue(enc.encode('TIME ' + Math.floor(Date.now() / 1000)));
+      say('Sending your pass…');
+      for (var i = 0; i < token.length; i += 20) {
+        await tokenChar.writeValue(enc.encode(token.slice(i, i + 20)));
+      }
+      await tokenChar.writeValue(enc.encode('END'));
+      say('Checking with the gate…');
+      resultWatch.startPolling();
+
+      var raw = await resultWatch.promise;
+      if (!raw) {
+        say('The gate did not confirm the result. If the gate light is on, please go in now. Your pass may already have been used, so please ask the owner before trying again.', 'bad');
+      } else if (raw.indexOf('ENTRY GRANTED') === 0) {
+        startCountdown();
+      } else {
+        var friendly = friendlyResult(raw);
+        say(friendly[0], friendly[1]);
+      }
+    } catch (e) {
+      if (e && e.name === 'NotFoundError') {
+        say('No gate was chosen. Please stand within one metre of the gate board, tap Open Gate, and choose AGate from the list.', 'bad');
+      } else {
+        say('Could not reach the gate. Please check that Bluetooth is on, stand within one metre of the gate board, and try again.', 'bad');
+      }
+    } finally {
+      // Always disconnect, so the gate can advertise again for the next visitor.
+      try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
+      busy = false;
+      btn.disabled = false;
+    }
+  });
 </script>
-</body></html>
+</body>
+</html>
