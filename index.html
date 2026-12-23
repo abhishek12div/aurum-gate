@@ -38,6 +38,8 @@
   #status.bad { color: #ff9d8a; }
   .note { color: #cbbd93; font-size: 15px; line-height: 1.6; margin-top: 16px; text-align: center; }
   details { margin-top: 28px; color: #cbbd93; font-size: 15px; }
+  .preflight{border-color:#e8c873;background:rgba(201,164,76,.12)}
+  #reason{font-size:13px;letter-spacing:.08em;color:#cbbd93;text-align:center;margin:10px 0 0}
   textarea { width: 100%; height: 90px; margin-top: 10px; border-radius: 12px;
              border: 1px solid #554d33; background: #0f271d; color: #f5ecd7; padding: 12px; }
 </style>
@@ -65,7 +67,9 @@
       <p><strong>Go in while the light is on.</strong> When the gate accepts your pass, the light stays on for 10 seconds. Please go in during those 10 seconds. After that, the gate locks again by itself.</p></div>
   </section>
 
+  <section class="steps preflight" id="preflight" aria-live="polite"></section>
   <button id="openBtn" type="button">Open Gate</button>
+  <p id="reason" aria-label="Support reason code"></p>
   <p id="status" role="status"></p>
   <p class="note" id="help"></p>
   <p class="note">This link is your pass, like a signed paper pass. Please do not forward it to anyone. Whoever opens it first can use it.</p>
@@ -85,6 +89,11 @@
   var helpEl = document.getElementById('help');
   var pasteBox = document.getElementById('pasteBox');
   var busy = false;
+  var reasonEl = document.getElementById('reason');
+  var preflightEl = document.getElementById('preflight');
+  window.__aurumReasonLog = [];
+  function setReason(code){ document.body.dataset.reason=code||''; reasonEl.textContent=code?('Support code: '+code):''; if(code)window.__aurumReasonLog.push({code:code,at:new Date().toISOString()}); }
+  function preflight(title, items){ preflightEl.innerHTML='<h2>'+title+'</h2>'+items.map(function(x,i){return '<div class="step"><div class="n">'+(i+1)+'</div><p>'+x+'</p></div>'}).join(''); }
   var countdownTimer = null;
 
   function passFromLink() {
@@ -122,16 +131,41 @@
   pasteBox.addEventListener('input', showPass);
   showPass();
 
+  var ua = navigator.userAgent || '';
+  var isIPhone = /iPhone|iPad|iPod/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
   if (!navigator.bluetooth) {
-    // iPhone Safari has no Web Bluetooth. Say so plainly, with the way out.
     btn.disabled = true;
-    say('This browser cannot open the gate.', 'bad');
-    helpEl.textContent =
-      'On an iPhone, please open this same link in the Bluefy browser app. ' +
-      'On an Android phone, please open this link in Chrome.';
-  } else if (!currentPass()) {
+    if (isIPhone) {
+      setReason('IPHONE_SAFARI_NO_BLE');
+      say('iPhone Safari cannot connect to the gate by Bluetooth.', 'bad');
+      preflight('iPhone: two ways in', [
+        '<strong>Self-entry:</strong> open this same pass link in the <strong>Bluefy</strong> browser app, then tap Open Gate and choose <strong>AGate</strong>.',
+        '<strong>Guard fallback:</strong> show this screen to the guard. The guard can scan the QR/pass from the owner message and open the gate for you. You do not need to install the Silver Kites app.'
+      ]);
+      helpEl.textContent = 'This is a browser limit, not a gate failure. Your pass has not been used.';
+    } else {
+      setReason('BLE_OFF');
+      say('This browser cannot open the gate.', 'bad');
+      preflight('Before you tap Open Gate', ['Turn <strong>Bluetooth ON</strong>.','Open this link in <strong>Chrome</strong> on Android.','Show this screen to the guard for QR fallback if Bluetooth still does not work.']);
+      helpEl.textContent = 'Your pass has not been used.';
+    }
+  } else {
+    preflight(isAndroid ? 'Android Chrome: before you tap' : 'Before you tap Open Gate', [
+      'Turn <strong>Bluetooth ON</strong> and stand close to the gate.',
+      'Tap <strong>Open Gate</strong> once.',
+      'Choose <strong>AGate</strong> from the list.',
+      'If Chrome asks for Bluetooth permission, tap <strong>Allow</strong>.'
+    ]);
+    if (navigator.bluetooth.getAvailability) {
+      navigator.bluetooth.getAvailability().then(function(ok){
+        if (!ok) { setReason('BLE_OFF'); say('Bluetooth looks OFF. Please turn Bluetooth ON, then tap Open Gate.', 'bad'); }
+      }).catch(function(){});
+    }
+    if (!currentPass()) {
     say('This link has no pass in it.', 'bad');
     helpEl.textContent = 'Please ask the owner to send you a new link. You do not need to copy anything.';
+    }
   }
 
   function friendlyResult(raw) {
@@ -279,7 +313,7 @@
 
       var raw = await resultWatch.promise;
       if (!raw) {
-        say('The gate did not confirm the result. If the gate light is on, please go in now. Your pass may already have been used, so please ask the owner before trying again.', 'bad');
+        setReason('RESULT_UNKNOWN'); say('The gate did not confirm the result. If the gate light is on, please go in now. Your pass may already have been used, so please ask the owner before trying again.', 'bad');
       } else if (raw.indexOf('ENTRY GRANTED') === 0) {
         startCountdown();
       } else {
@@ -287,16 +321,25 @@
         say(friendly[0], friendly[1]);
       }
     } catch (e) {
-      if (e && e.name === 'NotFoundError') {
-        say('No gate was chosen. Please stand within one metre of the gate board, tap Open Gate, and choose AGate from the list.', 'bad');
+      var msg = String(e && e.message || '');
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError' || /permission|denied|not allowed/i.test(msg))) {
+        setReason('BLE_PERMISSION_DENIED');
+        say('Bluetooth permission was not allowed. Please tap Open Gate again and tap Allow. If Chrome does not ask, open Chrome site settings for this page, allow Bluetooth, then retry. Guard QR fallback is also available.', 'bad');
+      } else if (/bluetooth.*(off|disabled|unavailable)|adapter.*not available/i.test(msg)) {
+        setReason('BLE_OFF');
+        say('Bluetooth is OFF or unavailable. Please turn Bluetooth ON, then tap Open Gate and choose AGate.', 'bad');
+      } else if (e && e.name === 'NotFoundError') {
+        setReason('GATE_NOT_FOUND');
+        say('Gate not found or no gate was chosen. Please stand within one metre of the gate board, check Bluetooth is ON, tap Open Gate, and choose AGate from the list.', 'bad');
       } else {
-        say('Could not reach the gate. Please check that Bluetooth is on, stand within one metre of the gate board, and try again.', 'bad');
+        setReason('GATE_NOT_FOUND');
+        say('Could not reach the gate. Please check Bluetooth is ON, stand within one metre of the gate board, tap Open Gate, choose AGate, and allow permission if Chrome asks.', 'bad');
       }
     } finally {
       // Always disconnect, so the gate can advertise again for the next visitor.
       try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
       busy = false;
-      btn.disabled = false;
+      btn.disabled = !navigator.bluetooth;
     }
   });
 </script>
