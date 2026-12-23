@@ -1444,9 +1444,22 @@ html,body{overflow-x:clip}
 </style>
 <noscript><style>:is(#view-home,#view-about,#view-plots,#view-nearby-public) .rv{opacity:1!important;transform:none!important}.land-bar .land-open{width:46%}.scale-fill{width:var(--w)}.about-photo img{transform:none}</style></noscript>
 <style>
-body.private-owner .owner-access-card{display:block}
+body.private-owner #view-keys .owner-access-card.aurum-visitor-block{display:block!important}
 body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #ownerAccessSetup{display:none!important}
 /* sk1.4: no Owner login override; original solid-gold .loginbtn must show */
+/* sk1.5 candidate: Owner registration -> My Locks -> My Key */
+.mykey-flow{display:grid;gap:14px;margin-top:18px}
+.mykey-step{border:1px solid var(--line2);border-radius:20px;padding:20px;background:rgba(8,19,16,.34)}
+.mykey-step[hidden]{display:none!important}
+.mykey-step h4{font-family:"Marcellus",serif;font-weight:400;font-size:24px;margin:0 0 8px;color:var(--ink)}
+.mykey-step p{color:var(--muted);line-height:1.6;margin:0 0 14px}
+.mykey-step .btn{min-height:62px}
+.mykey-status{font-weight:800;color:var(--gold2);line-height:1.55;margin-top:14px}
+.mykey-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.mykey-stat{border:1px solid var(--line2);border-radius:16px;padding:16px;background:rgba(8,19,16,.4)}
+.mykey-stat b{display:block;font-size:28px;color:var(--ink)}
+.mykey-stat span{color:var(--muted);font-size:14px;font-weight:700}
+@media(max-width:640px){.mykey-stats{grid-template-columns:1fr}.mykey-step{padding:18px}}
 </style>
 </head>
 <body data-mode="public">
@@ -2373,28 +2386,28 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 </div>
 
 <!-- ================= KEYS & GATE (owner) ================= -->
-<div class="view" id="view-keys" data-aurum-tab="visitor">
+<div class="view" id="view-keys" data-aurum-tab="key">
   <section class="keys-wrap" style="margin-top:30px">
     <div class="keys-head">
-      <div class="eyebrow" id="keysPlotEyebrow">Plot 247 · Visitors</div>
-      <h2>Let your visitor in</h2>
-      <p>Send <b>one link</b>. Your visitor opens it at the gate and taps <b>Open Gate</b> — nothing to install, nothing to copy.</p>
+      <div class="eyebrow" id="keysPlotEyebrow">Plot 247 · My Locks &amp; Visitors</div>
+      <h2>Your key. Your people. Your permissions.</h2>
+      <p>Register as Owner, register your Main Gate lock, and Aurum issues <b>My Key</b> automatically. Visitor passes are secondary, for guests.</p>
       <p class="gate-plot-note" id="gatePlotNote" role="status">Plot 247 · live gate ready</p>
     </div>
 
     <div class="aurum-module" aria-label="Aurum Gate inside Silver Kites">
       <div class="aurum-module-head"><b>Aurum Gate Platform</b><span id="aurumModulePlot">Plot 247 · live gate</span></div>
-      <div class="aurum-tabs" role="tablist" aria-label="Choose Visitor pass or Key">
-        <button type="button" class="aurum-tab" role="tab" id="aurumTabVisitor" aria-selected="true" data-aurum-tab-btn="visitor">
-          <span class="tag">Works today</span><b>Visitor pass</b>
+      <div class="aurum-tabs" role="tablist" aria-label="Choose My Key or Visitor pass">
+        <button type="button" class="aurum-tab" role="tab" id="aurumTabKey" aria-selected="true" data-aurum-tab-btn="key">
+          <span class="tag">Owner</span><b>My Key</b>
+          <span class="def">Your own key for your registered Main Gate lock. Issued automatically after lock registration.</span>
+        </button>
+        <button type="button" class="aurum-tab" role="tab" id="aurumTabVisitor" aria-selected="false" data-aurum-tab-btn="visitor">
+          <span class="tag">Guests</span><b>Visitor pass</b>
           <span class="def">For a person who visits. Short time. One entry by default, then finished.</span>
         </button>
-        <button type="button" class="aurum-tab" role="tab" id="aurumTabKey" aria-selected="false" data-aurum-tab-btn="key">
-          <span class="tag">Preview</span><b>Key</b>
-          <span class="def">For a person who belongs or returns again and again. Works until cancelled.</span>
-        </button>
       </div>
-      <p class="aurum-module-note">Not sure? Choose <b>Visitor pass</b>.</p><p class="aurum-module-note"><b>Demo today:</b> signed Visitor pass works at the live gate. <b>Preview:</b> Keys, Family / Friends, Guard and Estate Admin screens. <b>Pilot needs:</b> server sign-in and roles, server signing, audit log return, revocation and recovery. Owner signs permission, gate verifies offline, pass works once.</p>
+      <p class="aurum-module-note"><b>Owner first:</b> register, claim your lock, My Key is issued automatically. <b>Visitor pass</b> is for guests and works at the live gate today. <b>Demo provisioning simulation:</b> this candidate simulates backend issuance locally; pilot backend signing vault/KMS issues the real credential and the gate registry trusts its public key.</p>
     </div>
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard">
@@ -2580,16 +2593,41 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
-      <h3>Key</h3>
-      <p><b>Preview.</b> A Key is for a person who belongs or returns again and again. For a visitor today, choose <b>Visitor pass</b> — that is the one to use today.</p>
+      <h3>My Locks</h3>
+      <p>Register as Owner, register your Main Gate lock, and <b>My Key</b> is issued automatically. No secret to upload, no visitor pass for yourself.</p>
     </div>
-    <div class="wallet-grid">
-      <div class="key-card">
-        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M2 21h20M10 21v-6h4v6"/></svg></span><span class="pill warn">Preview</span></div>
-        <h3>Township entrance</h3>
-        <p>Main Gate, Lake Gate and Clubhouse Gate. This Key is a preview today — it does not open the gate yet.</p>
-        <div class="meta" id="walletGateMeta">Plot 247 · Key preview · use Visitor pass today</div>
-        <button class="btn gold" type="button" id="walletEntranceBtn">Use Visitor pass today</button>
+    <div class="mykey-flow" id="myKeyFlow">
+      <div class="mykey-step" id="myKeyRegisterStep">
+        <h4>1 · Register owner</h4>
+        <p>Pilot: phone or email sign-in verifies the Owner account. Candidate: local registration in this tab.</p>
+        <label class="f"><span>Owner name</span><input id="myKeyOwnerName" type="text" value="Owner" autocomplete="name"></label>
+        <label class="f"><span>Phone or email</span><input id="myKeyOwnerContact" type="text" autocomplete="email" placeholder="For pilot account sign-in"></label>
+        <button class="btn gold wide" type="button" id="myKeyRegisterBtn">Register owner</button>
+        <div class="mykey-status" id="myKeyRegisterStatus" role="status"></div>
+      </div>
+      <div class="mykey-step" id="myKeyLocksStep" hidden>
+        <h4>2 · My Locks</h4>
+        <p id="myKeyLocksIntro">No locks yet. Register the Main Gate lock installed for Plot 247.</p>
+        <button class="btn gold wide" type="button" id="myKeyAddLockBtn">Add / Register lock</button>
+      </div>
+      <div class="mykey-step" id="myKeyLockStep" hidden>
+        <h4>3 · Register Main Gate lock</h4>
+        <p>Pilot: scan the lock QR code or enter serial + claim code. Admin approves the claim. Backend signing vault/KMS then issues My Key automatically; gate registry trusts the issued public key.</p>
+        <label class="f"><span>Lock serial / claim code</span><input id="myKeyLockSerial" type="text" value="AGATE-MAIN-247" autocomplete="off"></label>
+        <p><b>No secret to upload.</b> This candidate clearly simulates demo provisioning locally because automatic real issuance needs the pilot backend. Existing gate aa0a352a needs one-time provisioning or a gate-registry update before it trusts a newly issued public key.</p>
+        <button class="btn gold wide" type="button" id="myKeyIssueBtn">Register lock and issue My Key</button>
+        <div class="mykey-status" id="myKeyIssueStatus" role="status"></div>
+      </div>
+      <div class="mykey-step" id="myKeyIssuedStep" hidden>
+        <h4>4 · My Key issued</h4>
+        <p id="myKeyIssuedText">Main Gate lock registered. My Key issued automatically.</p>
+        <div class="mykey-stats">
+          <div class="mykey-stat"><b id="myKeyRemaining">1,000</b><span>entries remaining</span></div>
+          <div class="mykey-stat"><b id="myKeyCredentialNo">1 / 50</b><span>credential in key book</span></div>
+        </div>
+        <button class="btn gold wide" type="button" id="myKeyOpenBtn" style="min-height:76px;font-size:21px">Open Gate</button>
+        <div class="mykey-status" id="myKeyOpenStatus" role="status"></div>
+        <p>Demo provisioning simulation: Open Gate verifies the automatically issued credential against the registered public key in this tab and counts the entry. Pilot: phone stores credential securely, backend KMS rotates/revokes it, gate reader verifies offline, audit returns to backend.</p>
       </div>
     </div>
     <details class="more-gate" id="keyAdminDetails" style="margin-top:14px">
@@ -4971,6 +5009,92 @@ if(familyBtn)familyBtn.addEventListener("click",function(){
   var setup=$("#ownerAccessSetup");
   if(setup){setup.open=true;setTimeout(function(){setup.scrollIntoView({behavior:"smooth",block:"start"})},60)}
   toast("Family / Friends get limited one-time visitor passes only — no secret, no Key.");
+});
+
+
+/* sk1.5 candidate: Register owner -> My Locks -> register Main Gate ->
+   My Key issued automatically -> Open Gate repeatedly.
+   Honest demo provisioning simulation: real automatic issuance needs the
+   pilot backend signing vault/KMS. This candidate generates a fresh
+   signing seed in-tab, signs a 50 x 20 Owner credential book, wipes the
+   seed, and simulates the registered lock trusting the public key.
+   Existing ESP32 gate aa0a352a is unchanged and needs one-time
+   provisioning or a gate-registry update before trusting this public key.
+   Dada private-link flow is untouched: enterOwnerAccess() still forces
+   the Visitor pass tab and Welcome/Create visitor pass card. */
+var myKeyOwner=null,myKeyBook=null,myKeyState=null;
+function myKeyShow(stepId){
+  ["myKeyRegisterStep","myKeyLocksStep","myKeyLockStep","myKeyIssuedStep"].forEach(function(id){
+    var el=$("#"+id);if(el)el.hidden=id!==stepId;
+  });
+}
+function myKeyRender(message){
+  if(!myKeyBook||!myKeyState)return;
+  var credential=myKeyBook.credentials[myKeyState.credentialIndex]||null;
+  $("#myKeyRemaining").textContent=Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN");
+  $("#myKeyCredentialNo").textContent=credential?(myKeyState.credentialIndex+1)+" / "+myKeyBook.credentials.length:myKeyBook.credentials.length+" / "+myKeyBook.credentials.length;
+  $("#myKeyOpenBtn").disabled=!credential;
+  if(message)$("#myKeyOpenStatus").textContent=message;
+}
+var myKeyRegisterBtn=$("#myKeyRegisterBtn");
+if(myKeyRegisterBtn)myKeyRegisterBtn.addEventListener("click",function(){
+  var name=($("#myKeyOwnerName").value||"").trim()||"Owner";
+  if(name.indexOf("|")>=0||name.indexOf(".")>=0){
+    $("#myKeyRegisterStatus").textContent="Owner name cannot contain | or . in this candidate.";
+    return;
+  }
+  myKeyOwner={name:name,contact:($("#myKeyOwnerContact").value||"").trim()};
+  $("#myKeyLocksIntro").textContent=name+", no locks yet. Register the Main Gate lock installed for Plot 247.";
+  myKeyShow("myKeyLocksStep");
+});
+var myKeyAddLockBtn=$("#myKeyAddLockBtn");
+if(myKeyAddLockBtn)myKeyAddLockBtn.addEventListener("click",function(){myKeyShow("myKeyLockStep")});
+var myKeyIssueBtn=$("#myKeyIssueBtn");
+if(myKeyIssueBtn)myKeyIssueBtn.addEventListener("click",function(){
+  if(!myKeyOwner){myKeyShow("myKeyRegisterStep");return}
+  if(!window.nacl||!window.crypto||!crypto.getRandomValues){
+    $("#myKeyIssueStatus").textContent="Automatic issuance simulation could not load signing in this browser. Reload and try again.";
+    return;
+  }
+  var seed=new Uint8Array(32);crypto.getRandomValues(seed);
+  try{
+    var pair=nacl.sign.keyPair.fromSeed(seed);
+    var publicKeyHex=bytesToHex(pair.publicKey);
+    var expiry=Math.floor(Date.now()/1000)+30*86400;
+    var credentials=[],seen={};
+    for(var i=0;i<50;i++){
+      var keyId;
+      do{
+        var idBytes=new Uint8Array(4);crypto.getRandomValues(idBytes);keyId=bytesToHex(idBytes);
+      }while(seen[keyId]);
+      seen[keyId]=true;
+      var payload=myKeyOwner.name+"|Main Gate|"+expiry+"|20|"+keyId+"|Plot247";
+      var sig=bytesToHex(nacl.sign.detached(new TextEncoder().encode(payload),pair.secretKey));
+      credentials.push({payload:payload,sig:sig,token:payload+"."+sig,keyId:keyId,entries:20,expiry:expiry});
+    }
+    myKeyBook={totalEntries:1000,expiry:expiry,publicKeyHex:publicKeyHex,fingerprint:publicKeyHex.slice(0,8),credentials:credentials,autoIssued:true,issuer:"demo-provisioning-simulation"};
+    myKeyState={credentialIndex:0,usedInCurrent:0,totalUsed:0};
+    $("#myKeyIssuedText").textContent="Main Gate lock "+($("#myKeyLockSerial").value.trim()||"AGATE-MAIN-247")+" registered to "+myKeyOwner.name+". My Key issued automatically. Registered public key "+myKeyBook.fingerprint+". No secret uploaded.";
+    myKeyShow("myKeyIssuedStep");
+    myKeyRender("My Key ready. Tap Open Gate repeatedly.");
+    pushLog("made","My Key issued automatically","Main Gate lock registered for Plot 247. Demo provisioning simulation; pilot backend signing vault/KMS issues the real credential.","247");
+  }finally{
+    seed.fill(0);
+  }
+});
+var myKeyOpenBtn=$("#myKeyOpenBtn");
+if(myKeyOpenBtn)myKeyOpenBtn.addEventListener("click",function(){
+  if(!myKeyBook||!myKeyState)return;
+  var credential=myKeyBook.credentials[myKeyState.credentialIndex];
+  if(!credential){myKeyRender("My Key book finished. Register the lock again to issue a new key.");return}
+  var ok=false;
+  try{
+    ok=nacl.sign.detached.verify(new TextEncoder().encode(credential.payload),hexToBytes(credential.sig),hexToBytes(myKeyBook.publicKeyHex));
+  }catch(e){ok=false}
+  if(!ok){myKeyRender("Simulated Main Gate denied this credential. No entry counted.");return}
+  myKeyState.usedInCurrent+=1;myKeyState.totalUsed+=1;
+  if(myKeyState.usedInCurrent>=credential.entries){myKeyState.credentialIndex+=1;myKeyState.usedInCurrent=0}
+  myKeyRender("Simulated Main Gate check passed. Gate open for Owner. "+Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN")+" entries remaining.");
 });
 
 /* ---------- Living: association minutes, RSVP, community board ---------- */
