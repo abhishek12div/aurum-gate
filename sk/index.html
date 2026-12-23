@@ -1483,7 +1483,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     </nav>
     <nav class="owner-only" aria-label="Owner app">
       <button data-nav="plot" aria-current="page">My Plot</button>
-      <button data-nav="keys">Visitors</button>
+      <button data-nav="keys" data-aurum-nav="key">Keys</button>
     </nav>
     <button class="loginbtn public-only" id="loginBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -2276,11 +2276,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <b>My Plot</b><span id="myPlotActionSub">Plot 247 · Land and layout</span>
       <span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </button>
-    <button class="action" data-nav="keys">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg></span>
-      <b>Visitors</b><span>Make a pass for guests coming to see you</span>
-      <span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </button>
+    <button class="action" data-nav="keys"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg></span><b>Keys</b><span>My Keys and Visitor Keys</span><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </nav>
 
   <div class="card progress-card min-hidden" aria-label="Development progress">
@@ -2389,7 +2385,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="view" id="view-keys" data-aurum-tab="key">
   <section class="keys-wrap" style="margin-top:30px">
     <div class="keys-head">
-      <div class="eyebrow" id="keysPlotEyebrow">Plot 247 · My Locks &amp; Visitors</div>
+      <div class="eyebrow" id="keysPlotEyebrow">Plot 247 · Keys</div>
       <h2>Your key. Your people. Your permissions.</h2>
       <p>Register as Owner, register your Main Gate lock, and Aurum issues <b>My Key</b> automatically. Visitor passes are secondary, for guests.</p>
       <p class="gate-plot-note" id="gatePlotNote" role="status">Plot 247 · live gate ready</p>
@@ -2397,13 +2393,13 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
     <div class="aurum-module" aria-label="Aurum Gate inside Silver Kites">
       <div class="aurum-module-head"><b>Aurum Gate Platform</b><span id="aurumModulePlot">Plot 247 · live gate</span></div>
-      <div class="aurum-tabs" role="tablist" aria-label="Choose My Key or Visitor pass">
+      <div class="aurum-tabs" role="tablist" aria-label="Choose My Keys or Visitor Keys">
         <button type="button" class="aurum-tab" role="tab" id="aurumTabKey" aria-selected="true" data-aurum-tab-btn="key">
-          <span class="tag">Owner</span><b>My Key</b>
+          <span class="tag">Owner</span><b>My Keys</b>
           <span class="def">Your own key for your registered Main Gate lock. Issued automatically after lock registration.</span>
         </button>
         <button type="button" class="aurum-tab" role="tab" id="aurumTabVisitor" aria-selected="false" data-aurum-tab-btn="visitor">
-          <span class="tag">Guests</span><b>Visitor pass</b>
+          <span class="tag">Guests</span><b>Visitor Keys</b>
           <span class="def">For a person who visits. Short time. One entry by default, then finished.</span>
         </button>
       </div>
@@ -2792,7 +2788,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
             <div><b>No booking needed</b><p>The jogging track, kids' play area, parks and lake paths are always open to owners.</p></div>
           </div>
         </div>
-        <button class="btn wide" data-nav="keys" style="margin-top:16px">Make a pass for your guest</button>
+        <button class="btn wide" data-nav="visitors" style="margin-top:16px">Make a pass for your guest</button>
       </div>
     </div>
   </section>
@@ -3193,7 +3189,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
 <nav class="bottomnav owner-only" aria-label="Owner app">
   <button data-nav="plot" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>My Plot</button>
-  <button data-nav="keys"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>Visitors</button>
+  <button data-nav="keys" data-aurum-nav="key"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>Keys</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -3375,6 +3371,9 @@ function setAurumTab(tab){
   $$("[data-aurum-tab-btn]").forEach(function(b){
     b.setAttribute("aria-selected",b.getAttribute("data-aurum-tab-btn")===(tab==="key"?"key":"visitor")?"true":"false");
   });
+  $$("[data-aurum-nav]").forEach(function(b){
+    if(b.closest("nav")){if(b.getAttribute("data-aurum-nav")===(tab==="key"?"key":"visitor"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}
+  });
 }
 /* Pressing Visitor pass or Key scrolls to the start point of that
    module, where the work begins: the create-a-pass form (Visitor name
@@ -3411,14 +3410,15 @@ function go(view,scrollId){
      access link stays on Visitors. No stray button can cross over. */
   if(document.body.classList.contains("role-guard")&&view!=="guard")view="guard";
   else if(document.body.classList.contains("role-admin")&&view!=="admin")view="admin";
-  else if(document.body.classList.contains("owner-access-mode")&&view!=="keys")view="keys";
+  else if(document.body.classList.contains("owner-access-mode")&&view!=="keys"&&view!=="visitors")view="visitors";
   if(document.body.getAttribute("data-mode")==="public"&&PUBLIC_VIEWS.indexOf(view)===-1){openLogin(view);return}
-  if(view==="keys"&&(scrollId==="keyWallet"||scrollId==="phonekey"||scrollId==="moreGate"))setAurumTab("key");
-  else if(view==="keys"&&scrollId==="passForm")setAurumTab("visitor");
+  if(view==="visitors"){setAurumTab("visitor");view="keys";}
+  else if(view==="keys")setAurumTab(scrollId==="passForm"?"visitor":"key");
   $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+view)});
   $$("[data-nav]").forEach(function(b){
     if(b.closest("nav")){
-      if(b.getAttribute("data-nav")===view){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}
+      if(b.hasAttribute("data-aurum-nav")&&view==="keys"){}
+      else if(b.getAttribute("data-nav")===view){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}
     }
   });
   $$("[data-pubnav]").forEach(function(b){
@@ -4601,7 +4601,7 @@ function enterOwnerAccess(){
   document.documentElement.classList.remove("owner-link-ready");
   document.body.classList.add("private-owner");
   setMode("owner");
-  go("keys");
+  go("visitors");
   window.scrollTo(0,0);
 }
 /* Public first: a private link opens Silver Kites itself. Owner login
