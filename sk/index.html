@@ -403,7 +403,7 @@ html.owner-access-mode #bootSplash,html.visitor-pass-mode #bootSplash{display:fl
 /* Pressing Visitor pass or Key glides to that module's start point —
    the first form/action — clear of the sticky header, so the first
    input is fully visible above the phone bottom bar. */
-#visitorPassStart,#passForm,#keyWallet{scroll-margin-top:92px}
+#visitorPassStart,#passForm,#keyWallet,#ownerAccessCard{scroll-margin-top:92px}
 .owner-access-mode .aurum-module{display:none!important}
 .owner-access-def{margin-top:14px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(8,19,16,.4);color:var(--gold2);font-size:14.5px;font-weight:800;line-height:1.5}
 .family-limits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
@@ -2399,12 +2399,15 @@ body.owner-link-ready #loginBtn{border-color:var(--gold);background:var(--goldso
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard">
       <h3 id="ownerAccessTitle">Welcome, Owner</h3>
-      <p class="owner-access-lede" id="ownerAccessLede">Two taps, that is all. Tap <b>Create visitor pass</b>, then tap <b>Send to Visitor on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.</p>
+      <p class="owner-access-lede" id="ownerAccessLede">Type the visitor name, choose type, tap <b>Create visitor pass</b>, then tap <b>Send on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.</p>
       <div class="owner-access-flow">
         <div><span class="dn">1</span><span><b>Owner</b> taps the button below to create a one-time visitor pass.</span></div>
         <div><span class="dn">2</span><span><b>Owner</b> sends the pass on WhatsApp — the message is already filled in.</span></div>
         <div><span class="dn">3</span><span><b>Visitor</b>, at the gate, stands within about 1 metre and taps <b>Open Gate</b>. The gate opens for 10 seconds.</span></div>
       </div>
+      <label class="f"><span>Visitor name</span><input id="ownerAccessDisplayName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>
+      <label class="f"><span>Visitor type</span><select id="ownerAccessVisitorType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>
+      <p class="owner-access-note">Name and type appear in the WhatsApp message. The signed gate pass is pre-made for one entry and cannot be renamed without server signing (pilot).</p>
       <button class="btn gold make-btn" type="button" id="ownerAccessPassBtn">Create visitor pass</button>
       <div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div>
       <p class="owner-access-def">Visitor pass — for a person who visits. One entry, then finished. This is not a Key.</p>
@@ -3343,13 +3346,13 @@ function setAurumTab(tab){
    bottom bar. No auto-focus: the keyboard should not cover the form
    before the user has seen where they landed. */
 function scrollToAurumStart(tab){
-  var target=$(tab==="key"?"#keyWallet":"#visitorPassStart");
+  var target=$(tab==="key"?"#keyWallet":document.body.classList.contains("private-owner")?"#ownerAccessCard":"#visitorPassStart");
   if(!target)return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Let the tab switch reflow first (the other module hides), then glide. */
-  setTimeout(function(){
+  requestAnimationFrame(function(){setTimeout(function(){
     target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-  },60);
+  },80)});
 }
 $$("[data-aurum-tab-btn]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -3942,7 +3945,7 @@ function passWhenText(p){
 var openPassId=null,newPassId=null,ledTimers={};
 function passMessage(p){
   if(p.fromOwnerAccess){
-    return "Hello, here is your Silver Kites visitor pass for "+plotLabel(p.plot)+", "+p.gate+". "+
+    return "Hello "+p.name+", here is your Silver Kites "+(p.purpose||"Guest")+" visitor pass for "+plotLabel(p.plot)+", "+p.gate+". "+
       "Stand within about 1 metre of the gate, open this link and tap Open Gate: "+p.link+
       (isLiveGatePlot(p.plot)
         ?" Valid until "+fmtDate(p.date)+". This pass works once, and the gate stays open for 10 seconds. "+
@@ -4201,7 +4204,7 @@ function renderPasses(){
       card.querySelector(".send-big b").textContent=!canSend
         ?(passExpired(p)?"Expired — cannot be sent":p.sample?"Sample pass — cannot be sent":!isLiveGatePlot(p.plot)?"Preview pass — cannot be sent":"Not signed yet — cannot be sent")
         :p.fromOwnerAccess
-        ?(p.sentConfirmed?"Send again to Visitor on WhatsApp":"Send to Visitor on WhatsApp")
+        ?(p.sentConfirmed?"Send again to "+p.name+" on WhatsApp":"Send to "+p.name+" on WhatsApp")
         :(p.sentConfirmed?"Send again to "+p.name+" on WhatsApp":"Send to "+p.name+" on WhatsApp");
       card.querySelector(".send-sub").textContent=!canSend
         ?(passExpired(p)?"This pass is out of date and the gate would refuse it. Create a new pass above."
@@ -4393,7 +4396,7 @@ function updateOwnerAccessCard(){
   }
   title.textContent="Welcome, "+ownerBookRoleLabel()+" · "+plotLabel();
   if(ownerBook){
-    lede.innerHTML="Two taps, that is all. Tap <b>Create visitor pass</b>, then tap <b>Send to Visitor on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.";
+    lede.innerHTML="Type the visitor name, choose type, tap <b>Create visitor pass</b>, then tap <b>Send on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.";
     var n=ownerBook.tokens.length;
     left.hidden=false;
     left.textContent=n===0?"No passes left in this private link"
@@ -4418,7 +4421,7 @@ function issueFromToken(token){
   passSeq++;
   var expDate=new Date(v.expiry*1000);
   var p={id:passSeq,code:"SK-"+v.plot+"-"+v.keyId.slice(0,4).toUpperCase(),keyId:v.keyId,plot:v.plot,
-    name:v.name,purpose:"Guest visit",gate:v.gate,entries:v.entries,entriesLeft:v.entries,
+    name:($("#ownerAccessDisplayName").value||"").trim()||v.name,purpose:$("#ownerAccessVisitorType").value,signedName:v.name,gate:v.gate,entries:v.entries,entriesLeft:v.entries,
     validity:"That day only",date:localIso(expDate),time:"10:00",status:"active",
     fromOwnerAccess:true,signedReal:isLiveGatePlot(v.plot),unverified:!!v.unverified,expiry:v.expiry,payload:v.payload,sig:v.sig,
     token:token,link:VISITOR_PAGE+"#pass="+encodeURIComponent(token),
@@ -5741,9 +5744,18 @@ if(loginPrivateBtn)loginPrivateBtn.addEventListener("click",function(){
              up leaves it settled and readable, never re-hidden */
           if(en.isIntersecting||en.boundingClientRect.top<0){reveal(en.target);io.unobserve(en.target)}
         });
-      },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+      },{threshold:0,rootMargin:"0px 0px -4% 0px"});
       items.forEach(function(el){io.observe(el)});
+      check();
     }
+    function check(){
+      if(!view.classList.contains("active"))return;
+      items.forEach(function(el){
+        if(!el.classList.contains("in")&&el.getBoundingClientRect().top<window.innerHeight*.92)reveal(el);
+      });
+    }
+    window.addEventListener("scroll",check,{passive:true});
+    window.addEventListener("resize",check);
     function reset(){
       counters.forEach(function(el){
         el._countToken=(el._countToken||0)+1;
