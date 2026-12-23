@@ -1446,7 +1446,7 @@ html,body{overflow-x:clip}
 <style>
 body.private-owner .owner-access-card{display:block}
 body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #ownerAccessSetup{display:none!important}
-body.owner-link-ready #loginBtn{border-color:var(--gold);background:var(--goldsoft)}
+body.owner-link-ready #loginBtn{border-color:var(--gold);background:var(--goldsoft);color:var(--gold2);font-weight:800} body.owner-link-ready #loginBtn svg{stroke:var(--gold2)}
 </style>
 </head>
 <body data-mode="public">
@@ -4568,7 +4568,7 @@ function enterOwnerAccess(){
 if(ownerBook&&ownerBook.tokens.length){
   document.body.classList.add("owner-link-ready");
   var recSummary=document.querySelector("#privateLinkRecovery summary");
-  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Explore Silver Kites, then tap Owner login. No form and no secret to paste.</span>";
+  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Tap Owner login at the top right to continue. No form and no secret to paste.</span>";
   updateOwnerAccessCard();
 }
 /* Paste recovery: the whole WhatsApp message can be pasted; the
@@ -4645,7 +4645,7 @@ window.addEventListener("hashchange",function(){
   applyPlotEverywhere();
   document.body.classList.add("owner-link-ready");
   var recSummary=document.querySelector("#privateLinkRecovery summary");
-  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Explore Silver Kites, then tap Owner login. No form and no secret to paste.</span>";
+  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Tap Owner login at the top right to continue. No form and no secret to paste.</span>";
   updateOwnerAccessCard();
   toast("Welcome, Owner. Tap Owner login.");
 });
