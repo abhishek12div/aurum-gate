@@ -50,7 +50,7 @@
     var splash=document.getElementById("bootSplash");
     if(splash)splash.style.display="none";
     document.documentElement.classList.remove("owner-link-ready");
-    if(document.body)document.body.classList.remove("owner-access-mode");
+    if(document.body)document.body.classList.remove("owner-link-ready");
     var rec=document.getElementById("privateLinkRecovery");
     if(rec){rec.open=true;rec.scrollIntoView()}
     var st=document.getElementById("privateLinkStatus");
@@ -4633,7 +4633,8 @@ $("#privateLinkOpen").addEventListener("click",function(){
   status.classList.add("bad");
 });
 /* Back / forward / a pasted address change: if a private book
-   arrives in the address and Welcome is not already open, open it. */
+   arrives in the address, stay public-first exactly like a fresh
+   link — Owner login is the tap that enters, no form, no secret. */
 window.addEventListener("hashchange",function(){
   if(document.body.classList.contains("private-owner")&&ownerBook&&ownerBook.tokens.length)return;
   var parsed=parseOwnerBookHash((window.location.hash||"")+" "+(window.location.search||""));
@@ -4642,8 +4643,11 @@ window.addEventListener("hashchange",function(){
   ownerBook={wa:parsed.wa,tokens:parsed.tokens,role:parsed.role,dropped:parsed.dropped||0};
   currentPlot=verifyToken(parsed.tokens[0]).plot||currentPlot;
   applyPlotEverywhere();
-  enterOwnerAccess();
-  toast("Welcome. Tap Create visitor pass.");
+  document.body.classList.add("owner-link-ready");
+  var recSummary=document.querySelector("#privateLinkRecovery summary");
+  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Explore Silver Kites, then tap Owner login. No form and no secret to paste.</span>";
+  updateOwnerAccessCard();
+  toast("Welcome, Owner. Tap Owner login.");
 });
 $("#passForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -5447,6 +5451,9 @@ function setMode(mode){
   var b=document.getElementById(id);
   if(b)b.addEventListener("click",function(){
     if(ownerBook&&ownerBook.tokens.length){enterOwnerAccess();toast("Welcome, Owner. Tap Create visitor pass.");}
+    /* A private link with no passes left must never fall through to
+       the plot-number form — say so plainly, no pass has been used. */
+    else if(ownerBook){toast("This private link has no passes left. Please ask for a new private link. No pass has been used.");}
     else openLogin("plot");
   });
 });
@@ -5457,6 +5464,8 @@ $$("[data-owner-go]").forEach(function(b){
   b.addEventListener("click",function(){
     var target=b.getAttribute("data-owner-go");
     if(document.body.getAttribute("data-mode")==="owner")go(target);
+    else if(ownerBook&&ownerBook.tokens.length){enterOwnerAccess();toast("Welcome, Owner. Tap Create visitor pass.");}
+    else if(ownerBook){toast("This private link has no passes left. Please ask for a new private link. No pass has been used.");}
     else openLogin(target);
   });
 });
