@@ -2241,7 +2241,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="card">
       <h2>Visitor pass, or Key?</h2>
       <p><b>Visitor pass</b> — for a person who visits. Short time, one entry by default, then finished. This works today.</p>
-      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. <b>Pilot next</b> — visitor passes are live today.</p>
+      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Your own <b>My Key</b> lives on your phone; <b>People Keys</b> for family are pilot next.</p>
       <p>People Keys are limited returning keys. Visitor Keys are short guest passes.</p>
     </div>
   </div>
@@ -2443,7 +2443,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
-      <p class="aurum-module-note">Visitor passes are live: sign in under Visitor Keys to create a short-link pass. My Keys and People Keys are pilot next.</p>
+      <p class="aurum-module-note">My Key lives on this phone and opens your Main Gate. Visitor passes are live: sign in under Visitor Keys to create a short-link pass. People Keys are pilot next.</p>
     </div>
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard"><h3 id="ownerAccessTitle"></h3><p class="owner-access-lede" id="ownerAccessLede"></p><div class="owner-access-flow"></div><label class="f"><span></span><input id="ownerAccessDisplayName" type="text" placeholder="" autocomplete="off"></label><label class="f"><span></span><select id="ownerAccessVisitorType"><option></option><option></option><option></option><option></option></select></label><button class="btn gold make-btn" type="button" id="ownerAccessPassBtn"></button><div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div><p class="owner-access-def"></p><p class="owner-access-note" id="ownerAccessNote"></p></div>
@@ -2479,48 +2479,46 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div></section>
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
-      <h3>My Keys · Pilot next</h3>
-      <p>Your registered locks and your own key.</p>
+      <h3>My Keys</h3>
+      <p>Your own key for the Main Gate, held on this phone.</p>
     </div>
     <div class="mykey-flow" id="myKeyFlow">
-      <div class="mykey-step" id="myKeyRegisterStep">
-        <h4>1 · Register owner</h4>
-        
-        <label class="f"><span>Owner name</span><input id="myKeyOwnerName" type="text" value="Owner" autocomplete="name"></label>
-        <label class="f"><span>Phone or email</span><input id="myKeyOwnerContact" type="text" autocomplete="email" placeholder="For pilot account sign-in"></label>
-        <button class="btn gold wide" type="button" id="myKeyRegisterBtn">Register owner</button>
-        <div class="mykey-status" id="myKeyRegisterStatus" role="status"></div>
-      </div>
-      <div class="mykey-step" id="myKeyLocksStep" hidden>
-        <h4>2 · Registered locks</h4>
-        <p id="myKeyLocksIntro">No locks yet. Register the Main Gate lock installed for Plot 247.</p>
-        <button class="btn gold wide" type="button" id="myKeyAddLockBtn">Add / Register lock</button>
-      </div>
-      <div class="mykey-step" id="myKeyLockStep" hidden>
-        <h4>3 · Register Main Gate lock</h4>
-        <p>Scan lock QR or enter claim code in the pilot.</p>
-        <label class="f"><span>Lock serial / claim code</span><input id="myKeyLockSerial" type="text" value="AGATE-MAIN-247" autocomplete="off"></label>
-        <p><b>No secret to upload.</b> Pilot next: the Aurum service issues your real key automatically.</p>
-        <button class="btn gold wide" type="button" id="myKeyIssueBtn">Register lock and issue My Key</button>
-        <div class="mykey-status" id="myKeyIssueStatus" role="status"></div>
+      <div class="mykey-step" id="myKeyCreateStep">
+        <h4>Create My Key on this phone</h4>
+        <p>Your private key is made on this phone and stays on this phone. It is never sent anywhere. The Aurum service only receives the public half and signs your key paper for the Main Gate.</p>
+        <p id="myKeySigninNote"><b>Sign in as Owner first</b> (Owner login, top right), then create My Key here.</p>
+        <label class="f"><span>Key name</span><input id="myKeyLabel" type="text" value="My Key" autocomplete="off"></label>
+        <button class="btn gold wide" type="button" id="myKeyCreateBtn" style="min-height:64px;font-size:19px">Create My Key on this phone</button>
+        <div class="mykey-status" id="myKeyCreateStatus" role="status" aria-live="polite"></div>
+        <p id="myKeyBleNote" hidden></p>
       </div>
       <div class="mykey-step" id="myKeyIssuedStep" hidden>
-        <h4>4 · My Key issued</h4>
-        <p id="myKeyIssuedText">Main Gate lock registered. My Key issued automatically.</p>
+        <h4>Ready · Main Gate</h4>
+        <p id="myKeyIssuedText">Ready · Main Gate. My Key is held on this phone.</p>
         <div class="mykey-stats">
           <div class="mykey-stat"><b id="myKeyRemaining">Ready</b><span>Main Gate</span></div>
-          <div class="mykey-stat"><b>Owner</b><span id="myKeyCredentialNo" hidden>1 / 50</span><span>Your key</span></div>
+          <div class="mykey-stat"><b>Owner</b><span>Your key</span></div>
         </div>
         <button class="btn gold wide" type="button" id="myKeyOpenBtn" style="min-height:76px;font-size:21px">Open Gate</button>
-        <div class="mykey-status" id="myKeyOpenStatus" role="status"></div>
-        
+        <div class="mykey-status" id="myKeyOpenStatus" role="status" aria-live="polite"></div>
+        <p id="myKeyBleNoteReady" hidden></p>
+        <button class="btn wide" type="button" id="myKeyRecreateBtn" hidden style="min-height:56px;margin-top:10px">Create My Key on this phone instead</button>
+        <details class="more-gate" id="myKeyManageDetails" style="margin-top:14px">
+          <summary><span style="color:var(--ink);font-size:16px;font-weight:800">Pause, resume or cancel My Key<span>Owner controls — tap to open.</span></span></summary>
+          <div class="rowbtns" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn" type="button" id="myKeyPauseBtn" style="flex:1 1 140px;min-height:54px">Pause My Key</button>
+            <button class="btn" type="button" id="myKeyResumeBtn" style="flex:1 1 140px;min-height:54px">Resume My Key</button>
+            <button class="btn danger" type="button" id="myKeyRevokeBtn" style="flex:1 1 140px;min-height:54px">Cancel My Key</button>
+          </div>
+          <p style="color:var(--muted);font-size:14px;line-height:1.55">Pausing or cancelling is recorded by the Aurum service. This phone checks before opening when it is online, and the signed key paper also expires by itself.</p>
+        </details>
       </div>
     </div>
     <details class="more-gate" id="keyAdminDetails" style="margin-top:14px">
-    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>Pilot next — tap to open.</span></span></summary>
+    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>People Keys pilot next — tap to open.</span></span></summary>
     <div class="card" style="margin-top:14px">
       <div class="q-label" style="margin-bottom:4px">Keys you have shared</div>
-      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">Pilot next: limited returning keys, cancelled in one tap when People Keys go live.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">People Keys are pilot next: limited returning keys, cancelled in one tap when People Keys go live. Your own My Key above works today.</p>
       <div id="sharedKeyList"></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -4923,92 +4921,9 @@ if(familyBtn)familyBtn.addEventListener("click",function(){
 });
 
 
-/* sk1.5 candidate: Register owner -> My Locks -> register Main Gate ->
-   My Key issued automatically -> Open Gate repeatedly.
-   Honest demo provisioning simulation: real automatic issuance needs the
-   pilot backend signing vault/KMS. This candidate generates a fresh
-   signing seed in-tab, signs a 50 x 20 Owner credential book, wipes the
-   seed, and simulates the registered lock trusting the public key.
-   Existing ESP32 gate aa0a352a is unchanged and needs one-time
-   provisioning or a gate-registry update before trusting this public key.
-   Dada private-link flow is untouched: enterOwnerAccess() still forces
-   the Visitor pass tab and Welcome/Create visitor pass card. */
-var myKeyOwner=null,myKeyBook=null,myKeyState=null;
-function myKeyShow(stepId){
-  ["myKeyRegisterStep","myKeyLocksStep","myKeyLockStep","myKeyIssuedStep"].forEach(function(id){
-    var el=$("#"+id);if(el)el.hidden=id!==stepId;
-  });
-}
-function myKeyRender(message){
-  if(!myKeyBook||!myKeyState)return;
-  var credential=myKeyBook.credentials[myKeyState.credentialIndex]||null;
-  $("#myKeyRemaining").textContent="Ready";
-  $("#myKeyCredentialNo").textContent=credential?(myKeyState.credentialIndex+1)+" / "+myKeyBook.credentials.length:myKeyBook.credentials.length+" / "+myKeyBook.credentials.length;
-  $("#myKeyOpenBtn").disabled=!credential;
-  if(message)$("#myKeyOpenStatus").textContent=message;
-}
-var myKeyRegisterBtn=$("#myKeyRegisterBtn");
-if(myKeyRegisterBtn)myKeyRegisterBtn.addEventListener("click",function(){
-  var name=($("#myKeyOwnerName").value||"").trim()||"Owner";
-  if(name.indexOf("|")>=0||name.indexOf(".")>=0){
-    $("#myKeyRegisterStatus").textContent="Owner name cannot contain | or . in this candidate.";
-    return;
-  }
-  myKeyOwner={name:name,contact:($("#myKeyOwnerContact").value||"").trim()};
-  $("#myKeyLocksIntro").textContent=name+", no locks yet. Register the Main Gate lock installed for Plot 247.";
-  myKeyShow("myKeyLocksStep");
-});
-var myKeyAddLockBtn=$("#myKeyAddLockBtn");
-if(myKeyAddLockBtn)myKeyAddLockBtn.addEventListener("click",function(){myKeyShow("myKeyLockStep")});
-var myKeyIssueBtn=$("#myKeyIssueBtn");
-if(myKeyIssueBtn)myKeyIssueBtn.addEventListener("click",function(){
-  if(!myKeyOwner){myKeyShow("myKeyRegisterStep");return}
-  if(!window.nacl||!window.crypto||!crypto.getRandomValues){
-    $("#myKeyIssueStatus").textContent="Automatic issuance simulation could not load signing in this browser. Reload and try again.";
-    return;
-  }
-  var seed=new Uint8Array(32);crypto.getRandomValues(seed);
-  try{
-    var pair=nacl.sign.keyPair.fromSeed(seed);
-    var publicKeyHex=bytesToHex(pair.publicKey);
-    var expiry=Math.floor(Date.now()/1000)+30*86400;
-    var credentials=[],seen={};
-    for(var i=0;i<50;i++){
-      var keyId;
-      do{
-        var idBytes=new Uint8Array(4);crypto.getRandomValues(idBytes);keyId=bytesToHex(idBytes);
-      }while(seen[keyId]);
-      seen[keyId]=true;
-      var payload=myKeyOwner.name+"|Main Gate|"+expiry+"|20|"+keyId+"|Plot247";
-      var sig=bytesToHex(nacl.sign.detached(new TextEncoder().encode(payload),pair.secretKey));
-      credentials.push({payload:payload,sig:sig,token:payload+"."+sig,keyId:keyId,entries:20,expiry:expiry});
-    }
-    myKeyBook={totalEntries:1000,expiry:expiry,publicKeyHex:publicKeyHex,fingerprint:publicKeyHex.slice(0,8),credentials:credentials,autoIssued:true,issuer:"demo-provisioning-simulation"};
-    myKeyState={credentialIndex:0,usedInCurrent:0,totalUsed:0};
-    $("#myKeyIssuedText").textContent="Main Gate lock "+($("#myKeyLockSerial").value.trim()||"AGATE-MAIN-247")+" registered to "+myKeyOwner.name+". My Key issued automatically. Registered public key "+myKeyBook.fingerprint+". No secret uploaded.";
-    myKeyShow("myKeyIssuedStep");
-    myKeyRender("My Key ready.");
-    pushLog("made","My Key issued automatically","Main Gate lock registered for Plot 247. Demo provisioning simulation; pilot backend signing vault/KMS issues the real credential.","247");
-  }finally{
-    seed.fill(0);
-  }
-});
-var myKeyOpenBtn=$("#myKeyOpenBtn");
-if(myKeyOpenBtn)myKeyOpenBtn.addEventListener("click",function(){
-  if(!myKeyBook||!myKeyState)return;
-  var credential=myKeyBook.credentials[myKeyState.credentialIndex];
-  if(!credential){myKeyRender("My Key book finished. Register the lock again to issue a new key.");return}
-  var ok=false;
-  try{
-    ok=nacl.sign.detached.verify(new TextEncoder().encode(credential.payload),hexToBytes(credential.sig),hexToBytes(myKeyBook.publicKeyHex));
-  }catch(e){ok=false}
-  if(!ok){myKeyRender("Simulated Main Gate denied this credential. No entry counted.");return}
-  myKeyState.usedInCurrent+=1;myKeyState.totalUsed+=1;
-  if(myKeyState.usedInCurrent>=credential.entries){myKeyState.credentialIndex+=1;myKeyState.usedInCurrent=0}
-  myKeyRender("Gate open for Owner. "+Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN")+".");
-});
-
-
+/* sk1.134: simulated My Key flow removed. The real P-256 holder-key
+   flow lives in the real-backend script at the end of this file,
+   beside the API base and owner-token handling it reuses. */
 /* People Keys: limited returning keys for family/helper. Demo record only; pilot backend signs, revokes and audits. */
 var peopleKeys=[];
 function peopleExpiry(days){return new Date(Date.now()+days*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
@@ -6219,7 +6134,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>/* sk1.105 Naming consistency guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('names',['My Keys','People Keys','Visitor Keys','Registered locks'])})()}catch(e){}A.releases.push('sk1.105');})();</script>
 
-<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Real service: sign in below to create a short-link visitor pass. My Keys and People Keys are still preview.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
+<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Real service: My Key on this phone opens the Main Gate; sign in to create a short-link visitor pass. People Keys are pilot next.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
 
 <script>/* sk1.107 Activity empty state calm */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('emptyState','No intrusion activity.')})()}catch(e){}A.releases.push('sk1.107');})();</script>
 
@@ -6272,7 +6187,10 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.133: Owner login is authentication; Visitor Keys only creates
+<!-- sk1.134: real My Key (P-256 holder key on this phone, Ed25519
+     issuer credential, gate challenge-response). People Keys stay
+     pilot next. Local only; upload on Go.
+     sk1.133: Owner login is authentication; Visitor Keys only creates
      and sends visitor passes. Sign-in form lives in the Owner login
      sheet, one-tap link lands signed-in on My Plot, signed-out Visitor
      Keys shows one Sign in as Owner button and no code form.
@@ -6357,7 +6275,7 @@ function openOwnerLogin(view){
   if(window.__skOpenOwnerLogin)window.__skOpenOwnerLogin(view||"plot");
   else{var b=el("loginBtn");if(b)b.click()}
 }
-function signedInUi(){el("rbSignedOut").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}}
+function signedInUi(){el("rbSignedOut").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}if(window.__aurumMyKeyRefresh)window.__aurumMyKeyRefresh()}
 el("rbGuardSigninBtn").addEventListener("click",function(){openOwnerLogin("visitors")});
 /* Owner sign-in form lives in the Owner login sheet (sk1.133). */
 document.addEventListener("aurum:owner-signin",function(e){
@@ -6471,6 +6389,387 @@ function refreshAlerts(){
 if(token())startAlerts();
 document.querySelectorAll('[data-nav="alerts"]').forEach(function(b){b.addEventListener("click",refreshAlerts)});
 signedInUi();
+/* ---------- My Key: real P-256 holder key on this phone (sk1.134) ----------
+   Combined protocol: the Aurum service (Ed25519 issuer) signs a holder
+   credential HK1|<holderKeyId>|Main Gate|<expiryUnix>|Plot247|<pubKeyHex130>
+   + "." + issuer signature hex. The private P-256 key is generated on
+   this phone with extractable=false, stored only in IndexedDB, and is
+   never exported or sent anywhere; only the public JWK x/y is registered.
+   At the gate: TIME, HKCHAL, gate replies CHAL:<32hex>, this phone signs
+   "aurum-hk1|<nonce>|Main Gate|Plot247" (ECDSA P-256, SHA-256, raw r||s),
+   then sends credential + "~" + signature hex in 20-char chunks + END.
+   A copied credential without the private key can never open the gate. */
+var MK_GATE="Main Gate",MK_PLOT="Plot247";
+var mkBusy=false,mkCounting=false,mkCountdownTimer=null,mkRecord=null,mkLoaded=false;
+function mkStatus(t){var s=el("myKeyOpenStatus");if(s)s.textContent=t}
+function mkCreateStatus(t){var s=el("myKeyCreateStatus");if(s)s.textContent=t}
+function mkHex(buf){var b=new Uint8Array(buf),out="";for(var i=0;i<b.length;i++)out+=("0"+b[i].toString(16)).slice(-2);return out}
+function mkMirror(){try{var raw=localStorage.getItem("aurumMyKeyCredential");return raw?JSON.parse(raw):null}catch(e){return null}}
+function mkSaveMirror(rec){try{localStorage.setItem("aurumMyKeyCredential",JSON.stringify({holderKeyId:rec.holderKeyId,credential:rec.credential||null,expiresAt:rec.expiresAt||null}))}catch(e){}}
+function mkIdb(){return new Promise(function(resolve,reject){
+  var req=indexedDB.open("aurum-mykey",1);
+  req.onupgradeneeded=function(){req.result.createObjectStore("keys")};
+  req.onsuccess=function(){resolve(req.result)};
+  req.onerror=function(){reject(req.error)};
+})}
+function mkStore(mode,fn){return mkIdb().then(function(db){return new Promise(function(resolve,reject){
+  var tx=db.transaction("keys",mode),req=fn(tx.objectStore("keys"));
+  req.onsuccess=function(){resolve(req.result)};
+  req.onerror=function(){reject(req.error)};
+  tx.oncomplete=function(){try{db.close()}catch(e){}};
+})})}
+function mkGet(){return mkStore("readonly",function(s){return s.get("mainGateMyKey")})}
+function mkPut(rec){return mkStore("readwrite",function(s){return s.put(rec,"mainGateMyKey")})}
+function mkCredentialExpiry(rec){
+  if(rec&&rec.credential){
+    var parts=String(rec.credential).split(".")[0].split("|");
+    if(parts.length===6&&/^\d+$/.test(parts[3]))return parseInt(parts[3],10);
+  }
+  var v=rec&&rec.expiresAt;
+  if(typeof v==="number")return v>1e12?Math.floor(v/1000):v;
+  if(typeof v==="string"){var ms=Date.parse(v);if(!isNaN(ms))return Math.floor(ms/1000)}
+  return 0;
+}
+function mkValidCredential(c){
+  return typeof c==="string"&&/^HK1\|[^|]+\|Main Gate\|\d+\|Plot247\|04[0-9a-fA-F]{128}\.[0-9a-fA-F]+$/.test(c);
+}
+function mkNoBleText(){
+  return "My Key opening needs Android Chrome or Bluefy today. This browser cannot connect to the gate by Bluetooth, so it cannot open the gate. Create My Key on the phone you will open the gate with.";
+}
+function mkRender(){
+  var create=el("myKeyCreateStep"),issued=el("myKeyIssuedStep");
+  if(!create||!issued)return;
+  var mirror=mkMirror();
+  var hasKey=!!(mkRecord&&mkRecord.privateKey);
+  var copiedOnly=!hasKey&&!!(mirror&&mirror.credential);
+  create.hidden=hasKey||copiedOnly;
+  issued.hidden=!hasKey&&!copiedOnly;
+  var bleNote=el("myKeyBleNote");
+  if(bleNote){bleNote.hidden=!!navigator.bluetooth;bleNote.textContent=navigator.bluetooth?"":mkNoBleText()}
+  var bleNote2=el("myKeyBleNoteReady");
+  if(bleNote2){bleNote2.hidden=!!navigator.bluetooth;bleNote2.textContent=navigator.bluetooth?"":mkNoBleText()}
+  var signinNote=el("myKeySigninNote");
+  if(signinNote)signinNote.hidden=!!token();
+  if(hasKey){
+    var expiry=mkCredentialExpiry(mkRecord);
+    el("myKeyIssuedText").textContent="Ready · Main Gate. My Key is held on this phone"+
+      (expiry?". Key paper valid until "+new Date(expiry*1000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"")+
+      ". Stand within about 1 metre of the gate and tap Open Gate.";
+    el("myKeyRemaining").textContent="Ready";
+    if(!mkCounting&&!mkBusy){var b=el("myKeyOpenBtn");b.disabled=false;b.textContent="Open Gate"}
+  }else if(copiedOnly){
+    el("myKeyIssuedText").textContent="This phone does not hold the private key for this My Key, so it cannot open the gate. A copied key paper alone is not enough. Create My Key on this phone instead.";
+    el("myKeyRemaining").textContent="Not on this phone";
+    mkStatus("Gate stayed shut. This phone does not hold the private key for this My Key.");
+  }
+  var recreate=el("myKeyRecreateBtn");
+  if(recreate)recreate.hidden=!copiedOnly&&!(mkRecord&&mkRecord.revoked);
+}
+function mkLoad(){
+  if(!window.indexedDB){mkLoaded=true;mkRender();return Promise.resolve(null)}
+  return mkGet().then(function(rec){
+    mkRecord=rec||null;mkLoaded=true;mkRender();
+    if(mkRecord&&mkRecord.privateKey)mkSyncStatus();
+    return mkRecord;
+  }).catch(function(){mkLoaded=true;mkRender();return null});
+}
+/* Ask the service how this key stands (paused/cancelled) when we can.
+   Offline or signed out: the gate still checks the signed key paper,
+   its expiry and the fresh challenge by itself. */
+function mkSyncStatus(){
+  if(!token()||!mkRecord||!mkRecord.holderKeyId||navigator.onLine===false)return Promise.resolve(null);
+  return api("/holder-keys").then(function(r){
+    if(r.status!==200||!r.body)return null;
+    var list=r.body.holderKeys||r.body.keys||[];
+    for(var i=0;i<list.length;i++){
+      if(String(list[i].id)===String(mkRecord.holderKeyId)){
+        mkRecord.serverStatus=list[i].status||"active";
+        if(mkRecord.serverStatus==="paused")mkStatus("This My Key is paused. Resume it below before opening the gate.");
+        if(mkRecord.serverStatus==="revoked"){mkRecord.revoked=true;mkStatus("This My Key was cancelled. It cannot open the gate. Create a new My Key on this phone.");mkRender()}
+        return list[i];
+      }
+    }
+    return null;
+  }).catch(function(){return null});
+}
+function mkRefusal(r){
+  var msg=(r.body&&(r.body.error||r.body.message))||"";
+  var text=String(msg).toLowerCase();
+  if(r.status===401)return "Sign-in finished. Please sign in as Owner again, then try My Key again.";
+  if(text.indexOf("paus")>=0)return "This My Key is paused, so the service will not renew it and the gate will not open with it. Resume it below, then try again.";
+  if(text.indexOf("revok")>=0||text.indexOf("cancel")>=0)return "This My Key was cancelled, so it cannot open the gate. Create a new My Key on this phone.";
+  return msg||"The Aurum service refused this My Key. Please try again.";
+}
+/* Renew the signed key paper when it is expired or near expiry and we
+   are online. Returns true when this phone may go to the gate. */
+function mkEnsureCredential(){
+  var rec=mkRecord;
+  if(!rec||!rec.privateKey)return Promise.resolve(false);
+  var now=Math.floor(Date.now()/1000),expiry=mkCredentialExpiry(rec);
+  var nearExpiry=!rec.credential||!expiry||expiry-now<7*86400;
+  if(!nearExpiry)return Promise.resolve(true);
+  if(!token()||navigator.onLine===false){
+    if(rec.credential&&expiry>now)return Promise.resolve(true);
+    mkStatus("My Key paper has expired and this phone cannot renew it now. Connect to internet, sign in as Owner, and tap Open Gate again.");
+    return Promise.resolve(false);
+  }
+  return api("/holder-keys/"+encodeURIComponent(rec.holderKeyId)+"/credential",{method:"POST",body:{}})
+  .then(function(r){
+    if((r.status===200||r.status===201)&&mkValidCredential(r.body.credential)){
+      rec.credential=r.body.credential;
+      rec.expiresAt=r.body.expiresAt||null;
+      if(r.body.holderKeyId)rec.holderKeyId=r.body.holderKeyId;
+      mkSaveMirror(rec);
+      return mkPut(rec).then(function(){mkRender();return true});
+    }
+    if(rec.credential&&expiry>now&&(r.status>=500||r.status===404)){
+      return true; /* service trouble: unexpired paper still works at the gate */
+    }
+    mkStatus("Gate stayed shut. "+mkRefusal(r));
+    if(/cancelled/.test(mkStatusText())){rec.revoked=true;mkRender()}
+    return false;
+  }).catch(function(){
+    if(rec.credential&&expiry>now)return true;
+    mkStatus("My Key paper has expired and the Aurum service could not be reached to renew it. Check internet and tap Open Gate again.");
+    return false;
+  });
+}
+function mkStatusText(){var s=el("myKeyOpenStatus");return s?s.textContent:""}
+function mkCreate(){
+  if(mkBusy)return;
+  if(!token()){
+    mkCreateStatus("Sign in as Owner first, then create My Key on this phone.");
+    openOwnerLogin("keys");
+    return;
+  }
+  if(!window.crypto||!crypto.subtle||!window.indexedDB){
+    mkCreateStatus("This browser cannot hold a secure key on this phone. Please use Android Chrome or Bluefy to create and open My Key.");
+    return;
+  }
+  mkBusy=true;
+  var btn=el("myKeyCreateBtn");btn.disabled=true;btn.textContent="Creating My Key…";
+  mkCreateStatus("Creating your key on this phone. The private key stays on this phone and is never sent anywhere.");
+  var label=(el("myKeyLabel").value||"").trim()||"My Key";
+  var pair=null;
+  crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},false,["sign","verify"])
+  .then(function(p){
+    pair=p;
+    return crypto.subtle.exportKey("jwk",pair.publicKey);
+  }).then(function(jwk){
+    /* Only the public half leaves this phone. */
+    return api("/holder-keys",{method:"POST",body:{label:label,publicKey:{jwk:{x:jwk.x,y:jwk.y}}}});
+  }).then(function(r){
+    if(r.status===401){clearToken();signedInUi();throw new Error("Sign-in finished. Please sign in as Owner again, then create My Key.");}
+    var id=r.body&&r.body.holderKey&&r.body.holderKey.id;
+    if((r.status!==200&&r.status!==201)||!id)throw new Error(mkRefusal(r));
+    mkRecord={privateKey:pair.privateKey,publicKey:pair.publicKey,holderKeyId:id,
+      label:label,credential:null,expiresAt:null,createdAt:Date.now()};
+    return mkPut(mkRecord);
+  }).then(function(){
+    return api("/holder-keys/"+encodeURIComponent(mkRecord.holderKeyId)+"/credential",{method:"POST",body:{}});
+  }).then(function(r){
+    if((r.status!==200&&r.status!==201)||!mkValidCredential(r.body.credential))
+      throw new Error("My Key was registered, but its signed key paper could not be issued. Tap Open Gate when you are online and it will be renewed, or create again. "+mkRefusal(r));
+    mkRecord.credential=r.body.credential;
+    mkRecord.expiresAt=r.body.expiresAt||null;
+    if(r.body.holderKeyId)mkRecord.holderKeyId=r.body.holderKeyId;
+    mkSaveMirror(mkRecord);
+    return mkPut(mkRecord);
+  }).then(function(){
+    mkBusy=false;btn.disabled=false;btn.textContent="Create My Key on this phone";
+    mkCreateStatus("");
+    mkRender();
+    mkStatus("My Key ready. Stand within about 1 metre of the Main Gate and tap Open Gate.");
+    el("myKeyIssuedStep").scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(e){
+    mkBusy=false;btn.disabled=false;btn.textContent="Create My Key on this phone";
+    if(mkRecord&&mkRecord.privateKey&&mkRecord.holderKeyId){mkRender();mkStatus(e.message||"My Key could not be finished. Please try again.")}
+    else mkCreateStatus((e&&e.message)||"My Key could not be created. Please check internet and try again.");
+  });
+}
+function mkManage(action){
+  if(mkBusy||!mkRecord||!mkRecord.holderKeyId)return;
+  if(!token()){mkStatus("Sign in as Owner first to pause, resume or cancel My Key.");openOwnerLogin("keys");return}
+  mkBusy=true;
+  api("/holder-keys/"+encodeURIComponent(mkRecord.holderKeyId)+"/"+action,{method:"POST",body:{}})
+  .then(function(r){
+    mkBusy=false;
+    if(r.status===401){clearToken();signedInUi();mkStatus("Sign-in finished. Please sign in as Owner again.");return}
+    if(r.status!==200&&r.status!==201){mkStatus(mkRefusal(r));return}
+    if(action==="pause"){mkRecord.serverStatus="paused";mkStatus("My Key paused. It will not open the gate until you resume it.")}
+    if(action==="resume"){mkRecord.serverStatus="active";mkRecord.revoked=false;mkStatus("My Key resumed. Stand at the Main Gate and tap Open Gate.");mkEnsureCredential()}
+    if(action==="revoke"){mkRecord.revoked=true;mkRecord.serverStatus="revoked";mkStatus("My Key cancelled. It cannot open the gate again. Create a new My Key on this phone if you need one.")}
+    mkPut(mkRecord).catch(function(){});
+    mkRender();
+  }).catch(function(){mkBusy=false;mkStatus("Could not reach the Aurum service. My Key was not changed.")});
+}
+function mkStartCountdown(){
+  var seconds=10,tickMs=window.__aurumMyKeyTickMs||1000;
+  mkCounting=true;
+  var btn=el("myKeyOpenBtn");
+  function tick(){
+    if(seconds>0){
+      mkStatus("Gate open. Please go in now. Locks in "+seconds+(seconds===1?" second.":" seconds."));
+      btn.textContent="Gate open";btn.disabled=true;
+      seconds--;
+      mkCountdownTimer=setTimeout(tick,tickMs);
+    }else{
+      mkCountdownTimer=null;mkCounting=false;
+      mkStatus("Gate locked. My Key is ready again.");
+      btn.textContent="Open Gate";btn.disabled=false;
+    }
+  }
+  clearTimeout(mkCountdownTimer);
+  tick();
+}
+function mkOpen(){
+  if(mkBusy||mkCounting)return;
+  var ready=mkLoaded?Promise.resolve(mkRecord):mkLoad();
+  ready.then(function(){
+    var mirror=mkMirror();
+    if(!mkRecord||!mkRecord.privateKey){
+      if(mirror&&mirror.credential){
+        mkRender();
+        mkStatus("Gate stayed shut. This phone does not hold the private key for this My Key, so a copied key paper cannot open the gate. Create My Key on this phone instead.");
+      }else{
+        mkRender();
+        mkCreateStatus("Create My Key on this phone first, then tap Open Gate at the Main Gate.");
+      }
+      return;
+    }
+    if(mkRecord.revoked||mkRecord.serverStatus==="revoked"){
+      mkStatus("Gate stayed shut. This My Key was cancelled. Create a new My Key on this phone.");
+      mkRender();return;
+    }
+    if(mkRecord.serverStatus==="paused"){
+      mkStatus("Gate stayed shut. This My Key is paused. Resume it below, then tap Open Gate again.");
+      return;
+    }
+    if(!navigator.bluetooth){mkStatus(mkNoBleText());mkRender();return}
+    mkBusy=true;
+    var btn=el("myKeyOpenBtn");btn.disabled=true;btn.textContent="Checking…";
+    mkSyncStatus().then(function(){
+      if(mkRecord.revoked||mkRecord.serverStatus==="revoked"||mkRecord.serverStatus==="paused"){
+        mkBusy=false;btn.disabled=false;btn.textContent="Open Gate";
+        mkStatus(mkRecord.serverStatus==="paused"
+          ?"Gate stayed shut. This My Key is paused. Resume it below, then tap Open Gate again."
+          :"Gate stayed shut. This My Key was cancelled. Create a new My Key on this phone.");
+        mkRender();return null;
+      }
+      return mkEnsureCredential();
+    }).then(function(ok){
+      if(ok===null)return;
+      if(!ok){mkBusy=false;btn.disabled=false;btn.textContent="Open Gate";return}
+      return mkBleOpen();
+    }).catch(function(){
+      mkBusy=false;btn.disabled=false;btn.textContent="Open Gate";
+      mkStatus("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate, and choose AGate.");
+    });
+  });
+}
+function mkBleOpen(){
+  var btn=el("myKeyOpenBtn"),device=null,poll=null;
+  var waiters=[],lastText="";
+  function accept(v){
+    var t=new TextDecoder().decode(v).trim();
+    if(!t||t===lastText)return;
+    lastText=t;
+    waiters=waiters.filter(function(w){
+      if(w.pred(t)){clearTimeout(w.timer);w.resolve(t);return false}
+      return true;
+    });
+  }
+  function waitFor(pred,timeoutMs){
+    return new Promise(function(resolve){
+      var w={pred:pred,resolve:resolve,timer:setTimeout(function(){
+        waiters=waiters.filter(function(x){return x!==w});resolve("");
+      },timeoutMs)};
+      waiters.push(w);
+    });
+  }
+  function finish(label){
+    if(poll)clearInterval(poll);
+    try{if(device&&device.gatt&&device.gatt.connected)device.gatt.disconnect()}catch(e){}
+    mkBusy=false;
+    if(!mkCounting){btn.disabled=false;btn.textContent=label||"Open Gate"}
+  }
+  mkStatus("Please choose the gate from the list. It is called AGate.");
+  return navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]})
+  .then(function(d){device=d;return device.gatt.connect()})
+  .then(function(server){return server.getPrimaryService(SVC)})
+  .then(function(service){
+    return Promise.all([service.getCharacteristic(TOK),service.getCharacteristic(RES)]);
+  }).then(function(chars){
+    var tokenChar=chars[0],resultChar=chars[1],enc=new TextEncoder();
+    resultChar.oncharacteristicvaluechanged=function(e){accept(e.target.value)};
+    poll=setInterval(function(){
+      if(!device.gatt.connected){clearInterval(poll);return}
+      resultChar.readValue().then(accept).catch(function(){});
+    },250);
+    var chalPromise=waitFor(function(t){return /^CHAL:[0-9a-fA-F]{32}$/.test(t)},window.__aurumMyKeyChalTimeoutMs||8000);
+    return Promise.resolve()
+    .then(function(){return resultChar.startNotifications()}).catch(function(){})
+    .then(function(){return tokenChar.writeValue(enc.encode("TIME "+Math.floor(Date.now()/1000)))})
+    .then(function(){return tokenChar.writeValue(enc.encode("HKCHAL"))})
+    .then(function(){mkStatus("Asking the gate for a fresh challenge…");return chalPromise})
+    .then(function(chal){
+      if(!chal){
+        mkStatus("The gate did not answer with a challenge. Please stand within one metre of the gate, check Bluetooth is ON, and tap Open Gate again.");
+        finish();return null;
+      }
+      var nonce=chal.slice(5).toLowerCase();
+      var message="aurum-hk1|"+nonce+"|"+MK_GATE+"|"+MK_PLOT;
+      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},mkRecord.privateKey,enc.encode(message))
+      .then(function(sigBuf){
+        var sigHex=mkHex(sigBuf);
+        if(sigHex.length!==128)throw new Error("bad signature length");
+        var payload=mkRecord.credential+"~"+sigHex;
+        var finalPromise=waitFor(function(t){
+          return t.indexOf("ENTRY GRANTED")===0||t.indexOf("DENIED")===0;
+        },12000);
+        mkStatus("Sending My Key to the gate…");
+        var chain=Promise.resolve();
+        for(var i=0;i<payload.length;i+=20){
+          (function(chunk){chain=chain.then(function(){return tokenChar.writeValue(enc.encode(chunk))})})(payload.slice(i,i+20));
+        }
+        return chain.then(function(){return tokenChar.writeValue(enc.encode("END"))})
+        .then(function(){mkStatus("Checking with the gate…");return finalPromise});
+      });
+    }).then(function(raw){
+      if(raw===null)return;
+      if(raw&&raw.indexOf("ENTRY GRANTED")===0){
+        finish("Gate open");
+        mkStartCountdown();
+      }else if(raw){
+        mkStatus("Gate stayed shut. The gate did not accept My Key. It may be paused, cancelled or expired — check My Key above, then tap Open Gate again.");
+        finish();
+      }else{
+        mkStatus("The gate did not confirm the result. If the gate light is on, please go in now. Otherwise stand within one metre and tap Open Gate again.");
+        finish();
+      }
+    });
+  }).catch(function(){
+    mkStatus("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate, and choose AGate.");
+    finish();
+  });
+}
+if(el("myKeyCreateBtn"))el("myKeyCreateBtn").addEventListener("click",mkCreate);
+if(el("myKeyOpenBtn"))el("myKeyOpenBtn").addEventListener("click",mkOpen);
+if(el("myKeyPauseBtn"))el("myKeyPauseBtn").addEventListener("click",function(){mkManage("pause")});
+if(el("myKeyResumeBtn"))el("myKeyResumeBtn").addEventListener("click",function(){mkManage("resume")});
+if(el("myKeyRevokeBtn"))el("myKeyRevokeBtn").addEventListener("click",function(){mkManage("revoke")});
+if(el("myKeyRecreateBtn"))el("myKeyRecreateBtn").addEventListener("click",function(){
+  try{localStorage.removeItem("aurumMyKeyCredential")}catch(e){}
+  mkRecord=null;
+  var clear=window.indexedDB?mkStore("readwrite",function(s){return s.delete("mainGateMyKey")}):Promise.resolve();
+  clear.catch(function(){}).then(function(){
+    mkRender();
+    mkCreateStatus("Create a new My Key on this phone. The old key paper cannot open the gate from this phone.");
+    el("myKeyCreateStep").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+});
+window.__aurumMyKeyRefresh=function(){mkRender();if(mkRecord&&mkRecord.privateKey)mkSyncStatus()};
+mkLoad();
 /* ---------- Visitor short link #v=CODE ---------- */
 var m=/(?:^|[#?&])v=([A-Za-z0-9]+)/.exec(location.hash+" "+location.search);
 if(!m)return;
