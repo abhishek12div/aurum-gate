@@ -3095,14 +3095,17 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
   <button class="btn gold wide" id="markRead" style="margin-top:18px">Mark all as read</button>
 </div>
 
-<div class="sheet" id="loginSheet" role="dialog" aria-modal="true" aria-label="Owner login">
+<div class="sheet" id="loginSheet" role="dialog" aria-modal="true" aria-label="Owner sign-in">
   <div class="grab"></div>
-  <h2>Owner login</h2>
-  <p class="sub" id="loginSub">Enter your plot number to open your owner home. Visitor passes are created after Owner sign-in under Visitor Keys.</p>
+  <h2>Owner sign-in</h2>
+  <p class="sub" id="loginSub">Sign in to open your owner home. If the owner sent you a one-tap sign-in link, tap that link instead — no password to type.</p>
   <form id="loginForm" style="margin-top:16px">
-    <label class="f"><span>Your plot number</span><input id="loginPlot" type="text" inputmode="numeric" value="247" placeholder="e.g. 247" autocomplete="off" required></label>
-    <button class="btn gold wide" type="submit">Open my owner home</button>
-    <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:12px 0 0">Your plot home opens here. Creating a visitor pass asks for Owner sign-in under Visitor Keys.</p>
+    <input id="loginPlot" type="hidden" value="247">
+    <label class="f"><span>Owner email</span><input id="loginEmail" type="email" value="owner@example.test" autocomplete="username" required></label>
+    <label class="f"><span>Owner code</span><input id="loginCode" type="password" autocomplete="current-password" placeholder="Your saved owner code" required></label>
+    <button class="btn gold wide" id="loginSigninBtn" type="submit" style="min-height:60px;font-size:18px">Sign in</button>
+    <p id="loginStatus" role="status" aria-live="polite" style="color:var(--muted);font-size:14px;line-height:1.55;margin:12px 0 0"></p>
+    <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:12px 0 0">Visitors do not sign in. A visitor only opens the short pass link the owner sent.</p>
   </form>
   <button class="btn gold wide" id="loginPrivateLink" type="button" style="margin-top:14px;min-height:60px" hidden></button>
   <button class="btn ghost wide" id="loginVisit" style="margin-top:10px">Not an owner yet? Book a site visit</button>
@@ -5477,13 +5480,31 @@ if(guardCheckForm)guardCheckForm.addEventListener("submit",function(e){
 /* ---------- public landing <-> owner login ---------- */
 var pendingView="plot",pendingActivity=null;
 var loginSheet=$("#loginSheet");
+/* sk1.133: Owner login is authentication. Visitor Keys only creates
+   and sends passes; it never carries the sign-in form. */
+function hasOwnerSession(){
+  try{return !!(localStorage.getItem("aurumOwnerToken")||sessionStorage.getItem("aurumOwnerToken"))}catch(e){return false}
+}
+function enterOwnerHome(view){
+  closeSheet();
+  document.body.classList.remove("role-guard","role-admin");
+  setMode("owner");
+  applyPlotEverywhere();
+  if(pendingActivity)selectActivity(pendingActivity);
+  go(view||pendingView||"plot");
+  pendingActivity=null;
+}
 function openLogin(view,activity){
   pendingView=view||"plot";
   pendingActivity=activity||null;
-  $("#loginSub").textContent="Enter your plot number to open your owner home — your plot and your visitor passes.";
+  if(hasOwnerSession()){enterOwnerHome(pendingView);return}
+  $("#loginSub").textContent="Sign in to open your owner home. If the owner sent you a one-tap sign-in link, tap that link instead — no password to type.";
   loginSheet.classList.add("show");scrim.classList.add("show");
-  var lp=$("#loginPlot");if(lp)setTimeout(function(){lp.focus();lp.select()},60);
+  var lc=$("#loginCode");if(lc)setTimeout(function(){lc.focus()},60);
 }
+window.__skOpenOwnerLogin=openLogin;
+window.__skEnterOwnerHome=enterOwnerHome;
+window.__skToast=toast;
 function setMode(mode){
   document.body.setAttribute("data-mode",mode);
   $("#modeSub").textContent=mode==="owner"?"Owner · "+plotLabel():"Jangamakote · North Bengaluru";
@@ -5491,13 +5512,7 @@ function setMode(mode){
 }
 ["loginBtn","loginBtn2"].forEach(function(id){
   var b=document.getElementById(id);
-  if(b)b.addEventListener("click",function(){
-    if(ownerBook&&ownerBook.tokens.length){enterOwnerAccess();toast("Welcome, Owner. Tap Create visitor pass.");}
-    /* A private link with no passes left must never fall through to
-       the plot-number form — say so plainly, no pass has been used. */
-    else if(ownerBook){toast("This private link has no passes left. Please ask for a new private link. No pass has been used.");}
-    else openLogin("plot");
-  });
+  if(b)b.addEventListener("click",function(){openLogin("plot")});
 });
 $$("[data-login-go]").forEach(function(b){
   b.addEventListener("click",function(){openLogin(b.getAttribute("data-login-go"))});
@@ -5505,29 +5520,16 @@ $$("[data-login-go]").forEach(function(b){
 $$("[data-owner-go]").forEach(function(b){
   b.addEventListener("click",function(){
     var target=b.getAttribute("data-owner-go");
-    if(document.body.getAttribute("data-mode")==="owner")go(target);
-    else if(ownerBook&&ownerBook.tokens.length){enterOwnerAccess();toast("Welcome, Owner. Tap Create visitor pass.");}
-    else if(ownerBook){toast("This private link has no passes left. Please ask for a new private link. No pass has been used.");}
+    if(document.body.getAttribute("data-mode")==="owner"&&hasOwnerSession())go(target);
     else openLogin(target);
   });
 });
+/* The real-backend script owns the API call; this form only hands it
+   the email + code. No plot-number fake login remains. */
 $("#loginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  var entered=normalizePlot($("#loginPlot").value);
-  if(!entered){
-    toast("Please write your plot number, for example 247.");
-    $("#loginPlot").focus();
-    return;
-  }
-  currentPlot=entered;
-  closeSheet();
-  document.body.classList.remove("role-guard","role-admin");
-  setMode("owner");
-  applyPlotEverywhere();
-  if(pendingActivity)selectActivity(pendingActivity);
-  go(pendingView);
-  toast("Welcome back — "+plotLabel());
-  pendingActivity=null;
+  document.dispatchEvent(new CustomEvent("aurum:owner-signin",{detail:{
+    email:$("#loginEmail").value.trim(),code:$("#loginCode").value}}));
 });
 $("#viewPublicBtn").addEventListener("click",function(){
   document.body.classList.remove("role-guard","role-admin");
@@ -6270,11 +6272,11 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.132: one-tap owner sign-in link for Dada (no password typing),
-     on sk1.131 no-demo real backend flow. Signed-in owner creates a
-     one-time link; Dada taps once, code is stripped from the URL, session
-     persists on his device. Email+owner code remains fallback only.
-     Local only; deploy backend v3 + upload on Go. -->
+<!-- sk1.133: Owner login is authentication; Visitor Keys only creates
+     and sends visitor passes. Sign-in form lives in the Owner login
+     sheet, one-tap link lands signed-in on My Plot, signed-out Visitor
+     Keys shows one Sign in as Owner button and no code form.
+     Local only; upload on Go. -->
 <style>
 #realBackendCard{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 #realBackendCard h3{font-size:24px;margin:4px 0 8px}
@@ -6285,6 +6287,8 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 #rbOwnerLink{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .rb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.rb-row .btn{flex:1;min-height:54px}
 #rbStatus{margin-top:12px;line-height:1.55;color:var(--muted)}
+#loginSheet label.f input{min-height:54px;font-size:17px;box-sizing:border-box}
+#rbSignedOut{margin-top:14px}
 #visitorOverlay{position:fixed;inset:0;z-index:999;background:#081310;color:#f7f1de;overflow:auto;padding:28px 20px;text-align:center}
 #visitorOverlay h2{font-family:Marcellus,serif;font-size:42px;margin:18px 0 8px}
 #visitorOverlay p{color:#c6d6c7;line-height:1.6;font-size:17px;max-width:520px;margin:10px auto}
@@ -6323,11 +6327,10 @@ function api(path,opts){
 }
 /* ---------- Owner card ---------- */
 var card=document.createElement("div");card.id="realBackendCard";card.className="aurum-visitor-block";
-card.innerHTML='<div class="eyebrow">Visitor Keys · Plot 247</div><h3>Owner sign-in</h3>'+
- '<p class="rb-note">Sign in once. Then create a visitor pass with a short link and send it any way. The visitor installs nothing and taps Open Gate at the gate.</p>'+
- '<div id="rbSignin"><label class="f"><span>Owner email</span><input id="rbEmail" type="email" value="owner@example.test" autocomplete="username"></label>'+
- '<label class="f"><span>Owner code</span><input id="rbCode" type="password" autocomplete="current-password" placeholder="Your saved owner code"></label>'+
- '<button class="btn gold wide" type="button" id="rbSigninBtn" style="min-height:58px;font-size:18px">Sign in</button></div>'+
+card.innerHTML='<div class="eyebrow">Visitor Keys · Plot 247</div><h3>Create a visitor pass</h3>'+
+ '<p class="rb-note">Create a visitor pass with a short link and send it any way. The visitor installs nothing, does not sign in, and taps Open Gate at the gate.</p>'+
+ '<div id="rbSignedOut" hidden><p class="rb-note">Only the signed-in owner can create a visitor pass.</p>'+
+ '<button class="btn gold wide" type="button" id="rbGuardSigninBtn" style="min-height:58px;font-size:18px">Sign in as Owner</button></div>'+
  '<div id="rbCreate" hidden><p class="rb-note"><b>Signed in.</b> Alerts now come from the real gate service.</p>'+
  '<label class="f"><span>Visitor name</span><input id="rbName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>'+
  '<label class="f"><span>Visitor type</span><select id="rbType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>'+
@@ -6349,22 +6352,40 @@ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(card,anchor);
 function status(t){var s=el("rbStatus");if(s)s.textContent=t}
 var alertsTimer=null;
 function startAlerts(){if(alertsTimer)return;alertsTimer=setInterval(refreshAlerts,15000)}
-function signedInUi(){el("rbSignin").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}}
-el("rbSigninBtn").addEventListener("click",function(){
-  status("Signing in…");
-  api("/auth/mock-otp",{method:"POST",body:{email:el("rbEmail").value.trim(),otp:el("rbCode").value}})
+function loginStatus(t){var s=el("loginStatus");if(s)s.textContent=t}
+function openOwnerLogin(view){
+  if(window.__skOpenOwnerLogin)window.__skOpenOwnerLogin(view||"plot");
+  else{var b=el("loginBtn");if(b)b.click()}
+}
+function signedInUi(){el("rbSignedOut").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}}
+el("rbGuardSigninBtn").addEventListener("click",function(){openOwnerLogin("visitors")});
+/* Owner sign-in form lives in the Owner login sheet (sk1.133). */
+document.addEventListener("aurum:owner-signin",function(e){
+  var email=(e.detail&&e.detail.email)||"",code=(e.detail&&e.detail.code)||"";
+  var btn=el("loginSigninBtn");if(btn)btn.disabled=true;
+  loginStatus("Signing in…");
+  api("/auth/mock-otp",{method:"POST",body:{email:email,otp:code}})
   .then(function(r){
-    if(r.status!==200||!r.body.token){status("Sign-in failed. Please check the owner code and try again.");return}
+    if(btn)btn.disabled=false;
+    if(r.status!==200||!r.body.token){loginStatus("Sign-in failed. Please check the owner code and try again.");return}
     saveToken(r.body.token);
-    el("rbCode").value="";status("Signed in. You can create a visitor pass now.");signedInUi();
-  }).catch(function(){status("Could not reach the Aurum service. Please check internet and try again.")});
+    if(el("loginCode"))el("loginCode").value="";
+    loginStatus("");
+    signedInUi();
+    if(window.__skEnterOwnerHome)window.__skEnterOwnerHome("plot");
+    if(window.__skToast)window.__skToast("Welcome, Owner. You are signed in.");
+    status("Signed in. Create a visitor pass here when you are ready.");
+  }).catch(function(){
+    if(btn)btn.disabled=false;
+    loginStatus("Could not reach the Aurum service. Please check internet and try again.");
+  });
 });
 el("rbCreateBtn").addEventListener("click",function(){
   var name=el("rbName").value.trim()||"Guest";
   status("Creating pass…");
   api("/passes/create",{method:"POST",body:{visitorName:name,type:el("rbType").value,entries:1}})
   .then(function(r){
-    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");return}
+    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");openOwnerLogin("visitors");return}
     if(r.status!==201){status("Pass could not be created. Please try again.");return}
     var code=r.body.pass.shortCode;
     var link=location.origin+location.pathname+"#v="+code;
@@ -6384,7 +6405,7 @@ el("rbSigninLinkBtn").addEventListener("click",function(){
   status("Creating owner sign-in link…");
   api("/auth/signin-link",{method:"POST",body:{}})
   .then(function(r){
-    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");return}
+    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");openOwnerLogin("visitors");return}
     if(r.status!==201||!r.body.code){status((r.body&&r.body.error)||"Sign-in link could not be created. Please try again.");return}
     var link=location.origin+location.pathname+"#ownerSignin="+r.body.code;
     var msg="Hello, tap this link to sign in as Owner for Silver Kites. No password to type.\nIt works once and expires in 30 minutes, so please tap it now:\n"+link;
@@ -6399,11 +6420,11 @@ el("rbSigninLinkCopy").addEventListener("click",function(){
   var t=el("rbSigninLinkMessage");t.focus();t.select();
   if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){status("Owner sign-in message copied.")});
 });
-function openOwnerVisitor(){
+function openOwnerPlot(){
+  if(window.__skEnterOwnerHome){window.__skEnterOwnerHome("plot");return}
   document.body.setAttribute("data-mode","owner");
-  var nav=document.querySelector('.bottomnav.owner-only [data-nav="visitors"]');
+  var nav=document.querySelector('.bottomnav.owner-only [data-nav="plot"]');
   if(nav)nav.click();
-  if(card.scrollIntoView)card.scrollIntoView({behavior:"smooth",block:"start"});
 }
 /* ---------- One-tap owner sign-in link #ownerSignin=CODE ---------- */
 var signinMatch=/(?:^|[#?&])ownerSignin=([0-9a-fA-F]{48})/.exec(location.hash+" "+location.search);
@@ -6412,21 +6433,23 @@ if(signinMatch){
   /* Strip the code from URL/history before exchange, so it is not left
      in the address bar, screenshots or browser history. */
   try{history.replaceState(null,"",location.pathname+location.search.replace(/[?&]ownerSignin=[0-9a-fA-F]{48}/,""))}catch(e){}
-  openOwnerVisitor();
-  status("Signing you in…");
+  openOwnerLogin("plot");
+  loginStatus("Signing you in…");
   api("/auth/signin-link/exchange",{method:"POST",body:{code:signinCode}})
   .then(function(r){
     if(r.status!==200||!r.body.token){
       signedInUi();
-      status((r.body&&r.body.error)||"This sign-in link cannot be used. Please ask the owner for a new link.");
+      loginStatus((r.body&&r.body.error)||"This sign-in link cannot be used. Please ask the owner for a new link.");
       return;
     }
     saveToken(r.body.token);
-    signedInUi();openOwnerVisitor();
-    status("Welcome, Owner. You are signed in. Create a visitor pass below.");
+    signedInUi();openOwnerPlot();
+    loginStatus("");
+    if(window.__skToast)window.__skToast("Welcome, Owner. You are signed in.");
+    status("Signed in. Create a visitor pass here when you are ready.");
   }).catch(function(){
     signedInUi();
-    status("Could not reach the Aurum service. Please check internet and ask the owner for a new sign-in link.");
+    loginStatus("Could not reach the Aurum service. Please check internet and ask the owner for a new sign-in link.");
   });
 }
 /* ---------- Alerts sync ---------- */
