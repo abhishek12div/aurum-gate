@@ -6270,17 +6270,19 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.131: demo-era items removed from visible journey; latest real
-     backend flow only. Owner sign-in, short visitor link, send any way,
-     visitor Open Gate/QR, countdown/locked/reuse denial, real Alerts.
-     My/People Keys labelled Pilot next. Local only; deploy on Go. -->
+<!-- sk1.132: one-tap owner sign-in link for Dada (no password typing),
+     on sk1.131 no-demo real backend flow. Signed-in owner creates a
+     one-time link; Dada taps once, code is stripped from the URL, session
+     persists on his device. Email+owner code remains fallback only.
+     Local only; deploy backend v3 + upload on Go. -->
 <style>
 #realBackendCard{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 #realBackendCard h3{font-size:24px;margin:4px 0 8px}
 #realBackendCard .rb-note{color:var(--muted);line-height:1.55}
 #realBackendCard label.f{display:block;margin:14px 0}
 #realBackendCard input{width:100%;box-sizing:border-box;min-height:52px;font-size:17px}
-#rbResult{margin-top:16px}#rbResult textarea{width:100%;box-sizing:border-box;min-height:110px;font-size:15px}
+#rbResult,#rbSigninLinkResult{margin-top:16px}#rbResult textarea,#rbSigninLinkResult textarea{width:100%;box-sizing:border-box;min-height:110px;font-size:15px}
+#rbOwnerLink{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .rb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.rb-row .btn{flex:1;min-height:54px}
 #rbStatus{margin-top:12px;line-height:1.55;color:var(--muted)}
 #visitorOverlay{position:fixed;inset:0;z-index:999;background:#081310;color:#f7f1de;overflow:auto;padding:28px 20px;text-align:center}
@@ -6310,7 +6312,9 @@ var API="https://aurum-gate-pilot.aurumgatepilot.workers.dev";
 var SVC="a1b2c3d4-0001-4000-8000-000000000001",TOK="a1b2c3d4-0002-4000-8000-000000000002",RES="a1b2c3d4-0003-4000-8000-000000000003";
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function token(){try{return sessionStorage.getItem("aurumOwnerToken")||""}catch(e){return""}}
+function token(){try{return localStorage.getItem("aurumOwnerToken")||sessionStorage.getItem("aurumOwnerToken")||""}catch(e){return""}}
+function saveToken(t){try{localStorage.setItem("aurumOwnerToken",t)}catch(e){}try{sessionStorage.setItem("aurumOwnerToken",t)}catch(e){}}
+function clearToken(){try{localStorage.removeItem("aurumOwnerToken")}catch(e){}try{sessionStorage.removeItem("aurumOwnerToken")}catch(e){}}
 function api(path,opts){
   opts=opts||{};var h={"content-type":"application/json"};
   if(token())h.authorization="Bearer "+token();
@@ -6331,19 +6335,28 @@ card.innerHTML='<div class="eyebrow">Visitor Keys · Plot 247</div><h3>Owner sig
  '<div id="rbResult" hidden><p class="rb-note">Short visitor link ready. Send it any way. The visitor installs nothing.</p>'+
  '<textarea id="rbMessage" readonly></textarea><div class="rb-row">'+
  '<a class="btn gold" id="rbWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Send on WhatsApp</a>'+
- '<button class="btn" type="button" id="rbCopy">Copy message</button></div></div></div>'+
+ '<button class="btn" type="button" id="rbCopy">Copy message</button></div></div>'+
+ '<div id="rbOwnerLink"><p class="rb-note"><b>Owner sign-in link</b></p>'+
+ '<p class="rb-note">For the owner: tap the link once and sign in. No password to type. The link works once and expires in 30 minutes. Send it only to the owner.</p>'+
+ '<button class="btn wide" type="button" id="rbSigninLinkBtn" style="min-height:58px;font-size:18px">Create owner sign-in link</button>'+
+ '<div id="rbSigninLinkResult" hidden><p class="rb-note">Owner sign-in link ready. Send it privately to the owner now. Anyone holding it can sign in until it is used or expires.</p>'+
+ '<textarea id="rbSigninLinkMessage" readonly></textarea><div class="rb-row">'+
+ '<a class="btn gold" id="rbSigninLinkWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Send on WhatsApp</a>'+
+ '<button class="btn" type="button" id="rbSigninLinkCopy">Copy message</button></div></div></div></div>'+
  '<div id="rbStatus" role="status"></div>';
 var anchor=el("ownerAccessCard");
 if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(card,anchor);
 function status(t){var s=el("rbStatus");if(s)s.textContent=t}
-function signedInUi(){el("rbSignin").hidden=!!token();el("rbCreate").hidden=!token();if(token())refreshAlerts()}
+var alertsTimer=null;
+function startAlerts(){if(alertsTimer)return;alertsTimer=setInterval(refreshAlerts,15000)}
+function signedInUi(){el("rbSignin").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}}
 el("rbSigninBtn").addEventListener("click",function(){
   status("Signing in…");
   api("/auth/mock-otp",{method:"POST",body:{email:el("rbEmail").value.trim(),otp:el("rbCode").value}})
   .then(function(r){
     if(r.status!==200||!r.body.token){status("Sign-in failed. Please check the owner code and try again.");return}
-    try{sessionStorage.setItem("aurumOwnerToken",r.body.token)}catch(e){}
-    el("rbCode").value="";setInterval(refreshAlerts,15000);status("Signed in. You can create a real visitor pass now.");signedInUi();
+    saveToken(r.body.token);
+    el("rbCode").value="";status("Signed in. You can create a visitor pass now.");signedInUi();
   }).catch(function(){status("Could not reach the Aurum service. Please check internet and try again.")});
 });
 el("rbCreateBtn").addEventListener("click",function(){
@@ -6351,7 +6364,7 @@ el("rbCreateBtn").addEventListener("click",function(){
   status("Creating pass…");
   api("/passes/create",{method:"POST",body:{visitorName:name,type:el("rbType").value,entries:1}})
   .then(function(r){
-    if(r.status===401){try{sessionStorage.removeItem("aurumOwnerToken")}catch(e){}signedInUi();status("Sign-in finished. Please sign in again.");return}
+    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");return}
     if(r.status!==201){status("Pass could not be created. Please try again.");return}
     var code=r.body.pass.shortCode;
     var link=location.origin+location.pathname+"#v="+code;
@@ -6367,6 +6380,55 @@ el("rbCopy").addEventListener("click",function(){
   var t=el("rbMessage");t.focus();t.select();
   if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){status("Message copied.")});
 });
+el("rbSigninLinkBtn").addEventListener("click",function(){
+  status("Creating owner sign-in link…");
+  api("/auth/signin-link",{method:"POST",body:{}})
+  .then(function(r){
+    if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");return}
+    if(r.status!==201||!r.body.code){status((r.body&&r.body.error)||"Sign-in link could not be created. Please try again.");return}
+    var link=location.origin+location.pathname+"#ownerSignin="+r.body.code;
+    var msg="Hello, tap this link to sign in as Owner for Silver Kites. No password to type.\nIt works once and expires in 30 minutes, so please tap it now:\n"+link;
+    el("rbSigninLinkMessage").value=msg;
+    el("rbSigninLinkWhats").href="https://wa.me/?text="+encodeURIComponent(msg);
+    el("rbSigninLinkResult").hidden=false;
+    status("Owner sign-in link ready. Send it privately to the owner now.");
+    el("rbSigninLinkResult").scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(){status("Could not reach the Aurum service. No sign-in link was created.")});
+});
+el("rbSigninLinkCopy").addEventListener("click",function(){
+  var t=el("rbSigninLinkMessage");t.focus();t.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){status("Owner sign-in message copied.")});
+});
+function openOwnerVisitor(){
+  document.body.setAttribute("data-mode","owner");
+  var nav=document.querySelector('.bottomnav.owner-only [data-nav="visitors"]');
+  if(nav)nav.click();
+  if(card.scrollIntoView)card.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* ---------- One-tap owner sign-in link #ownerSignin=CODE ---------- */
+var signinMatch=/(?:^|[#?&])ownerSignin=([0-9a-fA-F]{48})/.exec(location.hash+" "+location.search);
+if(signinMatch){
+  var signinCode=signinMatch[1].toLowerCase();
+  /* Strip the code from URL/history before exchange, so it is not left
+     in the address bar, screenshots or browser history. */
+  try{history.replaceState(null,"",location.pathname+location.search.replace(/[?&]ownerSignin=[0-9a-fA-F]{48}/,""))}catch(e){}
+  openOwnerVisitor();
+  status("Signing you in…");
+  api("/auth/signin-link/exchange",{method:"POST",body:{code:signinCode}})
+  .then(function(r){
+    if(r.status!==200||!r.body.token){
+      signedInUi();
+      status((r.body&&r.body.error)||"This sign-in link cannot be used. Please ask the owner for a new link.");
+      return;
+    }
+    saveToken(r.body.token);
+    signedInUi();openOwnerVisitor();
+    status("Welcome, Owner. You are signed in. Create a visitor pass below.");
+  }).catch(function(){
+    signedInUi();
+    status("Could not reach the Aurum service. Please check internet and ask the owner for a new sign-in link.");
+  });
+}
 /* ---------- Alerts sync ---------- */
 function refreshAlerts(){
   if(!token())return;
@@ -6383,7 +6445,7 @@ function refreshAlerts(){
     })});
   }).catch(function(){});
 }
-if(token())setInterval(refreshAlerts,15000);
+if(token())startAlerts();
 document.querySelectorAll('[data-nav="alerts"]').forEach(function(b){b.addEventListener("click",refreshAlerts)});
 signedInUi();
 /* ---------- Visitor short link #v=CODE ---------- */
