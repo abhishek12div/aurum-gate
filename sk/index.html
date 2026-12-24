@@ -168,6 +168,7 @@ h1,h2,h3{font-family:"Marcellus",serif;font-weight:400;margin:0}
 .mapbox{background:#0d2018;border:1px solid var(--line2);border-radius:18px;padding:10px}
 .mapbox svg{width:100%;height:auto;display:block}
 .plot-rect{cursor:pointer;transition:opacity .15s}
+.map-label,.map-label-pill,.mine-ring,.mine-text{pointer-events:none}
 .plot-rect:hover{opacity:.75}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:14.5px;color:var(--muted);font-weight:600}
 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:7px;border:1px solid rgba(255,255,255,.18)}
@@ -1428,7 +1429,7 @@ html,body{overflow-x:clip}
    return, revocation/recovery, tested gate kit. Owner entry here is
    demo plot-number only and proves no ownership. */
 .min-hidden{display:none!important}
-.bottomnav.owner-only{grid-template-columns:1fr 1fr;max-width:420px}
+.bottomnav.owner-only{grid-template-columns:repeat(4,1fr);max-width:560px}
 .bottomnav.public-only{grid-template-columns:repeat(4,1fr)}
 .owner-actions{grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .owner-actions .action{min-height:150px;padding:24px}
@@ -1462,8 +1463,17 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 .mykey-stat b{display:block;font-size:28px;color:var(--ink)}
 .mykey-stat span{color:var(--muted);font-size:14px;font-weight:700}
 @media(max-width:640px){.mykey-stats{grid-template-columns:1fr}.mykey-step{padding:18px}}
+/* sk1.127: Alerts is its own owner section, never inside Keys. */
+.alerts-wrap{max-width:760px;margin:30px auto 0}
+.alerts-head h2{font-size:clamp(42px,6.4vw,60px);line-height:1.05;margin:8px 0 14px}
+.alerts-head p{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px}
+.alert-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.alert-step{border:1px solid var(--line2);border-radius:20px;padding:18px;background:rgba(8,19,16,.34)}
+.alert-step b{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
+.alert-step span{color:var(--muted);line-height:1.55}
+@media(max-width:640px){.alert-steps{grid-template-columns:1fr}.alert-step{padding:16px}.owner-actions{grid-template-columns:1fr 1fr}.owner-actions .action{min-height:118px;padding:16px}.owner-actions .action b{font-size:18px}}
 .aurum-tab:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style>
-<!-- Aurum overnight sk1.21: AI support/anomaly/maintenance boundary + final naming. Local candidate only; live demo unchanged. -->
+<!-- Aurum overnight sk1.21 + sk1.127: Alerts own section, out of Keys. Local candidate only; live demo unchanged. -->
 </head>
 <body data-mode="public">
 <div id="bootSplash" role="status"><div class="bs-dot" aria-hidden="true"></div><div class="bs-title">Welcome</div><div class="bs-sub">Opening your private pass page… please wait a few seconds. No login and no secret to type.</div></div>
@@ -1486,7 +1496,9 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     </nav>
     <nav class="owner-only" aria-label="Owner app">
       <button data-nav="plot" aria-current="page">My Plot</button>
+      <button data-nav="alerts">Alerts</button>
       <button data-nav="keys" data-aurum-nav="key">Keys</button>
+      <button data-nav="visitors" data-aurum-nav="visitor">Visitor</button>
     </nav>
     <button class="loginbtn public-only" id="loginBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -2279,7 +2291,9 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <b>My Plot</b><span id="myPlotActionSub">Plot 247 · Land and layout</span>
       <span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </button>
-    <button class="action" data-nav="keys"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg></span><b>Keys</b><span>My Keys and Visitor Keys</span><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="action" data-nav="alerts"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><b>Alerts</b><span>Who tried to get in</span><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="action" data-nav="keys"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg></span><b>Keys</b><span>My Keys and People Keys</span><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="action" data-nav="visitors"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><b>Visitor</b><span>Guest pass, one entry</span><span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </nav>
 
   <div class="card progress-card min-hidden" aria-label="Development progress">
@@ -2311,6 +2325,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span><i style="background:#5c6b5e"></i>Sold</span>
           <span><i style="background:#7fb069"></i>Park</span>
           <span><i style="background:#3d6e8f"></i>Lake</span>
+          <span><i style="background:#8a6d2f"></i>Clubhouse</span>
         </div>
         <div class="map-note" id="mapNote"><b>Plot 247 — yours.</b> East facing, 40 × 60 ft, on the 30 ft lake road.</div>
         <button class="btn wide" id="showMyPlot" style="margin-top:14px">Show my plot (247)</button>
@@ -2380,6 +2395,33 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     </div>
     <div class="card">
       <div class="doc-list" id="docList"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ================= ALERTS (owner) ================= -->
+<div class="view" id="view-alerts">
+  <section class="alerts-wrap">
+    <div class="alerts-head">
+      <div class="eyebrow">Alerts · Plot 247</div>
+      <h2>Who tried to get in</h2>
+      <p><b>Keys open the gate. This page only watches.</b> If someone tries with a key that should not work, the gate stays shut and you are told.</p>
+    </div>
+    <div class="alert-steps" aria-label="How alerts work">
+      <div class="alert-step"><b>1 · Someone tries</b><span>A cancelled key, a used pass, or the wrong time.</span></div>
+      <div class="alert-step"><b>2 · The gate stays shut</b><span>No valid key means no entry.</span></div>
+      <div class="alert-step"><b>3 · You are told</b><span>You and the guard get an alert. Nothing is silent.</span></div>
+    </div>
+    <div class="people-card" id="intrusionCard">
+      <div class="eyebrow">Safety alerts</div>
+      <h3>No silent entry</h3>
+      <p style="color:var(--muted);line-height:1.55">What you do: nothing urgent. The gate stayed shut. Check here when you are free.</p>
+      <div id="intrusionList"><p style="color:var(--muted)">Nothing to worry about. No one has tried a wrong key in this demo.</p></div>
+      <div class="people-row"><b>Guard opens the gate by hand</b><p>It is recorded, and you are told. A guard opening is never silent.</p></div>
+      <div class="people-row"><b>Coming later: movement with no key</b><p>Radar notices movement and wakes the camera. If no valid key was used at that time, you get an alert with a clip.</p></div>
+      <button class="btn wide" type="button" id="intrusionTest" style="min-height:56px">See an example alert</button>
+      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Example only, not happening now. Real alerts come from the gate.</p>
     </div>
   </section>
 </div>
@@ -2599,7 +2641,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="frow"><label class="f"><span>Days</span><select id="peopleDays"><option>Every day</option><option>Weekdays</option><option>Weekends</option></select></label>
 <label class="f"><span>Time</span><select id="peopleTime"><option>Any time</option><option>6 am - 10 pm</option><option>9 am - 12 noon</option><option>9 am - 6 pm</option></select></label></div>
 <button class="btn gold wide" type="submit" style="min-height:64px">Create People Key</button>
-<div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div><div class="people-card" id="intrusionCard"><div class="eyebrow">Intrusion activity check</div><h3>No silent entry</h3><p style="color:var(--muted);line-height:1.55">Alerts for cancelled key use, wrong time, repeated denied tries and guard override.</p><div id="intrusionList"><p style="color:var(--muted)">No intrusion activity in this demo.</p></div><div class="people-row"><b>Guard fallback</b><p>iPhone visitor: guard scans QR. Override is logged and owner is alerted.</p></div><div class="people-row"><b>Radar + camera, later</b><p>Movement wakes camera. No valid key at that time means intrusion alert with clip.</p></div><div class="people-row"><b>AI watches, owner decides</b><p>AI explains denied entry, spots misuse and warns reader trouble. AI never grants entry.</p></div><button class="btn wide" type="button" id="intrusionTest">See an intrusion alert</button></div></section>
+<div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div></section>
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
       <h3>My Keys</h3>
@@ -3202,7 +3244,9 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
 <nav class="bottomnav owner-only" aria-label="Owner app">
   <button data-nav="plot" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>My Plot</button>
+  <button data-nav="alerts"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>Alerts</button>
   <button data-nav="keys" data-aurum-nav="key"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>Keys</button>
+  <button data-nav="visitors" data-aurum-nav="visitor"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Visitor</button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -3487,34 +3531,48 @@ function el(name,attrs,parent){
   return n;
 }
 var map=$("#layoutMap");
+/* Layout diagram on one clean grid (sk1.126): every plot tile is 36x36 on a
+   42px pitch, and no tile, park, lake, clubhouse, roof or label pill overlaps
+   a neighbour or a road. Roads: main y200-226, lake y340-360,
+   vertical x300-324 and x484-504. Geometry is asserted in
+   test-map-diagram.mjs at phone + desktop widths. */
 /* ground */
 el("rect",{x:0,y:0,width:640,height:460,rx:14,fill:"#10241a"},map);
 /* roads */
-el("rect",{x:0,y:208,width:640,height:26,fill:"#31463a"},map);
-el("rect",{x:296,y:0,width:26,height:460,fill:"#31463a"},map);
-el("rect",{x:0,y:352,width:640,height:20,fill:"#2b4034"},map);
-el("rect",{x:478,y:0,width:20,height:460,fill:"#2b4034"},map);
-for(var dx=8;dx<640;dx+=34)el("rect",{x:dx,y:219,width:16,height:3,rx:1.5,fill:"rgba(232,205,143,.5)"},map);
-/* lake */
-el("ellipse",{cx:128,cy:408,rx:112,ry:42,fill:"#3d6e8f"},map);
-el("ellipse",{cx:104,cy:396,rx:52,ry:16,fill:"rgba(255,255,255,.14)"},map);
-/* park */
-el("rect",{x:520,y:382,width:104,height:62,rx:12,fill:"#7fb069"},map);
-el("rect",{x:24,y:24,width:120,height:64,rx:12,fill:"#5d8a52"},map);
-/* clubhouse */
-el("rect",{x:520,y:250,width:96,height:78,rx:10,fill:"#8a6d2f"},map);
-el("path",{d:"M512 252 L568 222 L624 252 Z",fill:"#c9a45c"},map);
+el("rect",{x:0,y:200,width:640,height:26,fill:"#31463a",class:"road-shape","data-road":"main"},map);
+el("rect",{x:300,y:0,width:24,height:460,fill:"#31463a",class:"road-shape","data-road":"vertical-west"},map);
+el("rect",{x:0,y:340,width:640,height:20,fill:"#2b4034",class:"road-shape","data-road":"lake"},map);
+el("rect",{x:484,y:0,width:20,height:460,fill:"#2b4034",class:"road-shape","data-road":"vertical-east"},map);
+for(var dx=8;dx<640;dx+=34)el("rect",{x:dx,y:211,width:16,height:3,rx:1.5,fill:"rgba(232,205,143,.5)",class:"road-dash"},map);
+/* lake: clear of the lake road (ends y360, lake starts y370) */
+el("ellipse",{cx:128,cy:408,rx:108,ry:38,fill:"#3d6e8f",class:"lake-shape"},map);
+el("ellipse",{cx:100,cy:392,rx:48,ry:12,fill:"rgba(255,255,255,.14)"},map);
+/* parks: top park clear of tiles (x152+, y108+); bottom park labelled */
+el("rect",{x:20,y:20,width:122,height:78,rx:12,fill:"#5d8a52",class:"park-shape","data-park":"top"},map);
+el("rect",{x:516,y:374,width:104,height:62,rx:12,fill:"#7fb069",class:"park-shape","data-park":"bottom"},map);
+/* clubhouse: roof apex y232 stays below the main road (ends y226) and
+   inside the clubhouse width, so it crosses no road and no tile */
+el("rect",{x:516,y:250,width:104,height:72,rx:10,fill:"#8a6d2f",class:"clubhouse-body"},map);
+el("path",{d:"M516 250 L568 232 L620 250 Z",fill:"#c9a45c",class:"clubhouse-roof"},map);
 
 function label(x,y,text,fill,size){
-  var t=el("text",{x:x,y:y,"text-anchor":"middle",fill:fill||"#cfe0d2","font-size":size||13,"font-weight":700,"font-family":"Manrope,sans-serif"},map);
+  var t=el("text",{x:x,y:y,"text-anchor":"middle",fill:fill||"#cfe0d2","font-size":size||13,"font-weight":700,"font-family":"Manrope,sans-serif",class:"map-label","data-label":text},map);
   t.textContent=text;return t;
 }
-label(84,60,"Park","#eaf3df",13);
-label(128,413,"Lake","#eaf4fb",14);
-label(568,296,"Clubhouse","#fff3d6",13);
-label(568,314,"68% built","#f0deb2",11);
-label(150,226,"Main road","rgba(232,205,143,.75)",11);
-label(309,196,"",null,11);
+/* Road labels sit in opaque pills drawn over the road dashes, so no dash
+   strikes through the words and no label touches a tile. */
+function roadLabel(cx,cy,text){
+  el("rect",{x:cx-46,y:cy-10,width:92,height:20,rx:10,fill:"#10241a",stroke:"rgba(232,205,143,.55)","stroke-width":1,class:"map-label-pill","data-label":text},map);
+  label(cx,cy+4,text,"#e8cd8f",11);
+}
+label(81,64,"Park","#eaf3df",13);
+label(568,410,"Park","#17301f",13);
+label(128,418,"Lake","#eaf4fb",14);
+label(568,286,"Clubhouse","#fff3d6",13);
+label(568,304,"68% built","#f0deb2",11);
+roadLabel(58,213,"Main gate");
+roadLabel(200,213,"Main road");
+roadLabel(200,350,"Lake road");
 
 /* plots: deterministic pattern */
 var note=$("#mapNote");
@@ -3535,24 +3593,29 @@ function refreshMapPlot(){
     ?"<b>"+plotLabel()+" — yours.</b> East facing, 40 × 60 ft, on the 30 ft lake road."
     :"<b>"+plotLabel()+" — yours.</b> Its position and plot details will appear once estate records are connected.";
 }
+/* Blocks on the shared 42px pitch; each block stays inside its road-bounded
+   cell, so tiles never overlap each other, a road, a park, the lake or the
+   clubhouse. West cell x20-272, middle x336-456, east x516-606. */
 var blocks=[
-  {x:160,y:24,cols:3,rows:3},{x:338,y:24,cols:3,rows:3},{x:514,y:24,cols:2,rows:3},
-  {x:24,y:104,cols:5,rows:2},{x:338,y:104,cols:3,rows:2},{x:514,y:104,cols:2,rows:2},
-  {x:24,y:250,cols:5,rows:2},{x:338,y:250,cols:3,rows:2},
-  {x:338,y:388,cols:3,rows:1}
+  {x:152,y:20,cols:3,rows:4},{x:336,y:20,cols:3,rows:4},{x:528,y:20,cols:2,rows:4},
+  {x:20,y:108,cols:3,rows:2},
+  {x:20,y:242,cols:6,rows:2},{x:336,y:242,cols:3,rows:2},
+  {x:336,y:372,cols:3,rows:2}
 ];
 var seed=7;
 function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
 var mine=null;
 blocks.forEach(function(b){
   for(var r=0;r<b.rows;r++)for(var c=0;c<b.cols;c++){
-    var x=b.x+c*44,y=b.y+r*46;
-    var isMine=(b.x===24&&b.y===250&&r===1&&c===3);
+    var x=b.x+c*42,y=b.y+r*42;
+    var isMine=(b.x===20&&b.y===242&&r===1&&c===3);
     var sold=rnd()<0.55;
-    var rect=el("rect",{x:x,y:y,width:38,height:40,rx:5,class:"plot-rect",
+    var rect=el("rect",{x:x,y:y,width:36,height:36,rx:5,class:"plot-rect","data-mine":isMine?"1":"0",
       fill:isMine?"#c9a45c":(sold?"#5c6b5e":"#2e5e42"),
       stroke:isMine?"#e8cd8f":"rgba(255,255,255,.14)","stroke-width":isMine?2.5:1},map);
-    var hit=el("rect",{x:x-3,y:y-3,width:44,height:46,fill:"transparent",class:"plot-rect"},map);
+    /* Tap target is exactly the tile: an oversized hit rect would overlap
+       neighbouring tiles and steal their taps. */
+    var hit=el("rect",{x:x,y:y,width:36,height:36,fill:"transparent",class:"plot-hit"},map);
     var cell={rect:rect,hit:hit,isMine:isMine,sold:sold,num:0};
     plotCells.push(cell);
     (function(cell){
@@ -3566,21 +3629,18 @@ blocks.forEach(function(b){
     })(cell);
     if(isMine){
       mine={x:x,y:y};
-      var t=el("text",{x:x+19,y:y+25,"text-anchor":"middle",fill:"#1c1503","font-size":13,"font-weight":800,"font-family":"Manrope,sans-serif"},map);
+      /* Gold ring inside the 6px grid gap: no pin covering the plot above,
+         no expanding pulse covering neighbours. Ring x-3..x+39 leaves a
+         3px clear gap to the next tile at x+42. */
+      el("rect",{x:x-3,y:y-3,width:42,height:42,rx:8,fill:"none",stroke:"#e8cd8f","stroke-width":2.5,class:"mine-ring"},map);
+      var t=el("text",{x:x+18,y:y+23,"text-anchor":"middle",fill:"#1c1503","font-size":13,"font-weight":800,"font-family":"Manrope,sans-serif",class:"mine-text"},map);
       mineText=t;t.textContent=currentPlot;
-      var pin=el("g",{},map);
-      el("path",{d:"M"+(x+19)+" "+(y-6)+" c-9-11-9-22 0-22 c9 0 9 11 0 22z",fill:"#e8cd8f",stroke:"#1c1503","stroke-width":1.4},pin);
-      el("circle",{cx:x+19,cy:y-18,r:3.4,fill:"#1c1503"},pin);
-      var pulse=el("circle",{cx:x+19,cy:y+20,r:26,fill:"none",stroke:"#e8cd8f","stroke-width":2,opacity:.8},map);
-      var anim=el("animate",{attributeName:"r",values:"24;38",dur:"1.8s",repeatCount:"indefinite"},pulse);
-      el("animate",{attributeName:"opacity",values:".8;0",dur:"1.8s",repeatCount:"indefinite"},pulse);
     }
   }
 });
 var showBtn=document.getElementById("showMyPlot");
 refreshMapPlot();
-if(showBtn)showBtn.addEventListener("click",function(){note.innerHTML=isLiveGatePlot()?"<b>"+plotLabel()+" — yours.</b> East facing, 40 × 60 ft, on the 30 ft lake road, marked in gold with a pin.":"<b>"+plotLabel()+" — yours.</b> Its position will be marked once estate records are connected.";note.scrollIntoView({behavior:"smooth",block:"center"})});
-label(40,196,"Main gate →","rgba(232,205,143,.85)",11).setAttribute("text-anchor","start");
+if(showBtn)showBtn.addEventListener("click",function(){note.innerHTML=isLiveGatePlot()?"<b>"+plotLabel()+" — yours.</b> East facing, 40 × 60 ft, on the 30 ft lake road, ringed in gold.":"<b>"+plotLabel()+" — yours.</b> Its position will be marked once estate records are connected.";note.scrollIntoView({behavior:"smooth",block:"center"})});
 
 /* ---------- nearby places ---------- */
 var ICONS={
@@ -5115,7 +5175,7 @@ if(myKeyOpenBtn)myKeyOpenBtn.addEventListener("click",function(){
 var peopleKeys=[];
 function peopleExpiry(days){return new Date(Date.now()+days*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
 function peopleKeyMessage(k){return "Hello "+k.name+", this is your Silver Kites People Key for "+k.gate+". Valid "+k.days+", "+k.time+", until "+k.expiry+". Key code: "+k.id+". Please do not forward it."}function renderPeopleKeys(){var box=$("#peopleKeyList");if(!box)return;box.innerHTML=peopleKeys.length?"":'<p style="color:var(--muted)">No People Keys yet.</p>';peopleKeys.forEach(function(k){var row=document.createElement("div");row.className="people-row";row.innerHTML="<b></b><p></p><div class=\"people-actions\"><button class=\"btn\" type=\"button\" data-act=\"pause\"></button><button class=\"btn gold\" type=\"button\" data-act=\"send\">Send key</button><button class=\"btn\" type=\"button\" data-act=\"view\">Recipient view</button><button class=\"btn\" type=\"button\" data-act=\"copy\">Copy message</button><button class=\"btn danger\" type=\"button\" data-act=\"revoke\">Cancel key</button></div>";row.querySelector("b").textContent=k.name+" · "+k.role;row.querySelector("p").textContent=k.gate+" · "+k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;row.querySelector("[data-act=pause]").textContent=k.status==="Paused"?"Resume key":"Pause key";row.querySelector("[data-act=pause]").disabled=k.status==="Cancelled";row.querySelector("[data-act=revoke]").disabled=k.status==="Cancelled";row.querySelector("[data-act=view]").addEventListener("click",function(){window.currentPeopleKey=k;$("#peopleRecipient").hidden=false;$("#peopleRecipientTitle").textContent=k.name+" · "+k.gate;$("#peopleRecipientText").textContent=k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;$("#peopleRecipientStatus").textContent="";$("#peopleRecipient").scrollIntoView({behavior:"smooth",block:"center"})});row.querySelector("[data-act=send]").addEventListener("click",function(){var msg=peopleKeyMessage(k);if(navigator.share){navigator.share({title:"Your Silver Kites key",text:msg}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")}});row.querySelector("[data-act=copy]").addEventListener("click",function(){copyText(peopleKeyMessage(k),"People Key message copied. Send it any way you like.")});row.querySelector("[data-act=pause]").addEventListener("click",function(){k.status=k.status==="Paused"?"Active":"Paused";renderPeopleKeys();toast(k.name+" key "+k.status.toLowerCase())});row.querySelector("[data-act=revoke]").addEventListener("click",function(){k.status="Cancelled";renderPeopleKeys();pushLog("denied","People Key cancelled",k.name+" · "+k.gate,"247");toast("People Key cancelled for "+k.name)});box.appendChild(row)})}
-var peopleForm=$("#peopleKeyForm");if(peopleForm)peopleForm.addEventListener("submit",function(e){e.preventDefault();var name=$("#peopleName").value.trim();if(!name)return;var k={id:"PK-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:name,role:$("#peopleRole").value,gate:$("#peopleGate").value,days:$("#peopleDays").value,time:$("#peopleTime").value,expiry:peopleExpiry(+$("#peopleDuration").value),status:"Active",used:0};peopleKeys.unshift(k);renderPeopleKeys();$("#peopleKeyStatus").textContent="People Key ready for "+name+". Send it any way below.";pushLog("made","People Key created",name+" · "+k.role+" · "+k.gate+" · until "+k.expiry,"247")});renderPeopleKeys();var intrusionBtn=$("#intrusionTest");if(intrusionBtn)intrusionBtn.addEventListener("click",function(){$("#intrusionList").innerHTML="<div class=\"people-row\"><b>Cancelled key tried at Main Gate</b><p>Owner and guard alerted. Entry denied and recorded.</p></div>";pushLog("denied","Intrusion activity","Cancelled key tried at Main Gate. Entry denied.","247")});
+var peopleForm=$("#peopleKeyForm");if(peopleForm)peopleForm.addEventListener("submit",function(e){e.preventDefault();var name=$("#peopleName").value.trim();if(!name)return;var k={id:"PK-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:name,role:$("#peopleRole").value,gate:$("#peopleGate").value,days:$("#peopleDays").value,time:$("#peopleTime").value,expiry:peopleExpiry(+$("#peopleDuration").value),status:"Active",used:0};peopleKeys.unshift(k);renderPeopleKeys();$("#peopleKeyStatus").textContent="People Key ready for "+name+". Send it any way below.";pushLog("made","People Key created",name+" · "+k.role+" · "+k.gate+" · until "+k.expiry,"247")});renderPeopleKeys();var intrusionBtn=$("#intrusionTest");if(intrusionBtn)intrusionBtn.addEventListener("click",function(){$("#intrusionList").innerHTML="<div class=\"people-row\"><b>Example: cancelled key tried at Main Gate</b><p>The gate stayed shut. You and the guard would be told, and it would be recorded here.</p></div>";pushLog("denied","Intrusion activity","Cancelled key tried at Main Gate. Entry denied.","247")});
 var peopleOpen=$("#peopleRecipientOpen");if(peopleOpen)peopleOpen.addEventListener("click",function(){var k=window.currentPeopleKey;if(!k)return;if(k.status!=="Active"){$("#peopleRecipientStatus").textContent="Gate denied: this key is "+k.status.toLowerCase()+".";return}k.used++;$("#peopleRecipientStatus").textContent="Gate open for "+k.name+". Entry "+k.used+" recorded in demo.";pushLog("granted",k.name+" entered",k.role+" · "+k.gate+" · People Key","247")});
 /* ---------- Living: association minutes, RSVP, community board ---------- */
 renderExpandable("#minutesList",[
@@ -6127,27 +6187,30 @@ function rule(code,fn){A.rules[code]=fn;return code}
 A.log=log;A.reg=reg;A.rule=rule;
 A.evaluate=function(e){var hits=[];Object.keys(A.rules).forEach(function(c){try{if(A.rules[c](e,A.events))hits.push(c)}catch(_){}});return hits};
 A.simulate=function(kind){
- var map={cancelled:['DENIED_REVOKED','alert','Cancelled key tried at Main Gate. Entry denied.'],
- 'wrong-time':['DENIED_WRONG_TIME','warn','Helper key tried outside its time. Entry denied.'],
- tailgating:['TAILGATING','alert','One key opened the gate, two entries counted. Guard alerted.'],
- 'radar-no-key':['RADAR_NO_KEY','alert','Movement at gate with no valid key. Camera capture requested.'],
- override:['GUARD_OVERRIDE','warn','Guard override used. Owner alerted and entry recorded.'],
- replay:['REPLAY','alert','Used visitor pass tried again. Entry denied.']};
+ var map={cancelled:['DENIED_REVOKED','alert','Cancelled key tried at Main Gate. The gate stayed shut.'],
+ 'wrong-time':['DENIED_WRONG_TIME','warn','Helper key tried outside its time. The gate stayed shut.'],
+ tailgating:['TAILGATING','alert','One key opened the gate, but two entries were counted. The guard was told.'],
+ 'radar-no-key':['RADAR_NO_KEY','alert','Movement at the gate with no valid key. You would be told, with a camera clip.'],
+ override:['GUARD_OVERRIDE','warn','Guard opened the gate by hand. You were told and it was recorded.'],
+ replay:['REPLAY','alert','A used visitor pass was tried again. The gate stayed shut.']};
  var m=map[kind]||map.cancelled;var e=(A.log||log)(m[0],m[1],m[2]);e.validKey=false;return e};
 function render(){var box=document.getElementById('intrusionList');if(!box)return;
- if(!A.events.length){box.innerHTML='<p style="color:var(--muted)">No intrusion activity.</p>';return}
- box.innerHTML=A.events.slice(0,8).map(function(e){return '<div class="people-row"><b>'+e.message+'</b><p>'+e.code+' · '+e.gate+' · '+new Date(e.ts).toLocaleTimeString()+'</p></div>'}).join('')}
+ var shown=A.events.filter(function(e){return e.severity==='alert'||e.severity==='warn'});
+ if(!shown.length){box.innerHTML='<p style="color:var(--muted)">Nothing to worry about. No one has tried a wrong key in this demo.</p>';return}
+ box.innerHTML=shown.slice(0,8).map(function(e){return '<div class="people-row"><b>'+e.message+'</b><p>'+e.gate+' · '+new Date(e.ts).toLocaleTimeString()+'</p></div>'}).join('')}
 A.render=render;
-document.addEventListener('DOMContentLoaded',function(){
+function initAlerts(){
  var card=document.getElementById('intrusionCard');if(!card||document.getElementById('activitySim'))return;
  var d=document.createElement('div');d.id='activitySim';d.className='people-row';
- d.innerHTML='<b>Try an alert</b><p>Demo only. Real alerts come from the gate.</p>'+
- ['cancelled','wrong-time','tailgating','radar-no-key','override','replay'].map(function(k){
-  return '<button class="btn" type="button" data-sim="'+k+'" style="min-height:56px;margin:4px 4px 0 0">'+k.replace(/-/g,' ')+'</button>'}).join('');
+ var labels={cancelled:'Cancelled key','wrong-time':'Wrong time',tailgating:'Two people, one key','radar-no-key':'Movement, no key',override:'Guard opened by hand',replay:'Used pass again'};
+ d.innerHTML='<b>Try an example</b><p>Demo only. Real alerts come from the gate.</p>'+
+ Object.keys(labels).map(function(k){
+  return '<button class="btn" type="button" data-sim="'+k+'" style="min-height:56px;margin:4px 4px 0 0">'+labels[k]+'</button>'}).join('');
  card.appendChild(d);
  d.addEventListener('click',function(ev){var k=ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-sim');if(k)A.simulate(k)});
  render();
-});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAlerts);else initAlerts();
 })();
 </script>
 
