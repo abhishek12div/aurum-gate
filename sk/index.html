@@ -2421,7 +2421,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <div class="people-row"><b>Guard opens the gate by hand</b><p>It is recorded, and you are told. A guard opening is never silent.</p></div>
       <div class="people-row"><b>Coming later: movement with no key</b><p>Radar notices movement and wakes the camera. If no valid key was used at that time, you get an alert with a clip.</p></div>
       <button class="btn wide" type="button" id="intrusionTest" style="min-height:56px">See an example alert</button>
-      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Example only, not happening now. Real alerts come from the gate.</p>
+      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Example only, not happening now. After owner sign-in, real alerts from the service appear above.</p>
     </div>
   </section>
 </div>
@@ -2452,7 +2452,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
-      <p class="aurum-module-note">Demo: My Keys and People Keys simulated. Visitor Keys open the live gate.</p>
+      <p class="aurum-module-note">Real service: sign in below to create a short-link visitor pass. My Keys and People Keys are still preview.</p>
     </div>
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard">
@@ -6382,7 +6382,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>/* sk1.105 Naming consistency guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('names',['My Keys','People Keys','Visitor Keys','Registered locks'])})()}catch(e){}A.releases.push('sk1.105');})();</script>
 
-<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Demo: My Keys and People Keys simulated. Visitor Keys open the live gate.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
+<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Real service: sign in below to create a short-link visitor pass. My Keys and People Keys are still preview.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
 
 <script>/* sk1.107 Activity empty state calm */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('emptyState','No intrusion activity.')})()}catch(e){}A.releases.push('sk1.107');})();</script>
 
@@ -6435,5 +6435,198 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
+<!-- sk1.128 REAL backend candidate: owner sign-in, short visitor link, alerts sync.
+     Live sk1.127 untouched; deploy only on Abhishek Go after Anna test. -->
+<style>
+#realBackendCard{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+#realBackendCard h3{font-size:24px;margin:4px 0 8px}
+#realBackendCard .rb-note{color:var(--muted);line-height:1.55}
+#realBackendCard label.f{display:block;margin:14px 0}
+#realBackendCard input{width:100%;box-sizing:border-box;min-height:52px;font-size:17px}
+#rbResult{margin-top:16px}#rbResult textarea{width:100%;box-sizing:border-box;min-height:110px;font-size:15px}
+.rb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.rb-row .btn{flex:1;min-height:54px}
+#rbStatus{margin-top:12px;line-height:1.55;color:var(--muted)}
+#visitorOverlay{position:fixed;inset:0;z-index:999;background:#081310;color:#f7f1de;overflow:auto;padding:28px 20px;text-align:center}
+#visitorOverlay h2{font-family:Marcellus,serif;font-size:42px;margin:18px 0 8px}
+#visitorOverlay p{color:#c6d6c7;line-height:1.6;font-size:17px;max-width:520px;margin:10px auto}
+#voOpen{min-height:68px;font-size:22px;width:min(420px,100%);margin-top:18px}
+#voQr{background:#fff;border-radius:18px;padding:16px;width:232px;margin:16px auto}
+#voQr img,#voQr canvas,#voQr table{margin:auto}
+</style>
+<script>
+(function(){
+"use strict";
+var API="https://aurum-gate-pilot.aurumgatepilot.workers.dev";
+var SVC="a1b2c3d4-0001-4000-8000-000000000001",TOK="a1b2c3d4-0002-4000-8000-000000000002",RES="a1b2c3d4-0003-4000-8000-000000000003";
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function token(){try{return sessionStorage.getItem("aurumOwnerToken")||""}catch(e){return""}}
+function api(path,opts){
+  opts=opts||{};var h={"content-type":"application/json"};
+  if(token())h.authorization="Bearer "+token();
+  return fetch(API+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{status:r.status,body:j}})});
+}
+/* ---------- Owner card ---------- */
+var card=document.createElement("div");card.id="realBackendCard";card.className="aurum-visitor-block";
+card.innerHTML='<div class="eyebrow">Real service · Plot 247</div><h3>Owner sign-in</h3>'+
+ '<p class="rb-note">Sign in once. Then create a real visitor pass with a short link. The pass is signed by the Aurum service, not stored inside a long link.</p>'+
+ '<div id="rbSignin"><label class="f"><span>Owner email</span><input id="rbEmail" type="email" value="owner@example.test" autocomplete="username"></label>'+
+ '<label class="f"><span>Owner code</span><input id="rbCode" type="password" autocomplete="current-password" placeholder="Your saved owner code"></label>'+
+ '<button class="btn gold wide" type="button" id="rbSigninBtn" style="min-height:58px;font-size:18px">Sign in</button></div>'+
+ '<div id="rbCreate" hidden><p class="rb-note"><b>Signed in.</b> Alerts now come from the real gate service.</p>'+
+ '<label class="f"><span>Visitor name</span><input id="rbName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>'+
+ '<label class="f"><span>Visitor type</span><select id="rbType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>'+
+ '<button class="btn gold wide" type="button" id="rbCreateBtn" style="min-height:62px;font-size:19px">Create real visitor pass</button>'+
+ '<div id="rbResult" hidden><p class="rb-note">Short visitor link ready. Send it any way. The visitor installs nothing.</p>'+
+ '<textarea id="rbMessage" readonly></textarea><div class="rb-row">'+
+ '<a class="btn gold" id="rbWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Send on WhatsApp</a>'+
+ '<button class="btn" type="button" id="rbCopy">Copy message</button></div></div></div>'+
+ '<div id="rbStatus" role="status"></div>';
+var anchor=el("ownerAccessCard");
+if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(card,anchor);
+function status(t){var s=el("rbStatus");if(s)s.textContent=t}
+function signedInUi(){el("rbSignin").hidden=!!token();el("rbCreate").hidden=!token();if(token())refreshAlerts()}
+el("rbSigninBtn").addEventListener("click",function(){
+  status("Signing in…");
+  api("/auth/mock-otp",{method:"POST",body:{email:el("rbEmail").value.trim(),otp:el("rbCode").value}})
+  .then(function(r){
+    if(r.status!==200||!r.body.token){status("Sign-in failed. Please check the owner code and try again.");return}
+    try{sessionStorage.setItem("aurumOwnerToken",r.body.token)}catch(e){}
+    el("rbCode").value="";setInterval(refreshAlerts,15000);status("Signed in. You can create a real visitor pass now.");signedInUi();
+  }).catch(function(){status("Could not reach the Aurum service. Please check internet and try again.")});
+});
+el("rbCreateBtn").addEventListener("click",function(){
+  var name=el("rbName").value.trim()||"Guest";
+  status("Creating pass…");
+  api("/passes/create",{method:"POST",body:{visitorName:name,type:el("rbType").value,entries:1}})
+  .then(function(r){
+    if(r.status===401){try{sessionStorage.removeItem("aurumOwnerToken")}catch(e){}signedInUi();status("Sign-in finished. Please sign in again.");return}
+    if(r.status!==201){status("Pass could not be created. Please try again.");return}
+    var code=r.body.pass.shortCode;
+    var link=location.origin+location.pathname+"#v="+code;
+    var msg="Hello "+name+", you have a visitor pass for Silver Kites, Main Gate.\nAt the gate, tap this link and then tap Open Gate:\n"+link;
+    el("rbMessage").value=msg;
+    el("rbWhats").href="https://wa.me/?text="+encodeURIComponent(msg);
+    el("rbResult").hidden=false;
+    status("Pass ready. Short link code "+code+". Send the message above any way.");
+    el("rbResult").scrollIntoView({behavior:"smooth",block:"center"});
+  }).catch(function(){status("Could not reach the Aurum service. No pass was created.")});
+});
+el("rbCopy").addEventListener("click",function(){
+  var t=el("rbMessage");t.focus();t.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){status("Message copied.")});
+});
+/* ---------- Alerts sync ---------- */
+function refreshAlerts(){
+  if(!token())return;
+  api("/alerts").then(function(r){
+    var list=el("intrusionList");if(!list||r.status!==200)return;
+    var alerts=r.body.alerts||[];
+    if(!alerts.length){list.innerHTML='<p style="color:var(--muted)">No safety alerts from the real service yet.</p>';return}
+    list.innerHTML=alerts.slice(0,10).map(function(a){
+      return '<div class="people-row"><b>'+esc(a.text)+'</b><p>'+esc(new Date(a.at).toLocaleString("en-IN"))+
+      (a.status==="unread"?' · <button type="button" class="btn" data-ack="'+esc(a.id)+'" style="min-height:44px">Mark read</button>':" · Read")+"</p></div>";
+    }).join("");
+    list.querySelectorAll("[data-ack]").forEach(function(b){b.addEventListener("click",function(){
+      api("/alerts/"+encodeURIComponent(b.getAttribute("data-ack"))+"/ack",{method:"POST",body:{}}).then(refreshAlerts);
+    })});
+  }).catch(function(){});
+}
+if(token())setInterval(refreshAlerts,15000);
+document.querySelectorAll('[data-nav="alerts"]').forEach(function(b){b.addEventListener("click",refreshAlerts)});
+signedInUi();
+/* ---------- Visitor short link #v=CODE ---------- */
+var m=/(?:^|[#?&])v=([A-Za-z0-9]+)/.exec(location.hash+" "+location.search);
+if(!m)return;
+var code=m[1].toUpperCase();
+var ov=document.createElement("div");ov.id="visitorOverlay";
+ov.innerHTML='<div class="eyebrow">Silver Kites · Main Gate</div><h2>Visitor Pass</h2>'+
+ '<p id="voText">Checking your pass…</p>'+
+ '<button class="btn gold" type="button" id="voOpen" disabled>Open Gate</button>'+
+ '<div id="voQrWrap" hidden><p id="voQrText">Show this square code to the guard at the gate. Only show it at the gate.</p><div id="voQr"></div>'+
+ '<button class="btn" type="button" id="voHideQr" style="min-height:52px">Hide square code</button></div>'+
+ '<p><button class="btn" type="button" id="voShowQr" style="min-height:52px">Show guard QR</button></p>';
+document.body.appendChild(ov);
+var pass=null,busy=false;
+function vo(t){el("voText").textContent=t}
+function reportToBackend(){
+  return api("/gate/verify",{method:"POST",body:{code:code,gateId:"gate_main"}}).catch(function(){return null});
+}
+api("/v/"+encodeURIComponent(code)).then(function(r){
+  pass=r.body;
+  if(r.status!==200){vo("This pass was not found. Please ask the owner for a new link.");el("voShowQr").hidden=true;return}
+  if(pass.reason==="ALREADY_USED"){
+    vo("This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
+    el("voShowQr").hidden=true;
+    var k="aurumReportedUsed"+code;
+    try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");reportToBackend()}}catch(e){reportToBackend()}
+    return;
+  }
+  if(pass.reason!=="PASS_READY"){vo("This pass cannot be used now. Please ask the owner for a new link.");el("voShowQr").hidden=true;return}
+  vo("Hello "+pass.visitorName+". Stand within about 1 metre of the gate, then tap Open Gate.");
+  if(navigator.bluetooth){el("voOpen").disabled=false}
+  else{vo("Hello "+pass.visitorName+". This phone browser cannot connect to the gate by Bluetooth. Tap Show guard QR and show it to the guard at the gate.");el("voOpen").hidden=true}
+}).catch(function(){vo("Could not reach the Aurum service. Please check internet and open the link again.")});
+var qrTimer=null;
+el("voShowQr").addEventListener("click",function(){
+  el("voQrWrap").hidden=false;
+  if(window.makeQR)makeQR(el("voQr"),location.origin+location.pathname+"#v="+code);
+  clearTimeout(qrTimer);qrTimer=setTimeout(function(){el("voQrWrap").hidden=true},60000);
+});
+el("voHideQr").addEventListener("click",function(){el("voQrWrap").hidden=true;clearTimeout(qrTimer)});
+el("voOpen").addEventListener("click",async function(){
+  if(busy||!pass||!pass.openGateToken)return;busy=true;el("voOpen").disabled=true;
+  var device=null;
+  try{
+    vo("Please choose the gate from the list. It is called AGate.");
+    device=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]});
+    var server=await device.gatt.connect();
+    var service=await server.getPrimaryService(SVC);
+    var tokenChar=await service.getCharacteristic(TOK);
+    var resultChar=await service.getCharacteristic(RES);
+    var enc=new TextEncoder(),raw="",settled=false;
+    var done=new Promise(function(resolve){
+      function accept(v){var t=new TextDecoder().decode(v).trim();
+        if(!settled&&(t.indexOf("ENTRY GRANTED")===0||t.indexOf("DENIED")===0)){settled=true;resolve(t)}}
+      resultChar.oncharacteristicvaluechanged=function(e){accept(e.target.value)};
+      setTimeout(function(){if(!settled){settled=true;resolve("")}},12000);
+      window.__voPoll=setInterval(async function(){
+        if(settled||!device.gatt.connected){clearInterval(window.__voPoll);return}
+        try{accept(await resultChar.readValue())}catch(e){}
+      },250);
+    });
+    try{await resultChar.startNotifications()}catch(e){}
+    await tokenChar.writeValue(enc.encode("END"));
+    await tokenChar.writeValue(enc.encode("TIME "+Math.floor(Date.now()/1000)));
+    vo("Sending your pass to the gate…");
+    var tokenText=pass.openGateToken;
+    for(var i=0;i<tokenText.length;i+=20)await tokenChar.writeValue(enc.encode(tokenText.slice(i,i+20)));
+    await tokenChar.writeValue(enc.encode("END"));
+    vo("Checking with the gate…");
+    raw=await done;clearInterval(window.__voPoll);
+    if(raw.indexOf("ENTRY GRANTED")===0){
+      vo("Gate open. Please go in now. The gate locks again in 10 seconds.");
+      reportToBackend();
+    }else if(raw.indexOf("already used")>=0){
+      vo("This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
+      reportToBackend();
+    }else if(raw){
+      vo("The gate did not accept this pass. Please ask the owner for a new link.");
+      reportToBackend();
+    }else{
+      vo("The gate did not confirm the result. If the gate light is on, please go in now. Please ask the owner before trying again.");
+    }
+  }catch(e){
+    vo("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate again, and choose AGate. Or tap Show guard QR.");
+    el("voOpen").disabled=false;
+  }finally{
+    try{if(device&&device.gatt.connected)device.gatt.disconnect()}catch(e){}
+    busy=false;
+  }
+});
+})();
+</script>
+
 </body>
 </html>
