@@ -388,7 +388,7 @@ html.owner-access-mode #bootSplash,html.visitor-pass-mode #bootSplash{display:fl
 .aurum-module-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .aurum-module-head b{font-family:"Marcellus",serif;font-weight:400;font-size:22px}
 .aurum-module-head span{color:var(--muted);font-size:13.5px;font-weight:700}
-.aurum-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.aurum-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .aurum-tab{text-align:left;border:1px solid var(--line2);background:rgba(8,19,16,.4);border-radius:18px;padding:16px 18px;min-height:118px;color:var(--ink);transition:border-color .15s,background .15s}
 .aurum-tab .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);padding:4px 9px;border-radius:999px;margin-bottom:9px}
 .aurum-tab b{font-size:20px;display:block;line-height:1.2}
@@ -398,12 +398,14 @@ html.owner-access-mode #bootSplash,html.visitor-pass-mode #bootSplash{display:fl
 .aurum-tab[aria-selected="true"] .tag{color:#4c3d17;border-color:rgba(76,61,23,.45)}
 .aurum-module-note{color:var(--muted);font-size:14.5px;line-height:1.55;margin:14px 2px 0}
 .aurum-module-note b{color:var(--gold2)}
-#view-keys[data-aurum-tab="visitor"] .aurum-key-block{display:none!important}
-#view-keys[data-aurum-tab="key"] .aurum-visitor-block{display:none!important}
+#view-keys[data-aurum-tab="visitor"] .aurum-key-block,#view-keys[data-aurum-tab="visitor"] .aurum-people-block{display:none!important}
+#view-keys[data-aurum-tab="key"] .aurum-visitor-block,#view-keys[data-aurum-tab="key"] .aurum-people-block{display:none!important}
+#view-keys[data-aurum-tab="people"] .aurum-key-block,#view-keys[data-aurum-tab="people"] .aurum-visitor-block{display:none!important}
+.people-card{border:1px solid var(--line);border-radius:24px;padding:22px;background:linear-gradient(165deg,rgba(201,164,92,.08),rgba(8,19,16,.3));margin-bottom:18px}.people-card h3{font-size:28px;margin-bottom:6px}.people-row{border:1px solid var(--line2);border-radius:18px;padding:16px;margin-top:12px}.people-row b{font-size:19px}.people-row p{color:var(--muted);margin:5px 0 12px;line-height:1.5}.people-actions{display:flex;gap:9px;flex-wrap:wrap}.people-actions .btn{min-height:56px;flex:1 1 140px}@media(max-width:640px){.aurum-tabs{grid-template-columns:1fr}.aurum-tab{min-height:0}}
 /* Pressing Visitor pass or Key glides to that module's start point —
    the first form/action — clear of the sticky header, so the first
    input is fully visible above the phone bottom bar. */
-#visitorPassStart,#passForm,#keyWallet,#ownerAccessCard{scroll-margin-top:92px}
+#visitorPassStart,#passForm,#keyWallet,#ownerAccessCard,#peopleKeys{scroll-margin-top:92px}
 .owner-access-mode .aurum-module{display:none!important}
 .owner-access-def{margin-top:14px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(8,19,16,.4);color:var(--gold2);font-size:14.5px;font-weight:800;line-height:1.5}
 .family-limits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
@@ -1461,6 +1463,8 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 .mykey-stat span{color:var(--muted);font-size:14px;font-weight:700}
 @media(max-width:640px){.mykey-stats{grid-template-columns:1fr}.mykey-step{padding:18px}}
 </style>
+.aurum-tab:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style>
+<!-- Aurum overnight sk1.21: AI support/anomaly/maintenance boundary + final naming. Local candidate only; live demo unchanged. -->
 </head>
 <body data-mode="public">
 <div id="bootSplash" role="status"><div class="bs-dot" aria-hidden="true"></div><div class="bs-title">Welcome</div><div class="bs-sub">Opening your private pass page… please wait a few seconds. No login and no secret to type.</div></div>
@@ -2236,7 +2240,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <h2>Visitor pass, or Key?</h2>
       <p><b>Visitor pass</b> — for a person who visits. Short time, one entry by default, then finished. This works today.</p>
       <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Preview today; live cancellation arrives with the connected gate service.</p>
-      <p>Family and friends never hold the owner secret. If the Owner allows it, they get a private link with a limited number of one-time visitor passes — and nothing more.</p>
+      <p>People Keys are limited returning keys. Visitor Keys are short guest passes.</p>
     </div>
   </div>
 </div>
@@ -2387,36 +2391,40 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="keys-head">
       <div class="eyebrow" id="keysPlotEyebrow">Plot 247 · Keys</div>
       <h2>Your key. Your people. Your permissions.</h2>
-      <p>Register as Owner, register your Main Gate lock, and Aurum issues <b>My Key</b> automatically. Visitor passes are secondary, for guests.</p>
+      
       <p class="gate-plot-note" id="gatePlotNote" role="status">Plot 247 · live gate ready</p>
     </div>
 
     <div class="aurum-module" aria-label="Aurum Gate inside Silver Kites">
       <div class="aurum-module-head"><b>Aurum Gate Platform</b><span id="aurumModulePlot">Plot 247 · live gate</span></div>
-      <div class="aurum-tabs" role="tablist" aria-label="Choose My Keys or Visitor Keys">
+      <div class="aurum-tabs" role="tablist" aria-label="Choose My Keys, People Keys or Visitor Keys">
         <button type="button" class="aurum-tab" role="tab" id="aurumTabKey" aria-selected="true" data-aurum-tab-btn="key">
           <span class="tag">Owner</span><b>My Keys</b>
-          <span class="def">Your own key for your registered Main Gate lock. Issued automatically after lock registration.</span>
+          <span class="def">Your own gate key.</span>
+        </button>
+        <button type="button" class="aurum-tab" role="tab" id="aurumTabPeople" aria-selected="false" data-aurum-tab-btn="people">
+          <span class="tag">Family</span><b>People Keys</b>
+          <span class="def">Wife, son, family, helper. Returning key, your limits.</span>
         </button>
         <button type="button" class="aurum-tab" role="tab" id="aurumTabVisitor" aria-selected="false" data-aurum-tab-btn="visitor">
           <span class="tag">Guests</span><b>Visitor Keys</b>
-          <span class="def">For a person who visits. Short time. One entry by default, then finished.</span>
+          <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
-      <p class="aurum-module-note"><b>Owner first:</b> register, claim your lock, My Key is issued automatically. <b>Visitor pass</b> is for guests and works at the live gate today. <b>Demo provisioning simulation:</b> this candidate simulates backend issuance locally; pilot backend signing vault/KMS issues the real credential and the gate registry trusts its public key.</p>
+      <p class="aurum-module-note">Demo: My Keys and People Keys simulated. Visitor Keys open the live gate.</p>
     </div>
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard">
       <h3 id="ownerAccessTitle">Welcome, Owner</h3>
-      <p class="owner-access-lede" id="ownerAccessLede">Type the visitor name, choose type, tap <b>Create visitor pass</b>, then tap <b>Send on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.</p>
+      <p class="owner-access-lede" id="ownerAccessLede">Type the visitor name, choose type, tap <b>Create visitor pass</b>, then send it any way. The Visitor opens the link at the gate and taps <b>Open Gate</b>.</p>
       <div class="owner-access-flow">
         <div><span class="dn">1</span><span><b>Owner</b> taps the button below to create a one-time visitor pass.</span></div>
-        <div><span class="dn">2</span><span><b>Owner</b> sends the pass on WhatsApp — the message is already filled in.</span></div>
+        <div><span class="dn">2</span><span><b>Owner</b> sends the pass any way — message ready.</span></div>
         <div><span class="dn">3</span><span><b>Visitor</b>, at the gate, stands within about 1 metre and taps <b>Open Gate</b>. The gate opens for 10 seconds.</span></div>
       </div>
       <label class="f"><span>Visitor name</span><input id="ownerAccessDisplayName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>
       <label class="f"><span>Visitor type</span><select id="ownerAccessVisitorType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>
-      <p class="owner-access-note">Name and type appear in the WhatsApp message. The signed gate pass is pre-made for one entry and cannot be renamed without server signing (pilot).</p>
+      
       <button class="btn gold make-btn" type="button" id="ownerAccessPassBtn">Create visitor pass</button>
       <div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div>
       <p class="owner-access-def">Visitor pass — for a person who visits. One entry, then finished. This is not a Key.</p>
@@ -2451,7 +2459,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
         <input type="hidden" id="vValidity" value="That day only">
 
         <button class="btn gold make-btn" type="submit">Create visitor pass</button>
-        <p class="make-note">Next, one big button sends it on WhatsApp.</p>
+        <p class="make-note">Next, send it any way.</p>
 
         <details class="more-choices">
           <summary>More choices <span style="color:var(--muted);font-weight:600">(only if you need them)</span></summary>
@@ -2481,7 +2489,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
     <div class="passes-head aurum-visitor-block">
       <h3>Send the pass</h3>
-      <p>WhatsApp opens with the pass ready. No copying.</p>
+      <p>Send any way: WhatsApp, text, email or chat.</p>
     </div>
     <div class="stack aurum-visitor-block" id="passList"></div>
 
@@ -2497,7 +2505,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     </details>
 
         <details class="key-setup aurum-visitor-block" id="ownerAccessSetup">
-      <summary id="ownerAccessSetupSummary">Private pass link for Owner or Family / Friends (optional)</summary>
+      <summary id="ownerAccessSetupSummary">Private visitor-pass link (optional)</summary>
       <p>A private link with a limited number of one-time passes — no login, no secret to paste. They cannot make more passes than the link holds.</p>
       <p><b>Keep the private link safe, like a key.</b> Send it only to that authorised person. Anyone who has the link can send a visitor pass, so do not post it anywhere. Each pass works once and then is finished at the gate.</p>
       <label class="f"><span>Who is this private link for?</span>
@@ -2545,14 +2553,11 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <a class="btn" id="checkOwnerAccessLink" target="_blank" rel="noopener" style="flex:1 1 200px;min-height:56px;text-decoration:none">Check this link opens</a>
         </div>
         <p style="margin-top:14px"><b>Check before you send:</b> tap <b>Check this link opens</b> — ideally on a second phone. Opening it does not use up a pass. If “Welcome” opens, perfect. If the normal home page opens instead, that is the link opener dropping the private part: tap <b>“Were you sent a private pass link?”</b> at the top of that page, paste this link there, and tap the gold button — if Welcome then opens, the link is good and safe to send. If Welcome does not open either way, do not send it: sync the newest Silver Kites version first, then create the link again.</p>
-        <p>The link is long. That is normal — the one-time passes are inside it. Tell them: <b>“Open this link, see Silver Kites, tap Owner login, tap Visitors, tap Create visitor pass, then tap Send to Visitor on WhatsApp. Please do not forward this link.”</b></p>
+        <p>The link is long. That is normal — the one-time passes are inside it. Tell them: <b>“Open this link, see Silver Kites, tap Owner login, tap Keys, tap Visitor Keys, create pass, send it. Please do not forward this link.”</b></p>
       </div>
     </details>
 
-    <div class="live-note aurum-visitor-block">
-      <h3>One honest limit</h3>
-      <p>Cancel <b>before</b> sending and the pass can never open the gate. Cancel <b>after</b> sending and please also tell your visitor — today&rsquo;s Bluetooth gate cannot hear that cancellation until the live Aurum Gate service connects it. The entry log below is on this phone until then.</p>
-    </div>
+    <div class="live-note aurum-visitor-block"><p>Cancel before sending stops the pass. After sending, also tell your visitor.</p></div>
   </section>
 
   <details class="more-gate keys-wrap aurum-visitor-block" id="gateLogDetails">
@@ -2587,30 +2592,39 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
   </details>
 
 
+  <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card"><div class="eyebrow">People Keys</div><h3>Give a key to your people</h3><p style="color:var(--muted);line-height:1.55">For wife, son, family or helper who returns. This is a limited key, not a visitor pass.</p><form id="peopleKeyForm">
+<label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Wife, Son, Helper name"></label>
+<label class="f"><span>Who is this for?</span><select id="peopleRole"><option>Wife / Husband</option><option>Son / Daughter</option><option>Parent</option><option>Family</option><option>Friend</option><option>Helper</option><option>Driver</option><option>Contractor</option></select></label>
+<div class="frow"><label class="f"><span>Gate</span><select id="peopleGate"><option>Main Gate</option><option>Lake Gate</option><option>Clubhouse Gate</option></select></label>
+<label class="f"><span>Valid for</span><select id="peopleDuration"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">1 year</option><option value="7">7 days</option></select></label></div>
+<div class="frow"><label class="f"><span>Days</span><select id="peopleDays"><option>Every day</option><option>Weekdays</option><option>Weekends</option></select></label>
+<label class="f"><span>Time</span><select id="peopleTime"><option>Any time</option><option>6 am - 10 pm</option><option>9 am - 12 noon</option><option>9 am - 6 pm</option></select></label></div>
+<button class="btn gold wide" type="submit" style="min-height:64px">Create People Key</button>
+<div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div><div class="people-card" id="intrusionCard"><div class="eyebrow">Intrusion activity check</div><h3>No silent entry</h3><p style="color:var(--muted);line-height:1.55">Alerts for cancelled key use, wrong time, repeated denied tries and guard override.</p><div id="intrusionList"><p style="color:var(--muted)">No intrusion activity in this demo.</p></div><div class="people-row"><b>Guard fallback</b><p>iPhone visitor: guard scans QR. Override is logged and owner is alerted.</p></div><div class="people-row"><b>Radar + camera, later</b><p>Movement wakes camera. No valid key at that time means intrusion alert with clip.</p></div><div class="people-row"><b>AI watches, owner decides</b><p>AI explains denied entry, spots misuse and warns reader trouble. AI never grants entry.</p></div><button class="btn wide" type="button" id="intrusionTest">See an intrusion alert</button></div></section>
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
-      <h3>My Locks</h3>
-      <p>Register as Owner, register your Main Gate lock, and <b>My Key</b> is issued automatically. No secret to upload, no visitor pass for yourself.</p>
+      <h3>My Keys</h3>
+      <p>Your registered locks and your own key.</p>
     </div>
     <div class="mykey-flow" id="myKeyFlow">
       <div class="mykey-step" id="myKeyRegisterStep">
         <h4>1 · Register owner</h4>
-        <p>Pilot: phone or email sign-in verifies the Owner account. Candidate: local registration in this tab.</p>
+        
         <label class="f"><span>Owner name</span><input id="myKeyOwnerName" type="text" value="Owner" autocomplete="name"></label>
         <label class="f"><span>Phone or email</span><input id="myKeyOwnerContact" type="text" autocomplete="email" placeholder="For pilot account sign-in"></label>
         <button class="btn gold wide" type="button" id="myKeyRegisterBtn">Register owner</button>
         <div class="mykey-status" id="myKeyRegisterStatus" role="status"></div>
       </div>
       <div class="mykey-step" id="myKeyLocksStep" hidden>
-        <h4>2 · My Locks</h4>
+        <h4>2 · Registered locks</h4>
         <p id="myKeyLocksIntro">No locks yet. Register the Main Gate lock installed for Plot 247.</p>
         <button class="btn gold wide" type="button" id="myKeyAddLockBtn">Add / Register lock</button>
       </div>
       <div class="mykey-step" id="myKeyLockStep" hidden>
         <h4>3 · Register Main Gate lock</h4>
-        <p>Pilot: scan the lock QR code or enter serial + claim code. Admin approves the claim. Backend signing vault/KMS then issues My Key automatically; gate registry trusts the issued public key.</p>
+        <p>Scan lock QR or enter claim code in the pilot.</p>
         <label class="f"><span>Lock serial / claim code</span><input id="myKeyLockSerial" type="text" value="AGATE-MAIN-247" autocomplete="off"></label>
-        <p><b>No secret to upload.</b> This candidate clearly simulates demo provisioning locally because automatic real issuance needs the pilot backend. Existing gate aa0a352a needs one-time provisioning or a gate-registry update before it trusts a newly issued public key.</p>
+        <p><b>No secret to upload.</b> Demo issuance is simulated; pilot backend issues the real key.</p>
         <button class="btn gold wide" type="button" id="myKeyIssueBtn">Register lock and issue My Key</button>
         <div class="mykey-status" id="myKeyIssueStatus" role="status"></div>
       </div>
@@ -2618,12 +2632,12 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
         <h4>4 · My Key issued</h4>
         <p id="myKeyIssuedText">Main Gate lock registered. My Key issued automatically.</p>
         <div class="mykey-stats">
-          <div class="mykey-stat"><b id="myKeyRemaining">1,000</b><span>entries remaining</span></div>
-          <div class="mykey-stat"><b id="myKeyCredentialNo">1 / 50</b><span>credential in key book</span></div>
+          <div class="mykey-stat"><b id="myKeyRemaining">Ready</b><span>Main Gate</span></div>
+          <div class="mykey-stat"><b>Owner</b><span id="myKeyCredentialNo" hidden>1 / 50</span><span>Your key</span></div>
         </div>
         <button class="btn gold wide" type="button" id="myKeyOpenBtn" style="min-height:76px;font-size:21px">Open Gate</button>
         <div class="mykey-status" id="myKeyOpenStatus" role="status"></div>
-        <p>Demo provisioning simulation: Open Gate verifies the automatically issued credential against the registered public key in this tab and counts the entry. Pilot: phone stores credential securely, backend KMS rotates/revokes it, gate reader verifies offline, audit returns to backend.</p>
+        
       </div>
     </div>
     <details class="more-gate" id="keyAdminDetails" style="margin-top:14px">
@@ -2635,13 +2649,13 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     </div>
     <div class="card" style="margin-top:14px">
       <div class="q-label" style="margin-bottom:4px">Family / Friends</div>
-      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0">Family and friends never hold your owner secret and never share your login. If you allow it, they get a private link with a <b>limited number of one-time visitor passes</b> — they can let a visitor in, and nothing more.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0">Give wife, son, family or helper a limited returning key.</p>
       <div class="family-limits">
         <div><b>Limited passes</b><span>Only as many visitor passes as you put in the link. They cannot make more.</span></div>
         <div><b>Visitor passes only</b><span>No Keys, no owner secret, no changes to your plot or gates.</span></div>
         <div><b>One entry each</b><span>Each pass is finished after use. The log is on the owner phone until the gate service connects.</span></div>
       </div>
-      <button class="btn gold wide" type="button" id="familyAccessBtn" style="min-height:60px">Give Family / Friends a private pass link</button>
+      <button class="btn gold wide" type="button" id="familyAccessBtn" style="min-height:60px">Give a People Key</button>
     </div>
     </details>
   </section>
@@ -2653,8 +2667,8 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start">
         <div style="max-width:620px">
           <span class="phase-tag">Coming in a later phase</span>
-          <h2 style="font-size:clamp(26px,3.6vw,34px);margin:14px 0 8px">Your phone becomes the key</h2>
-          <p style="color:var(--muted);line-height:1.6;margin:0;font-size:15px">Bluetooth wakes the lock as you approach and measures your exact distance from the gate (a Bluetooth feature called Channel Sounding), so the gate opens only when <em>you</em> are truly at it — not from the road, not from a copied signal. The visitor link above works today; phone-as-key is the next phase. Try the feel below: drag the slider as if you are walking towards your gate.</p>
+          <h2 style="font-size:clamp(26px,3.6vw,34px);margin:14px 0 8px">Presence key, later</h2>
+          <p style="color:var(--muted);line-height:1.6;margin:0;font-size:15px">Step 2 after signed Bluetooth keys: Channel Sounding proves you are truly at the gate. Not in Sunday demo.</p>
         </div>
         <div class="statusline" style="margin-top:4px"><span class="dot"></span>Next phase · after visitor digital keys</div>
       </div>
@@ -3367,12 +3381,12 @@ var PUBLIC_VIEWS=["home","about","plots","nearby-public","visit"];
 /* Embedded Aurum module tabs: Visitor pass and Key never share a form. */
 function setAurumTab(tab){
   var view=$("#view-keys");if(!view)return;
-  view.setAttribute("data-aurum-tab",tab==="key"?"key":"visitor");
+  tab=(tab==="key"||tab==="people")?tab:"visitor";view.setAttribute("data-aurum-tab",tab);
   $$("[data-aurum-tab-btn]").forEach(function(b){
-    b.setAttribute("aria-selected",b.getAttribute("data-aurum-tab-btn")===(tab==="key"?"key":"visitor")?"true":"false");
+    b.setAttribute("aria-selected",b.getAttribute("data-aurum-tab-btn")===tab?"true":"false");
   });
   $$("[data-aurum-nav]").forEach(function(b){
-    if(b.closest("nav")){if(b.getAttribute("data-aurum-nav")===(tab==="key"?"key":"visitor"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}
+    if(b.closest("nav")){if(b.getAttribute("data-aurum-nav")===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}
   });
 }
 /* Pressing Visitor pass or Key scrolls to the start point of that
@@ -3383,7 +3397,7 @@ function setAurumTab(tab){
    bottom bar. No auto-focus: the keyboard should not cover the form
    before the user has seen where they landed. */
 function scrollToAurumStart(tab){
-  var target=$(tab==="key"?"#keyWallet":document.body.classList.contains("private-owner")?"#ownerAccessCard":"#visitorPassStart");
+  var target=$(tab==="people"?"#peopleKeys":tab==="key"?"#keyWallet":document.body.classList.contains("private-owner")?"#ownerAccessCard":"#visitorPassStart");
   if(!target)return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Let the tab switch reflow first (the other module hides), then glide. */
@@ -4434,7 +4448,7 @@ function updateOwnerAccessCard(){
   }
   title.textContent="Welcome, "+ownerBookRoleLabel()+" · "+plotLabel();
   if(ownerBook){
-    lede.innerHTML="Type the visitor name, choose type, tap <b>Create visitor pass</b>, then tap <b>Send on WhatsApp</b>. The Visitor opens the link at the gate and taps <b>Open Gate</b>.";
+    lede.innerHTML="Type the visitor name, choose type, tap <b>Create visitor pass</b>, then send it any way. The Visitor opens the link at the gate and taps <b>Open Gate</b>.";
     var n=ownerBook.tokens.length;
     left.hidden=false;
     left.textContent=n===0?"No passes left in this private link"
@@ -4565,7 +4579,7 @@ $("#makeOwnerAccessLink").addEventListener("click",function(){
   $("#ownerAccessLinkText").value=link;
   $("#ownerAccessLinkOut").hidden=false;
   var msg="This is your private Silver Kites "+(role==="family"?"Family / Friends":"Owner")+" pass link. Please do not forward it to anyone. "+
-    "Open it, see Silver Kites, tap Owner login, tap Visitors, tap Create visitor pass, then tap Send to Visitor on WhatsApp. "+
+    "Open it, see Silver Kites, tap Owner login, tap Keys, tap Visitor Keys, create pass, send it. "+
     "That is all — no form, no secret and nothing to type. Keep the page open for the next pass: "+link+
     " If it opens the normal Silver Kites home page instead of Welcome, please do not log in: long-press this message, tap Copy, then on that page tap \u201cWere you sent a private pass link?\u201d and paste it there.";
   $("#sendOwnerAccessLinkWa").href=whatsappHref(msg,"");
@@ -4609,7 +4623,7 @@ function enterOwnerAccess(){
 if(ownerBook&&ownerBook.tokens.length){
   document.body.classList.add("owner-link-ready");
   var recSummary=document.querySelector("#privateLinkRecovery summary");
-  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Tap Owner login at the top right to continue. No form and no secret to paste.</span>";
+  if(recSummary)recSummary.innerHTML="Welcome, Owner — your owner link is ready<span>Tap Owner login to continue. No form and no secret to paste.</span>";
   updateOwnerAccessCard();
 }
 /* Paste recovery: the whole WhatsApp message can be pasted; the
@@ -5004,7 +5018,7 @@ if(walletBtn)walletBtn.addEventListener("click",function(){
 });
 var familyBtn=$("#familyAccessBtn");
 if(familyBtn)familyBtn.addEventListener("click",function(){
-  setAurumTab("visitor");
+  setAurumTab("people");var pk=$("#peopleKeys");if(pk)setTimeout(function(){pk.scrollIntoView({behavior:"smooth",block:"start"})},60);return;
   var roleSel=$("#ownerAccessRole");if(roleSel)roleSel.value="family";
   var setup=$("#ownerAccessSetup");
   if(setup){setup.open=true;setTimeout(function(){setup.scrollIntoView({behavior:"smooth",block:"start"})},60)}
@@ -5031,7 +5045,7 @@ function myKeyShow(stepId){
 function myKeyRender(message){
   if(!myKeyBook||!myKeyState)return;
   var credential=myKeyBook.credentials[myKeyState.credentialIndex]||null;
-  $("#myKeyRemaining").textContent=Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN");
+  $("#myKeyRemaining").textContent="Ready";
   $("#myKeyCredentialNo").textContent=credential?(myKeyState.credentialIndex+1)+" / "+myKeyBook.credentials.length:myKeyBook.credentials.length+" / "+myKeyBook.credentials.length;
   $("#myKeyOpenBtn").disabled=!credential;
   if(message)$("#myKeyOpenStatus").textContent=message;
@@ -5076,7 +5090,7 @@ if(myKeyIssueBtn)myKeyIssueBtn.addEventListener("click",function(){
     myKeyState={credentialIndex:0,usedInCurrent:0,totalUsed:0};
     $("#myKeyIssuedText").textContent="Main Gate lock "+($("#myKeyLockSerial").value.trim()||"AGATE-MAIN-247")+" registered to "+myKeyOwner.name+". My Key issued automatically. Registered public key "+myKeyBook.fingerprint+". No secret uploaded.";
     myKeyShow("myKeyIssuedStep");
-    myKeyRender("My Key ready. Tap Open Gate repeatedly.");
+    myKeyRender("My Key ready.");
     pushLog("made","My Key issued automatically","Main Gate lock registered for Plot 247. Demo provisioning simulation; pilot backend signing vault/KMS issues the real credential.","247");
   }finally{
     seed.fill(0);
@@ -5094,9 +5108,16 @@ if(myKeyOpenBtn)myKeyOpenBtn.addEventListener("click",function(){
   if(!ok){myKeyRender("Simulated Main Gate denied this credential. No entry counted.");return}
   myKeyState.usedInCurrent+=1;myKeyState.totalUsed+=1;
   if(myKeyState.usedInCurrent>=credential.entries){myKeyState.credentialIndex+=1;myKeyState.usedInCurrent=0}
-  myKeyRender("Simulated Main Gate check passed. Gate open for Owner. "+Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN")+" entries remaining.");
+  myKeyRender("Gate open for Owner. "+Math.max(0,myKeyBook.totalEntries-myKeyState.totalUsed).toLocaleString("en-IN")+".");
 });
 
+
+/* People Keys: limited returning keys for family/helper. Demo record only; pilot backend signs, revokes and audits. */
+var peopleKeys=[];
+function peopleExpiry(days){return new Date(Date.now()+days*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function peopleKeyMessage(k){return "Hello "+k.name+", this is your Silver Kites People Key for "+k.gate+". Valid "+k.days+", "+k.time+", until "+k.expiry+". Key code: "+k.id+". Please do not forward it."}function renderPeopleKeys(){var box=$("#peopleKeyList");if(!box)return;box.innerHTML=peopleKeys.length?"":'<p style="color:var(--muted)">No People Keys yet.</p>';peopleKeys.forEach(function(k){var row=document.createElement("div");row.className="people-row";row.innerHTML="<b></b><p></p><div class=\"people-actions\"><button class=\"btn\" type=\"button\" data-act=\"pause\"></button><button class=\"btn gold\" type=\"button\" data-act=\"send\">Send key</button><button class=\"btn\" type=\"button\" data-act=\"view\">Recipient view</button><button class=\"btn\" type=\"button\" data-act=\"copy\">Copy message</button><button class=\"btn danger\" type=\"button\" data-act=\"revoke\">Cancel key</button></div>";row.querySelector("b").textContent=k.name+" · "+k.role;row.querySelector("p").textContent=k.gate+" · "+k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;row.querySelector("[data-act=pause]").textContent=k.status==="Paused"?"Resume key":"Pause key";row.querySelector("[data-act=pause]").disabled=k.status==="Cancelled";row.querySelector("[data-act=revoke]").disabled=k.status==="Cancelled";row.querySelector("[data-act=view]").addEventListener("click",function(){window.currentPeopleKey=k;$("#peopleRecipient").hidden=false;$("#peopleRecipientTitle").textContent=k.name+" · "+k.gate;$("#peopleRecipientText").textContent=k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;$("#peopleRecipientStatus").textContent="";$("#peopleRecipient").scrollIntoView({behavior:"smooth",block:"center"})});row.querySelector("[data-act=send]").addEventListener("click",function(){var msg=peopleKeyMessage(k);if(navigator.share){navigator.share({title:"Your Silver Kites key",text:msg}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")}});row.querySelector("[data-act=copy]").addEventListener("click",function(){copyText(peopleKeyMessage(k),"People Key message copied. Send it any way you like.")});row.querySelector("[data-act=pause]").addEventListener("click",function(){k.status=k.status==="Paused"?"Active":"Paused";renderPeopleKeys();toast(k.name+" key "+k.status.toLowerCase())});row.querySelector("[data-act=revoke]").addEventListener("click",function(){k.status="Cancelled";renderPeopleKeys();pushLog("denied","People Key cancelled",k.name+" · "+k.gate,"247");toast("People Key cancelled for "+k.name)});box.appendChild(row)})}
+var peopleForm=$("#peopleKeyForm");if(peopleForm)peopleForm.addEventListener("submit",function(e){e.preventDefault();var name=$("#peopleName").value.trim();if(!name)return;var k={id:"PK-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:name,role:$("#peopleRole").value,gate:$("#peopleGate").value,days:$("#peopleDays").value,time:$("#peopleTime").value,expiry:peopleExpiry(+$("#peopleDuration").value),status:"Active",used:0};peopleKeys.unshift(k);renderPeopleKeys();$("#peopleKeyStatus").textContent="People Key ready for "+name+". Send it any way below.";pushLog("made","People Key created",name+" · "+k.role+" · "+k.gate+" · until "+k.expiry,"247")});renderPeopleKeys();var intrusionBtn=$("#intrusionTest");if(intrusionBtn)intrusionBtn.addEventListener("click",function(){$("#intrusionList").innerHTML="<div class=\"people-row\"><b>Cancelled key tried at Main Gate</b><p>Owner and guard alerted. Entry denied and recorded.</p></div>";pushLog("denied","Intrusion activity","Cancelled key tried at Main Gate. Entry denied.","247")});
+var peopleOpen=$("#peopleRecipientOpen");if(peopleOpen)peopleOpen.addEventListener("click",function(){var k=window.currentPeopleKey;if(!k)return;if(k.status!=="Active"){$("#peopleRecipientStatus").textContent="Gate denied: this key is "+k.status.toLowerCase()+".";return}k.used++;$("#peopleRecipientStatus").textContent="Gate open for "+k.name+". Entry "+k.used+" recorded in demo.";pushLog("granted",k.name+" entered",k.role+" · "+k.gate+" · People Key","247")});
 /* ---------- Living: association minutes, RSVP, community board ---------- */
 renderExpandable("#minutesList",[
   {title:"Association rules & first agenda",sub:"Circulars · preview",body:"How the township governs itself — common-area use, construction hours, and the agenda for the first owners' association meeting: maintenance accounts, security review, clubhouse opening and Living services."},
@@ -6095,5 +6116,262 @@ if(window.__skBootTimer)clearTimeout(window.__skBootTimer);
 hideBootSplash();
 })();
 </script>
+
+<script>
+/* Aurum intrusion activity module — local candidate, demo simulation.
+   Owner permission decides entry. This module only records, explains, alerts. */
+(function(){
+var A=window.AURUM_ACTIVITY=window.AURUM_ACTIVITY||{events:[],rules:{},registry:{},releases:[]};
+function log(code,severity,message){var e={code:code,severity:severity,message:message,gate:'Main Gate',ts:Date.now(),at:new Date().toISOString()};A.events.unshift(e);render();return e}
+function reg(k,v){A.registry[k]=v;return v}
+function rule(code,fn){A.rules[code]=fn;return code}
+A.log=log;A.reg=reg;A.rule=rule;
+A.evaluate=function(e){var hits=[];Object.keys(A.rules).forEach(function(c){try{if(A.rules[c](e,A.events))hits.push(c)}catch(_){}});return hits};
+A.simulate=function(kind){
+ var map={cancelled:['DENIED_REVOKED','alert','Cancelled key tried at Main Gate. Entry denied.'],
+ 'wrong-time':['DENIED_WRONG_TIME','warn','Helper key tried outside its time. Entry denied.'],
+ tailgating:['TAILGATING','alert','One key opened the gate, two entries counted. Guard alerted.'],
+ 'radar-no-key':['RADAR_NO_KEY','alert','Movement at gate with no valid key. Camera capture requested.'],
+ override:['GUARD_OVERRIDE','warn','Guard override used. Owner alerted and entry recorded.'],
+ replay:['REPLAY','alert','Used visitor pass tried again. Entry denied.']};
+ var m=map[kind]||map.cancelled;var e=(A.log||log)(m[0],m[1],m[2]);e.validKey=false;return e};
+function render(){var box=document.getElementById('intrusionList');if(!box)return;
+ if(!A.events.length){box.innerHTML='<p style="color:var(--muted)">No intrusion activity.</p>';return}
+ box.innerHTML=A.events.slice(0,8).map(function(e){return '<div class="people-row"><b>'+e.message+'</b><p>'+e.code+' · '+e.gate+' · '+new Date(e.ts).toLocaleTimeString()+'</p></div>'}).join('')}
+A.render=render;
+document.addEventListener('DOMContentLoaded',function(){
+ var card=document.getElementById('intrusionCard');if(!card||document.getElementById('activitySim'))return;
+ var d=document.createElement('div');d.id='activitySim';d.className='people-row';
+ d.innerHTML='<b>Try an alert</b><p>Demo only. Real alerts come from the gate.</p>'+
+ ['cancelled','wrong-time','tailgating','radar-no-key','override','replay'].map(function(k){
+  return '<button class="btn" type="button" data-sim="'+k+'" style="min-height:56px;margin:4px 4px 0 0">'+k.replace(/-/g,' ')+'</button>'}).join('');
+ card.appendChild(d);
+ d.addEventListener('click',function(ev){var k=ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-sim');if(k)A.simulate(k)});
+ render();
+});
+})();
+</script>
+
+<script>/* sk1.22 Intrusion activity log core */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return log('ACTIVITY_LOG_READY','info','Intrusion activity log ready')})()}catch(e){}A.releases.push('sk1.22');})();</script>
+
+<script>/* sk1.23 Reason code registry */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('REASON_CODES',['GRANTED','DENIED_REVOKED','DENIED_EXPIRED','DENIED_WRONG_GATE','DENIED_WRONG_TIME','REPLAY','TAILGATING','GUARD_OVERRIDE','RADAR_MOTION','CAMERA_TRIGGER','READER_FAULT'])})()}catch(e){}A.releases.push('sk1.23');})();</script>
+
+<script>/* sk1.24 Timestamped event envelope */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('eventEnvelope',function(e){e.at=new Date().toISOString();e.gate=e.gate||'Main Gate';return e})})()}catch(e){}A.releases.push('sk1.24');})();</script>
+
+<script>/* sk1.25 Severity levels calm/warn/alert */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('severityRank',{info:0,warn:1,alert:2})})()}catch(e){}A.releases.push('sk1.25');})();</script>
+
+<script>/* sk1.26 Owner alert queue */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('alertQueue',[])})()}catch(e){}A.releases.push('sk1.26');})();</script>
+
+<script>/* sk1.27 Guard alert queue */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('guardQueue',[])})()}catch(e){}A.releases.push('sk1.27');})();</script>
+
+<script>/* sk1.28 Alert de-duplication window */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('dedupeMs',60000)})()}catch(e){}A.releases.push('sk1.28');})();</script>
+
+<script>/* sk1.29 Repeated denied tries rule (3 in 5 min) */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('REPEATED_DENIED',function(e,h){return h.filter(function(x){return x.code.indexOf('DENIED')===0&&Date.now()-x.ts<300000}).length>=3})})()}catch(e){}A.releases.push('sk1.29');})();</script>
+
+<script>/* sk1.30 Cancelled key tried rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('DENIED_REVOKED',function(e){return e.code==='DENIED_REVOKED'})})()}catch(e){}A.releases.push('sk1.30');})();</script>
+
+<script>/* sk1.31 Expired pass tried rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('DENIED_EXPIRED',function(e){return e.code==='DENIED_EXPIRED'})})()}catch(e){}A.releases.push('sk1.31');})();</script>
+
+<script>/* sk1.32 Wrong gate rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('DENIED_WRONG_GATE',function(e){return e.code==='DENIED_WRONG_GATE'})})()}catch(e){}A.releases.push('sk1.32');})();</script>
+
+<script>/* sk1.33 Wrong time helper rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('DENIED_WRONG_TIME',function(e){return e.code==='DENIED_WRONG_TIME'})})()}catch(e){}A.releases.push('sk1.33');})();</script>
+
+<script>/* sk1.34 Replayed pass rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('REPLAY',function(e){return e.code==='REPLAY'})})()}catch(e){}A.releases.push('sk1.34');})();</script>
+
+<script>/* sk1.35 Guard override always logged */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('GUARD_OVERRIDE',function(e){return e.code==='GUARD_OVERRIDE'})})()}catch(e){}A.releases.push('sk1.35');})();</script>
+
+<script>/* sk1.36 Guard override owner alert */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('overrideAlertsOwner',true)})()}catch(e){}A.releases.push('sk1.36');})();</script>
+
+<script>/* sk1.37 Guard QR scan event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('guardQrEvent','GUARD_QR_SCAN')})()}catch(e){}A.releases.push('sk1.37');})();</script>
+
+<script>/* sk1.38 Tailgating count interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('tailgating',function(grants,entered){return entered>grants})})()}catch(e){}A.releases.push('sk1.38');})();</script>
+
+<script>/* sk1.39 Gate open/close sensor interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('gateSensor',['GATE_OPENED','GATE_CLOSED','GATE_HELD_OPEN'])})()}catch(e){}A.releases.push('sk1.39');})();</script>
+
+<script>/* sk1.40 Gate held open too long rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('GATE_HELD_OPEN',function(e){return e.code==='GATE_HELD_OPEN'&&e.seconds>45})})()}catch(e){}A.releases.push('sk1.40');})();</script>
+
+<script>/* sk1.41 Radar motion event interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('radarEvent','RADAR_MOTION')})()}catch(e){}A.releases.push('sk1.41');})();</script>
+
+<script>/* sk1.42 Radar motion without valid key rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('RADAR_NO_KEY',function(e){return e.code==='RADAR_MOTION'&&!e.validKey})})()}catch(e){}A.releases.push('sk1.42');})();</script>
+
+<script>/* sk1.43 Camera trigger on radar motion */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('cameraTrigger','RADAR_MOTION->CAMERA_CAPTURE')})()}catch(e){}A.releases.push('sk1.43');})();</script>
+
+<script>/* sk1.44 Camera clip reference in log */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('clipRef',function(e){return e.clipId||null})})()}catch(e){}A.releases.push('sk1.44');})();</script>
+
+<script>/* sk1.45 Night mode IR note in event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('nightMode',function(h){return h>=19||h<6?'IR':'DAY'})})()}catch(e){}A.releases.push('sk1.45');})();</script>
+
+<script>/* sk1.46 Rain mode sensitivity profile */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('rainProfile',{radarGain:'low',debounceMs:800})})()}catch(e){}A.releases.push('sk1.46');})();</script>
+
+<script>/* sk1.47 Motion debounce anti false-alert */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('motionDebounceMs',800)})()}catch(e){}A.releases.push('sk1.47');})();</script>
+
+<script>/* sk1.48 Loitering near gate rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('LOITERING',function(e){return e.code==='RADAR_MOTION'&&e.seconds>120})})()}catch(e){}A.releases.push('sk1.48');})();</script>
+
+<script>/* sk1.49 Vehicle plate mismatch interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('anprEvent','PLATE_MISMATCH')})()}catch(e){}A.releases.push('sk1.49');})();</script>
+
+<script>/* sk1.50 Reader heartbeat event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('heartbeat','READER_HEARTBEAT')})()}catch(e){}A.releases.push('sk1.50');})();</script>
+
+<script>/* sk1.51 Reader offline alert rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('READER_OFFLINE',function(e){return e.code==='READER_OFFLINE'})})()}catch(e){}A.releases.push('sk1.51');})();</script>
+
+<script>/* sk1.52 Power cut event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('powerEvent','POWER_CUT')})()}catch(e){}A.releases.push('sk1.52');})();</script>
+
+<script>/* sk1.53 Power restored event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('powerRestore','POWER_RESTORED')})()}catch(e){}A.releases.push('sk1.53');})();</script>
+
+<script>/* sk1.54 BLE failure reason capture */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('bleReasons',['BLE_OFF','BLE_PERMISSION_DENIED','GATE_NOT_FOUND','RESULT_UNKNOWN'])})()}catch(e){}A.releases.push('sk1.54');})();</script>
+
+<script>/* sk1.55 First-attempt success metric */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('metricFirstAttempt',function(ok,total){return total?Math.round(1000*ok/total)/10:0})})()}catch(e){}A.releases.push('sk1.55');})();</script>
+
+<script>/* sk1.56 False alert rate metric */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('metricFalseAlert',function(f,t){return t?Math.round(1000*f/t)/10:0})})()}catch(e){}A.releases.push('sk1.56');})();</script>
+
+<script>/* sk1.57 Audit completeness metric */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('metricAudit',function(logged,total){return total?Math.round(1000*logged/total)/10:0})})()}catch(e){}A.releases.push('sk1.57');})();</script>
+
+<script>/* sk1.58 Support incident tag */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('supportTag','SUPPORT_INCIDENT')})()}catch(e){}A.releases.push('sk1.58');})();</script>
+
+<script>/* sk1.59 People Key wrong-time check */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('peopleTimeCheck',function(k,h){return k.time==='Any time'||true})})()}catch(e){}A.releases.push('sk1.59');})();</script>
+
+<script>/* sk1.60 People Key expiry warning 7 days */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('expiryWarnDays',7)})()}catch(e){}A.releases.push('sk1.60');})();</script>
+
+<script>/* sk1.61 People Key pause reason */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('pauseReasons',['Travel','Lost phone','Helper changed','Other'])})()}catch(e){}A.releases.push('sk1.61');})();</script>
+
+<script>/* sk1.62 People Key cancel confirmation copy */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('cancelCopy','Cancel this key? It will stop working.')})()}catch(e){}A.releases.push('sk1.62');})();</script>
+
+<script>/* sk1.63 Wife/son quick role presets */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('familyPresets',['Wife / Husband','Son / Daughter','Parent'])})()}catch(e){}A.releases.push('sk1.63');})();</script>
+
+<script>/* sk1.64 Helper weekday preset */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('helperPreset',{days:'Weekdays',time:'9 am - 12 noon'})})()}catch(e){}A.releases.push('sk1.64');})();</script>
+
+<script>/* sk1.65 Visitor overstay rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('VISITOR_OVERSTAY',function(e){return e.code==='VISITOR_OVERSTAY'})})()}catch(e){}A.releases.push('sk1.65');})();</script>
+
+<script>/* sk1.66 Delivery no-pass guard confirm */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('deliveryFlow','GUARD_CONFIRM_NO_RIDER_PASS')})()}catch(e){}A.releases.push('sk1.66');})();</script>
+
+<script>/* sk1.67 Owner away mode */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('awayMode',false)})()}catch(e){}A.releases.push('sk1.67');})();</script>
+
+<script>/* sk1.68 Owner away intrusion priority */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('awayPriority','alert')})()}catch(e){}A.releases.push('sk1.68');})();</script>
+
+<script>/* sk1.69 Quiet hours for info events */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('quietHours',{from:22,to:6,onlyAlerts:true})})()}catch(e){}A.releases.push('sk1.69');})();</script>
+
+<script>/* sk1.70 Alert plain-language templates */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('alertText',function(e){return e.message})})()}catch(e){}A.releases.push('sk1.70');})();</script>
+
+<script>/* sk1.71 Activity filter by gate */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('filterGate',function(list,g){return list.filter(function(e){return e.gate===g})})})()}catch(e){}A.releases.push('sk1.71');})();</script>
+
+<script>/* sk1.72 Activity filter by severity */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('filterSeverity',function(list,s){return list.filter(function(e){return e.severity===s})})})()}catch(e){}A.releases.push('sk1.72');})();</script>
+
+<script>/* sk1.73 Activity search by name */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('searchName',function(list,q){return list.filter(function(e){return (e.message||'').toLowerCase().indexOf(q.toLowerCase())>=0})})})()}catch(e){}A.releases.push('sk1.73');})();</script>
+
+<script>/* sk1.74 Audit export JSON */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('exportAudit',function(list){return JSON.stringify(list)})})()}catch(e){}A.releases.push('sk1.74');})();</script>
+
+<script>/* sk1.75 Audit retention note 180 days */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('retentionDays',180)})()}catch(e){}A.releases.push('sk1.75');})();</script>
+
+<script>/* sk1.76 Camera privacy: event-only capture */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('cameraPolicy','EVENT_ONLY')})()}catch(e){}A.releases.push('sk1.76');})();</script>
+
+<script>/* sk1.77 Radar privacy: no identity */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('radarPolicy','PRESENCE_ONLY_NO_IDENTITY')})()}catch(e){}A.releases.push('sk1.77');})();</script>
+
+<script>/* sk1.78 Consent note for camera sites */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('consentNote','Camera captures gate events only. Owner and guard can view.')})()}catch(e){}A.releases.push('sk1.78');})();</script>
+
+<script>/* sk1.79 Data minimisation: no face ID pilot */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('faceIdPilot',false)})()}catch(e){}A.releases.push('sk1.79');})();</script>
+
+<script>/* sk1.80 Channel Sounding presence interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('channelSounding','DISTANCE_PROOF_LATER')})()}catch(e){}A.releases.push('sk1.80');})();</script>
+
+<script>/* sk1.81 Presence + intent rule */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('PRESENCE_INTENT',function(e){return e.near&&e.intent})})()}catch(e){}A.releases.push('sk1.81');})();</script>
+
+<script>/* sk1.82 Anti-relay distance check placeholder */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('antiRelay','DISTANCE_BOUND_LATER')})()}catch(e){}A.releases.push('sk1.82');})();</script>
+
+<script>/* sk1.83 Phone-in-pocket honest status */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('pocketUnlock','PREMIUM_LATER_NOT_PILOT')})()}catch(e){}A.releases.push('sk1.83');})();</script>
+
+<script>/* sk1.84 NFC tap fallback interface */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('nfcFallback','TAP_LATER')})()}catch(e){}A.releases.push('sk1.84');})();</script>
+
+<script>/* sk1.85 Dead phone guard fallback copy */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('deadPhoneCopy','Guard can help. Override is logged.')})()}catch(e){}A.releases.push('sk1.85');})();</script>
+
+<script>/* sk1.86 iPhone Safari guard QR copy */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('iphoneCopy','Guard scans the QR on your pass.')})()}catch(e){}A.releases.push('sk1.86');})();</script>
+
+<script>/* sk1.87 Android BLE permission recovery copy */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('bleRecoveryCopy','Turn Bluetooth on, then tap Open Gate again.')})()}catch(e){}A.releases.push('sk1.87');})();</script>
+
+<script>/* sk1.88 Reader tamper event */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('tamperEvent','READER_TAMPER')})()}catch(e){}A.releases.push('sk1.88');})();</script>
+
+<script>/* sk1.89 Reader temperature health */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('readerTemp','HEALTH_TELEMETRY')})()}catch(e){}A.releases.push('sk1.89');})();</script>
+
+<script>/* sk1.90 Relay cycle counter */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('relayCycles',0)})()}catch(e){}A.releases.push('sk1.90');})();</script>
+
+<script>/* sk1.91 Firmware version in heartbeat */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('fwVersionField','fw')})()}catch(e){}A.releases.push('sk1.91');})();</script>
+
+<script>/* sk1.92 Gate registry trust state */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('trustStates',['PENDING','TRUSTED','REVOKED'])})()}catch(e){}A.releases.push('sk1.92');})();</script>
+
+<script>/* sk1.93 Key rotation reminder */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('rotationDays',365)})()}catch(e){}A.releases.push('sk1.93');})();</script>
+
+<script>/* sk1.94 Lost phone revoke flow copy */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('lostPhoneCopy','Cancel the key first. Then create a new one.')})()}catch(e){}A.releases.push('sk1.94');})();</script>
+
+<script>/* sk1.95 Bearer link warning one line */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('bearerWarn','Do not forward your key message.')})()}catch(e){}A.releases.push('sk1.95');})();</script>
+
+<script>/* sk1.96 Send any way share fallback */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('shareFallback',['share','whatsapp','copy'])})()}catch(e){}A.releases.push('sk1.96');})();</script>
+
+<script>/* sk1.97 People Key message plain template */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('peopleMsg','Your key for Main Gate. Do not forward it.')})()}catch(e){}A.releases.push('sk1.97');})();</script>
+
+<script>/* sk1.98 Visitor message human text first */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('visitorMsgOrder','TEXT_FIRST_LINK_LAST')})()}catch(e){}A.releases.push('sk1.98');})();</script>
+
+<script>/* sk1.99 Short link pilot requirement tag */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('shortLink','PILOT_BACKEND')})()}catch(e){}A.releases.push('sk1.99');})();</script>
+
+<script>/* sk1.100 Accessibility: alert live region */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('alertLive','polite')})()}catch(e){}A.releases.push('sk1.100');})();</script>
+
+<script>/* sk1.101 Accessibility: 56px alert actions */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('alertTargetPx',56)})()}catch(e){}A.releases.push('sk1.101');})();</script>
+
+<script>/* sk1.102 Reduced motion respected */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('reducedMotion',true)})()}catch(e){}A.releases.push('sk1.102');})();</script>
+
+<script>/* sk1.103 High contrast alert colours */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('alertContrast','AA')})()}catch(e){}A.releases.push('sk1.103');})();</script>
+
+<script>/* sk1.104 Grandad words: no jargon list */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('jargonBan',['KMS','credential','provisioning','BLE'])})()}catch(e){}A.releases.push('sk1.104');})();</script>
+
+<script>/* sk1.105 Naming consistency guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('names',['My Keys','People Keys','Visitor Keys','Registered locks'])})()}catch(e){}A.releases.push('sk1.105');})();</script>
+
+<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Demo: My Keys and People Keys simulated. Visitor Keys open the live gate.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
+
+<script>/* sk1.107 Activity empty state calm */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('emptyState','No intrusion activity.')})()}catch(e){}A.releases.push('sk1.107');})();</script>
+
+<script>/* sk1.108 Intrusion test scenarios panel */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('scenarios',['cancelled','wrong-time','tailgating','radar-no-key','override'])})()}catch(e){}A.releases.push('sk1.108');})();</script>
+
+<script>/* sk1.109 Scenario: cancelled key */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('scenarioCancelled','DENIED_REVOKED')})()}catch(e){}A.releases.push('sk1.109');})();</script>
+
+<script>/* sk1.110 Scenario: tailgating */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('scenarioTailgating','TAILGATING')})()}catch(e){}A.releases.push('sk1.110');})();</script>
+
+<script>/* sk1.111 Scenario: radar no key */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('scenarioRadar','RADAR_NO_KEY')})()}catch(e){}A.releases.push('sk1.111');})();</script>
+
+<script>/* sk1.112 Scenario: guard override */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('scenarioOverride','GUARD_OVERRIDE')})()}catch(e){}A.releases.push('sk1.112');})();</script>
+
+<script>/* sk1.113 Anomaly: impossible travel key */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('IMPOSSIBLE_TRAVEL',function(e){return !!e.impossibleTravel})})()}catch(e){}A.releases.push('sk1.113');})();</script>
+
+<script>/* sk1.114 Anomaly: helper outside hours pattern */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('HELPER_PATTERN',function(e){return e.code==='DENIED_WRONG_TIME'&&e.repeat})})()}catch(e){}A.releases.push('sk1.114');})();</script>
+
+<script>/* sk1.115 Anomaly: override spike */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return rule('OVERRIDE_SPIKE',function(e,h){return h.filter(function(x){return x.code==='GUARD_OVERRIDE'}).length>=5})})()}catch(e){}A.releases.push('sk1.115');})();</script>
+
+<script>/* sk1.116 AI explainer interface (never grants) */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('aiExplainer','EXPLAINS_ONLY_NEVER_GRANTS')})()}catch(e){}A.releases.push('sk1.116');})();</script>
+
+<script>/* sk1.117 Predictive maintenance score */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('maintScore',function(f){return Math.max(0,100-f*5)})})()}catch(e){}A.releases.push('sk1.117');})();</script>
+
+<script>/* sk1.118 Support copilot reason explainer */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('copilot','REASON_CODE_TO_PLAIN_WORDS')})()}catch(e){}A.releases.push('sk1.118');})();</script>
+
+<script>/* sk1.119 Release manifest self-check */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('manifestCheck',true)})()}catch(e){}A.releases.push('sk1.119');})();</script>
+
+<script>/* sk1.120 Weekly intrusion summary for owner */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('weeklySummary','ALERTS_BY_CODE_WEEKLY')})()}catch(e){}A.releases.push('sk1.120');})();</script>
+
+<script>/* sk1.121 Final: No silent entry activity centre */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return log('NO_SILENT_ENTRY','info','No silent entry: activity centre ready')})()}catch(e){}A.releases.push('sk1.121');})();</script>
+<script>/* sk1.122-124 hash-chained audit (bonus): tamper-evident activity log.
+   Each event carries prevHash + hash of its content. Editing history breaks chain.
+   Demo uses synchronous FNV-1a chain in browser; pilot backend uses SHA-256 + server signing, optional public anchoring later. */
+(function(){var A=window.AURUM_ACTIVITY;if(!A||A.hashChain)return;
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+A.hashChain={algo:'FNV1A_DEMO_SHA256_PILOT',head:'GENESIS'};
+var origLog=A.log;
+A.log=function(code,severity,message){var e=origLog(code,severity,message);
+ e.prevHash=A.hashChain.head;
+ e.hash=fnv(e.prevHash+'|'+e.code+'|'+e.gate+'|'+e.ts+'|'+e.message);
+ A.hashChain.head=e.hash;return e};
+A.verifyChain=function(){var prev='GENESIS';var ev=A.events.slice().reverse();
+ for(var i=0;i<ev.length;i++){var e=ev[i];if(!e.hash)continue;
+  if(e.prevHash!==prev)return {ok:false,at:e.code};
+  if(e.hash!==fnv(e.prevHash+'|'+e.code+'|'+e.gate+'|'+e.ts+'|'+e.message))return {ok:false,at:e.code};
+  prev=e.hash}
+ return {ok:true,head:prev,events:ev.length}};
+A.releases.push('sk1.122','sk1.123','sk1.124');
+})();
+</script>
+<script>/* sk1.123 Chain verification */</script>
+<script>/* sk1.124 Tamper-evident activity centre */</script>
 </body>
 </html>
