@@ -3440,7 +3440,7 @@ function setAurumTab(tab){
    bottom bar. No auto-focus: the keyboard should not cover the form
    before the user has seen where they landed. */
 function scrollToAurumStart(tab){
-  var target=$(tab==="people"?"#peopleKeys":tab==="key"?"#keyWallet":document.body.classList.contains("private-owner")?"#ownerAccessCard":"#visitorPassStart");
+  var target=$(tab==="people"?"#peopleKeys":tab==="key"?"#keyWallet":document.querySelector("#realBackendCard")?"#realBackendCard":document.body.classList.contains("private-owner")?"#ownerAccessCard":"#visitorPassStart");
   if(!target)return;
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Let the tab switch reflow first (the other module hides), then glide. */
@@ -6435,8 +6435,9 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.128 REAL backend candidate: owner sign-in, short visitor link, alerts sync.
-     Live sk1.127 untouched; deploy only on Abhishek Go after Anna test. -->
+<!-- sk1.129 REAL backend candidate: owner sign-in, short visitor link, alerts sync.
+     Fixes Anna-journey defects: guard QR generation + duplicate old create UI.
+     Local candidate only; deploy only on Abhishek Go after Anna test. -->
 <style>
 #realBackendCard{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 #realBackendCard h3{font-size:24px;margin:4px 0 8px}
@@ -6452,6 +6453,15 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 #voOpen{min-height:68px;font-size:22px;width:min(420px,100%);margin-top:18px}
 #voQr{background:#fff;border-radius:18px;padding:16px;width:232px;margin:16px auto}
 #voQr img,#voQr canvas,#voQr table{margin:auto}
+#voQr{min-height:232px;box-sizing:border-box;color:#1c1503;font-weight:700;line-height:1.5}
+#voQr .vo-qr-msg{display:grid;place-items:center;min-height:200px;padding:18px;text-align:center}
+/* sk1.129: Real service card is the only visitor-pass create path.
+   Old demo create/send/setup blocks stay in DOM for code compatibility
+   and rollback, but must never confuse the owner beside the real card. */
+#view-keys #ownerAccessCard,#view-keys #visitorPassStart,
+#view-keys .passes-head.aurum-visitor-block,#view-keys #passList,
+#view-keys #keySetup,#view-keys #ownerAccessSetup,
+#view-keys .live-note.aurum-visitor-block{display:none!important}
 </style>
 <script>
 (function(){
@@ -6568,12 +6578,52 @@ api("/v/"+encodeURIComponent(code)).then(function(r){
   if(navigator.bluetooth){el("voOpen").disabled=false}
   else{vo("Hello "+pass.visitorName+". This phone browser cannot connect to the gate by Bluetooth. Tap Show guard QR and show it to the guard at the gate.");el("voOpen").hidden=true}
 }).catch(function(){vo("Could not reach the Aurum service. Please check internet and open the link again.")});
-var qrTimer=null;
-el("voShowQr").addEventListener("click",function(){
+var qrTimer=null,qrLoading=false,qrReady=false,qrWaiters=[];
+function guardQrLink(){return location.origin+location.pathname+"#v="+code}
+function qrMessage(text){
+  var box=el("voQr");box.innerHTML="";
+  var msg=document.createElement("div");msg.className="vo-qr-msg";msg.textContent=text;box.appendChild(msg);
+}
+function renderGuardQr(){
+  var box=el("voQr");box.innerHTML="";
+  try{
+    new window.QRCode(box,{text:guardQrLink(),width:200,height:200,
+      correctLevel:window.QRCode.CorrectLevel.M});
+    qrReady=true;
+  }catch(e){
+    qrReady=false;
+    qrMessage("Square code could not be made. Please ask the guard to open this same visitor link on an Android phone.");
+  }
+}
+function loadGuardQrLibrary(done){
+  if(window.QRCode){done(true);return}
+  qrWaiters.push(done);
+  if(qrLoading)return;
+  qrLoading=true;
+  var sc=document.createElement("script");
+  sc.src="assets/qrcode.min.js";
+  sc.onload=function(){qrLoading=false;var waiters=qrWaiters;qrWaiters=[];
+    waiters.forEach(function(fn){fn(!!window.QRCode)})};
+  sc.onerror=function(){qrLoading=false;var waiters=qrWaiters;qrWaiters=[];
+    waiters.forEach(function(fn){fn(false)})};
+  document.head.appendChild(sc);
+}
+function showGuardQr(){
   el("voQrWrap").hidden=false;
-  if(window.makeQR)makeQR(el("voQr"),location.origin+location.pathname+"#v="+code);
-  clearTimeout(qrTimer);qrTimer=setTimeout(function(){el("voQrWrap").hidden=true},60000);
-});
+  clearTimeout(qrTimer);
+  qrTimer=setTimeout(function(){el("voQrWrap").hidden=true},60000);
+  if(window.QRCode){renderGuardQr();return}
+  qrMessage("Making your square code…");
+  loadGuardQrLibrary(function(ok){
+    if(el("voQrWrap").hidden)return;
+    if(ok)renderGuardQr();
+    else qrMessage("Square code could not load. Please check internet and tap Show guard QR again, or ask the guard to open this same visitor link on an Android phone.");
+  });
+}
+el("voShowQr").addEventListener("click",showGuardQr);
+/* Preload only on the visitor short-link page, so Anna's tap is instant
+   without delaying the owner/public pages. Failure is retried on tap. */
+loadGuardQrLibrary(function(){});
 el("voHideQr").addEventListener("click",function(){el("voQrWrap").hidden=true;clearTimeout(qrTimer)});
 el("voOpen").addEventListener("click",async function(){
   if(busy||!pass||!pass.openGateToken)return;busy=true;el("voOpen").disabled=true;
