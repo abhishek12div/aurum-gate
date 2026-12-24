@@ -54,7 +54,7 @@
     var rec=document.getElementById("privateLinkRecovery");
     if(rec){rec.open=true;rec.scrollIntoView()}
     var st=document.getElementById("privateLinkStatus");
-    if(st)st.textContent="This page is taking long to load. Please paste your private link message above and tap the gold button. No pass has been used.";
+    if(st)st.textContent="This page is taking long to load. Please check your internet and open the link again. No pass has been used.";
   },15000);
 })();
 </script>
@@ -1476,7 +1476,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <!-- Aurum overnight sk1.21 + sk1.127: Alerts own section, out of Keys. Local candidate only; live demo unchanged. -->
 </head>
 <body data-mode="public">
-<div id="bootSplash" role="status"><div class="bs-dot" aria-hidden="true"></div><div class="bs-title">Welcome</div><div class="bs-sub">Opening your private pass page… please wait a few seconds. No login and no secret to type.</div></div>
+<div id="bootSplash" role="status"><div class="bs-dot" aria-hidden="true"></div><div class="bs-title">Welcome</div><div class="bs-sub">Opening Silver Kites… please wait a few seconds.</div></div>
 <header>
   <div class="wrap head">
     <button class="wordmark" id="wordmarkBtn" aria-label="Silver Kites — home">
@@ -1532,16 +1532,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
 <!-- ================= PUBLIC HOME (not logged in) ================= -->
 <div class="view active" id="view-home">
-  <details class="private-link-recovery" id="privateLinkRecovery">
-    <summary>Were you sent a private pass link?<span>Tap here — please do not log in. This opens your Welcome card.</span></summary>
-    <p>Please do not worry, and please do not log in. Go back to WhatsApp, <b>long-press the message with your private link, tap Copy</b>, come back here and paste it below. Then tap the gold button. A visitor gate pass message works here too.</p>
-    <label class="f"><span>Paste your private link message here</span>
-      <textarea class="setup-out" id="privateLinkPaste" autocomplete="off" placeholder="Paste the whole message here"></textarea>
-    </label>
-    <button class="btn gold wide" type="button" id="privateLinkOpen" style="min-height:62px;font-size:17px">Open my private pass page</button>
-    <a class="btn gold wide" id="privateGatePassOpen" target="_blank" rel="noopener" hidden style="min-height:62px;font-size:17px;margin-top:12px;text-decoration:none">Open my gate pass</a>
-    <div class="key-status" id="privateLinkStatus" role="status"></div>
-  </details>
+  <details class="private-link-recovery" id="privateLinkRecovery"><summary></summary><label class="f"><span></span><textarea class="setup-out" id="privateLinkPaste" autocomplete="off" placeholder=""></textarea></label><button class="btn gold wide" type="button" id="privateLinkOpen" style="min-height:62px;font-size:17px"></button><a class="btn gold wide" id="privateGatePassOpen" target="_blank" rel="noopener" hidden style="min-height:62px;font-size:17px;margin-top:12px;text-decoration:none"></a><div class="key-status" id="privateLinkStatus" role="status"></div></details>
   <section class="home-hero" aria-label="Silver Kites, Jangamakote">
     <img src="assets/site-lake-plots.jpg" alt="Real drone photo of the Silver Kites lake with rows of laid-out plots behind it" decoding="async">
     <div class="home-caption">The lake and plot rows · real drone frame, Dec 2026</div>
@@ -2241,7 +2232,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="page-head">
       <div class="locale">Silver Kites Living · powered by Aurum Gate</div>
       <h1>Let your visitor in,<br><em style="font-style:normal;color:var(--gold2)">without the guard call.</em></h1>
-      <p class="lede">The Owner sends <b>one link</b> on WhatsApp. The Visitor opens it at the gate and taps <b>Open Gate</b>. One entry, then the pass is finished — a used pass is refused, even after the gate restarts.</p>
+      <p class="lede">The Owner sends <b>one short link</b> any way — WhatsApp, text, email or chat. The Visitor opens it at the gate and taps <b>Open Gate</b>. One entry, then the pass is finished — a used pass is refused, even after the gate restarts.</p>
       <div class="hh-ctas">
         <button class="btn gold" data-owner-go="keys">See visitor entry</button>
         <button class="btn ghost" data-pubnav="visit">Book a visit</button>
@@ -2250,7 +2241,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="card">
       <h2>Visitor pass, or Key?</h2>
       <p><b>Visitor pass</b> — for a person who visits. Short time, one entry by default, then finished. This works today.</p>
-      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Preview today; live cancellation arrives with the connected gate service.</p>
+      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. <b>Pilot next</b> — visitor passes are live today.</p>
       <p>People Keys are limited returning keys. Visitor Keys are short guest passes.</p>
     </div>
   </div>
@@ -2417,11 +2408,11 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <div class="eyebrow">Safety alerts</div>
       <h3>No silent entry</h3>
       <p style="color:var(--muted);line-height:1.55">What you do: nothing urgent. The gate stayed shut. Check here when you are free.</p>
-      <div id="intrusionList"><p style="color:var(--muted)">Nothing to worry about. No one has tried a wrong key in this demo.</p></div>
+      <div id="intrusionList"><p style="color:var(--muted)">Sign in under Visitor Keys to load real alerts. Used or cancelled passes that try again appear here, and the gate stays shut.</p></div>
       <div class="people-row"><b>Guard opens the gate by hand</b><p>It is recorded, and you are told. A guard opening is never silent.</p></div>
       <div class="people-row"><b>Coming later: movement with no key</b><p>Radar notices movement and wakes the camera. If no valid key was used at that time, you get an alert with a clip.</p></div>
-      <button class="btn wide" type="button" id="intrusionTest" style="min-height:56px">See an example alert</button>
-      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Example only, not happening now. After owner sign-in, real alerts from the service appear above.</p>
+      <button class="btn wide" type="button" id="intrusionTest" style="min-height:56px" hidden></button>
+      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Real alerts from the Aurum service appear above after owner sign-in. Radar and camera movement alerts are coming later.</p>
     </div>
   </section>
 </div>
@@ -2452,188 +2443,32 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
-      <p class="aurum-module-note">Real service: sign in below to create a short-link visitor pass. My Keys and People Keys are still preview.</p>
+      <p class="aurum-module-note">Visitor passes are live: sign in under Visitor Keys to create a short-link pass. My Keys and People Keys are pilot next.</p>
     </div>
 
-    <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard">
-      <h3 id="ownerAccessTitle">Welcome, Owner</h3>
-      <p class="owner-access-lede" id="ownerAccessLede">Type the visitor name, choose type, tap <b>Create visitor pass</b>, then send it any way. The Visitor opens the link at the gate and taps <b>Open Gate</b>.</p>
-      <div class="owner-access-flow">
-        <div><span class="dn">1</span><span><b>Owner</b> taps the button below to create a one-time visitor pass.</span></div>
-        <div><span class="dn">2</span><span><b>Owner</b> sends the pass any way — message ready.</span></div>
-        <div><span class="dn">3</span><span><b>Visitor</b>, at the gate, stands within about 1 metre and taps <b>Open Gate</b>. The gate opens for 10 seconds.</span></div>
-      </div>
-      <label class="f"><span>Visitor name</span><input id="ownerAccessDisplayName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>
-      <label class="f"><span>Visitor type</span><select id="ownerAccessVisitorType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>
-      
-      <button class="btn gold make-btn" type="button" id="ownerAccessPassBtn">Create visitor pass</button>
-      <div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div>
-      <p class="owner-access-def">Visitor pass — for a person who visits. One entry, then finished. This is not a Key.</p>
-      <p class="owner-access-note" id="ownerAccessNote">No login and no secret to paste. Please keep this private Owner link to yourself.</p>
-    </div>
+    <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard"><h3 id="ownerAccessTitle"></h3><p class="owner-access-lede" id="ownerAccessLede"></p><div class="owner-access-flow"></div><label class="f"><span></span><input id="ownerAccessDisplayName" type="text" placeholder="" autocomplete="off"></label><label class="f"><span></span><select id="ownerAccessVisitorType"><option></option><option></option><option></option><option></option></select></label><button class="btn gold make-btn" type="button" id="ownerAccessPassBtn"></button><div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div><p class="owner-access-def"></p><p class="owner-access-note" id="ownerAccessNote"></p></div>
 
 
 
-    <div class="card make-card aurum-visitor-block" id="visitorPassStart">
-      <h3 style="font-size:24px;margin-bottom:8px">Create a visitor pass</h3>
-      <p class="q-help" style="margin-bottom:18px">One entry by default.</p>
-      <form id="passForm">
-        <label class="f"><span>Visitor name</span>
-          <input id="vName" type="text" placeholder="e.g. Household visitor" autocomplete="off" required>
-        </label>
-
-        <span class="q-label" id="whenLabel">When are they coming?</span>
-        <div class="choice-row when" role="group" aria-labelledby="whenLabel">
-          <button type="button" class="choice" data-when="today" aria-pressed="true"><b>Today</b></button>
-          <button type="button" class="choice" data-when="tomorrow" aria-pressed="false"><b>Tomorrow</b></button>
-          <button type="button" class="choice" data-when="another" aria-pressed="false"><b>Another day</b></button>
-        </div>
-        <label class="f" id="anotherDay" hidden><span>Pick the day</span><input id="vDate" type="date" required></label>
-
-        <span class="q-label" id="visitLabel">How often can they come in?</span>
-        <div class="choice-row visit" role="group" aria-labelledby="visitLabel">
-          <button type="button" class="choice" data-visit="once" aria-pressed="true"><b>Come in once</b><span>One visit, then the pass stops working.</span></button>
-          <button type="button" class="choice" data-visit="allday" aria-pressed="false"><b>Come and go that day</b><span>In and out on the same day.</span></button>
-          <button type="button" class="choice" data-visit="fewdays" aria-pressed="false"><b>Staying a few days</b><span>Come and go for 7 days.</span></button>
-        </div>
-        <input type="hidden" id="vEntries" value="1">
-        <input type="hidden" id="vValidity" value="That day only">
-
-        <button class="btn gold make-btn" type="submit">Create visitor pass</button>
-        <p class="make-note">Next, send it any way.</p>
-
-        <details class="more-choices">
-          <summary>More choices <span style="color:var(--muted);font-weight:600">(only if you need them)</span></summary>
-          <div class="frow">
-            <label class="f"><span>Why are they coming?</span>
-              <select id="vPurpose">
-                <option>Guest visit</option>
-                <option>Site visit to my plot</option>
-                <option>Worker / construction material</option>
-                <option>Delivery</option>
-                <option>Guest staying over</option>
-                <option>Service / maintenance</option>
-              </select>
-            </label>
-            <label class="f"><span>Which gate?</span>
-              <select id="vGate">
-                <option>Main Gate</option>
-                <option>Lake Gate</option>
-                <option>Clubhouse Gate</option>
-              </select>
-            </label>
-          </div>
-          <label class="f"><span>About what time?</span><input id="vTime" type="time" value="10:00" required></label>
-        </details>
-      </form>
-    </div>
+    <div class="card make-card aurum-visitor-block" id="visitorPassStart"><h3 style="font-size:24px;margin-bottom:8px"></h3><form id="passForm"><label class="f"><span></span><input id="vName" type="text" placeholder="" autocomplete="off" required></label><span class="q-label" id="whenLabel"></span><div class="choice-row when" role="group" aria-labelledby="whenLabel"><button type="button" class="choice" data-when="today" aria-pressed="true"><b></b></button><button type="button" class="choice" data-when="tomorrow" aria-pressed="false"><b></b></button><button type="button" class="choice" data-when="another" aria-pressed="false"><b></b></button></div><label class="f" id="anotherDay" hidden><span></span><input id="vDate" type="date" required></label><span class="q-label" id="visitLabel"></span><div class="choice-row visit" role="group" aria-labelledby="visitLabel"><button type="button" class="choice" data-visit="once" aria-pressed="true"><b></b><span></span></button><button type="button" class="choice" data-visit="allday" aria-pressed="false"><b></b><span></span></button><button type="button" class="choice" data-visit="fewdays" aria-pressed="false"><b></b><span></span></button></div><input type="hidden" id="vEntries" value="1"><input type="hidden" id="vValidity" value="That day only"><button class="btn gold make-btn" type="submit"></button><details class="more-choices"><summary><span style="color:var(--muted);font-weight:600"></span></summary><div class="frow"><label class="f"><span></span><select id="vPurpose"><option></option><option></option><option></option><option></option><option></option><option></option></select></label><label class="f"><span></span><select id="vGate"><option></option><option></option><option></option></select></label></div><label class="f"><span></span><input id="vTime" type="time" value="10:00" required></label></details></form></div>
 
     <div class="passes-head aurum-visitor-block">
-      <h3>Send the pass</h3>
-      <p>Send any way: WhatsApp, text, email or chat.</p>
+      <h3></h3>
+      
     </div>
     <div class="stack aurum-visitor-block" id="passList"></div>
 
-    <details class="key-setup aurum-visitor-block" id="keySetup">
-      <summary id="keySetupSummary">Owner key setup · one time (optional)</summary>
-      <p id="keySetupText">Paste your owner key backup below, then tap <b>Use this key for passes</b>. After that, create a visitor pass and send it.</p>
-      <p>It stays only in this tab and is forgotten on reload — please do not reload after pasting. For the demo, the private pass link needs no secret at all.</p>
-      <label class="f"><span>Owner key backup (secret)</span>
-        <input id="ownerSeed" type="password" autocomplete="off" placeholder="Paste the 64-character secret backup">
-      </label>
-      <button class="btn gold wide" type="button" id="useOwnerKey">Use this key for passes</button>
-      <div class="key-status" id="keyStatus" role="status"></div>
-    </details>
+    <details class="key-setup aurum-visitor-block" id="keySetup"><summary id="keySetupSummary"></summary><p id="keySetupText"></p><label class="f"><span></span><input id="ownerSeed" type="password" autocomplete="off" placeholder=""></label><button class="btn gold wide" type="button" id="useOwnerKey"></button><div class="key-status" id="keyStatus" role="status"></div></details>
 
-        <details class="key-setup aurum-visitor-block" id="ownerAccessSetup">
-      <summary id="ownerAccessSetupSummary">Private visitor-pass link (optional)</summary>
-      <p>A private link with a limited number of one-time passes — no login, no secret to paste. They cannot make more passes than the link holds.</p>
-      <p><b>Keep the private link safe, like a key.</b> Send it only to that authorised person. Anyone who has the link can send a visitor pass, so do not post it anywhere. Each pass works once and then is finished at the gate.</p>
-      <label class="f"><span>Who is this private link for?</span>
-        <select id="ownerAccessRole">
-          <option value="owner" selected>Owner</option>
-          <option value="family">Family / Friends — limited passes only</option>
-        </select>
-      </label>
-      <label class="f"><span>Silver Kites link they will open</span>
-        <input id="ownerAccessPublicLink" type="url" autocomplete="off" placeholder="Paste the public Silver Kites link" value="https://abhishek12div.github.io/aurum-gate/sk/">
-      </label>
-      <p style="margin-top:-6px">Filled in for you with the GitHub Silver Kites app link — leave it as it is. They open the public Silver Kites page first, tap <b>Owner login</b>, and enter the owner area with no form and no secret. The secret you used above is never stored and never inside this link.</p>
-      <label class="f"><span>Visitor name on these passes</span>
-        <input id="ownerAccessVisitorName" type="text" autocomplete="off" placeholder="e.g. Household visitor" value="Visitor">
-      </label>
-      <label class="f"><span>Visitor WhatsApp number, with country code</span>
-        <input id="ownerAccessWaNumber" type="tel" autocomplete="off" placeholder="Country code first, then the number, no spaces">
-      </label>
-      <p>With the number filled in, the Send button opens WhatsApp straight to the Visitor. Without it, the Owner chooses the Visitor in WhatsApp.</p>
-      <div class="frow">
-        <label class="f"><span>Passes in this private link</span>
-          <select id="ownerAccessPassCount">
-            <option value="7" selected>7 passes · one week · shortest link</option>
-            <option value="14">14 passes · two weeks</option>
-            <option value="30">30 passes · one month</option>
-          </select>
-        </label>
-        <label class="f"><span>Gate</span>
-          <select id="ownerAccessGate">
-            <option>Main Gate</option>
-            <option>Lake Gate</option>
-            <option>Clubhouse Gate</option>
-          </select>
-        </label>
-      </div>
-      <button class="btn gold wide" type="button" id="makeOwnerAccessLink">Create private pass link</button>
-      <div class="key-status" id="ownerAccessSetupStatus" role="status"></div>
-      <div id="ownerAccessLinkOut" hidden>
-        <label class="f" style="margin-top:16px"><span>Private link — send only to the authorised person</span>
-          <textarea class="setup-out" id="ownerAccessLinkText" readonly></textarea>
-        </label>
-        <div class="rowbtns" style="display:flex;gap:9px;flex-wrap:wrap">
-          <a class="btn gold" id="sendOwnerAccessLinkWa" target="_blank" rel="noopener" style="flex:1 1 200px;min-height:56px;text-decoration:none">Send this link on WhatsApp</a>
-          <button class="btn" type="button" id="copyOwnerAccessLink" style="flex:1 1 160px;min-height:56px">Copy the link</button>
-          <a class="btn" id="checkOwnerAccessLink" target="_blank" rel="noopener" style="flex:1 1 200px;min-height:56px;text-decoration:none">Check this link opens</a>
-        </div>
-        <p style="margin-top:14px"><b>Check before you send:</b> tap <b>Check this link opens</b> — ideally on a second phone. Opening it does not use up a pass. If “Welcome” opens, perfect. If the normal home page opens instead, that is the link opener dropping the private part: tap <b>“Were you sent a private pass link?”</b> at the top of that page, paste this link there, and tap the gold button — if Welcome then opens, the link is good and safe to send. If Welcome does not open either way, do not send it: sync the newest Silver Kites version first, then create the link again.</p>
-        <p>The link is long. That is normal — the one-time passes are inside it. Tell them: <b>“Open this link, see Silver Kites, tap Owner login, tap Keys, tap Visitor Keys, create pass, send it. Please do not forward this link.”</b></p>
-      </div>
-    </details>
+        <details class="key-setup aurum-visitor-block" id="ownerAccessSetup"><summary id="ownerAccessSetupSummary"></summary><p></p><p><b></b></p><label class="f"><span></span><select id="ownerAccessRole"><option value="owner" selected></option><option value="family"></option></select></label><label class="f"><span></span><input id="ownerAccessPublicLink" type="url" autocomplete="off" placeholder="" value=""></label><p style="margin-top:-6px"><b></b></p><label class="f"><span></span><input id="ownerAccessVisitorName" type="text" autocomplete="off" placeholder="" value="Visitor"></label><label class="f"><span></span><input id="ownerAccessWaNumber" type="tel" autocomplete="off" placeholder=""></label><p></p><div class="frow"><label class="f"><span></span><select id="ownerAccessPassCount"><option value="7" selected></option><option value="14"></option><option value="30"></option></select></label><label class="f"><span></span><select id="ownerAccessGate"><option></option><option></option><option></option></select></label></div><button class="btn gold wide" type="button" id="makeOwnerAccessLink"></button><div class="key-status" id="ownerAccessSetupStatus" role="status"></div><div id="ownerAccessLinkOut" hidden><label class="f" style="margin-top:16px"><span></span><textarea class="setup-out" id="ownerAccessLinkText" readonly></textarea></label><div class="rowbtns" style="display:flex;gap:9px;flex-wrap:wrap"><a class="btn gold" id="sendOwnerAccessLinkWa" target="_blank" rel="noopener" style="flex:1 1 200px;min-height:56px;text-decoration:none"></a><button class="btn" type="button" id="copyOwnerAccessLink" style="flex:1 1 160px;min-height:56px"></button><a class="btn" id="checkOwnerAccessLink" target="_blank" rel="noopener" style="flex:1 1 200px;min-height:56px;text-decoration:none"></a></div><p style="margin-top:14px"><b></b><b></b><b></b></p><p><b></b></p></div></details>
 
-    <div class="live-note aurum-visitor-block"><p>Cancel before sending stops the pass. After sending, also tell your visitor.</p></div>
+    <div class="live-note aurum-visitor-block"></div>
   </section>
 
-  <details class="more-gate keys-wrap aurum-visitor-block" id="gateLogDetails">
-    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Gate &amp; entry log<span>On this phone, for now — tap to open.</span></span></summary>
-    <div class="passes-head" style="margin-top:18px">
-      <h3>Gate and entry log</h3>
-      <p>On this phone, for now. The real gate opens only with a valid pass, at the gate.</p>
-    </div>
-    <div class="grid2 even">
-      <div class="card gate-lock-card min-hidden">
-        <div class="lockwrap">
-          <button class="lockbtn" id="gateLockBtn" aria-label="Plot gate lock. Currently locked. Tap to unlock.">
-            <span class="ring">
-              <svg id="gateLockIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="gateShackle" d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg>
-            </span>
-          </button>
-          <div class="lockstate" id="gateLockState">Gate locked</div>
-          <div class="locksub" id="gateLockSub">Tap the lock to open your plot gate for a visitor or a delivery.</div>
-          <div class="statusline"><span class="dot" id="gateDot"></span><span id="gateStatusText">Secure · last checked just now</span></div>
-        </div>
-        <button class="btn wide" id="previewAlert" style="margin-top:20px">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
-          See what a warning looks like
-        </button>
-        <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:10px 0 0;text-align:center">Preview only — live warnings arrive with the connected gate service.</p>
-      </div>
-      <div class="card" id="entryLogCard">
-        <div class="q-label" style="margin-bottom:6px">Entry log</div><p style="color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 10px">Passes created, sent and cancelled on this phone appear here.</p>
-        <div class="feed" id="activityFeed"></div>
-      </div>
-    </div>
-  </details>
+  <details class="more-gate keys-wrap aurum-visitor-block" id="gateLogDetails"><summary><span style="color:var(--ink);font-size:17px;font-weight:800"></span></summary><div class="passes-head" style="margin-top:18px"><h3></h3></div><div class="grid2 even"><div class="card gate-lock-card min-hidden"><div class="lockwrap"><button class="lockbtn" id="gateLockBtn" aria-label="Plot gate lock. Currently locked. Tap to unlock."><span class="ring"><svg id="gateLockIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="gateShackle" d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg></span></button><div class="lockstate" id="gateLockState"></div><div class="locksub" id="gateLockSub"></div><div class="statusline"><span class="dot" id="gateDot"></span><span id="gateStatusText"></span></div></div><button class="btn wide" id="previewAlert" style="margin-top:20px"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button></div><div class="card" id="entryLogCard"><div class="feed" id="activityFeed"></div></div></div></details>
 
 
-  <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card"><div class="eyebrow">People Keys</div><h3>Give a key to your people</h3><p style="color:var(--muted);line-height:1.55">For wife, son, family or helper who returns. This is a limited key, not a visitor pass.</p><form id="peopleKeyForm">
+  <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card"><div class="eyebrow">People Keys · Pilot next</div><h3>Give a key to your people</h3><p style="color:var(--muted);line-height:1.55">For wife, son, family or helper who returns. This is a limited key, not a visitor pass.</p><form id="peopleKeyForm">
 <label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Wife, Son, Helper name"></label>
 <label class="f"><span>Who is this for?</span><select id="peopleRole"><option>Wife / Husband</option><option>Son / Daughter</option><option>Parent</option><option>Family</option><option>Friend</option><option>Helper</option><option>Driver</option><option>Contractor</option></select></label>
 <div class="frow"><label class="f"><span>Gate</span><select id="peopleGate"><option>Main Gate</option><option>Lake Gate</option><option>Clubhouse Gate</option></select></label>
@@ -2644,7 +2479,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div></section>
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
-      <h3>My Keys</h3>
+      <h3>My Keys · Pilot next</h3>
       <p>Your registered locks and your own key.</p>
     </div>
     <div class="mykey-flow" id="myKeyFlow">
@@ -2665,7 +2500,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
         <h4>3 · Register Main Gate lock</h4>
         <p>Scan lock QR or enter claim code in the pilot.</p>
         <label class="f"><span>Lock serial / claim code</span><input id="myKeyLockSerial" type="text" value="AGATE-MAIN-247" autocomplete="off"></label>
-        <p><b>No secret to upload.</b> Demo issuance is simulated; pilot backend issues the real key.</p>
+        <p><b>No secret to upload.</b> Pilot next: the Aurum service issues your real key automatically.</p>
         <button class="btn gold wide" type="button" id="myKeyIssueBtn">Register lock and issue My Key</button>
         <div class="mykey-status" id="myKeyIssueStatus" role="status"></div>
       </div>
@@ -2682,19 +2517,19 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       </div>
     </div>
     <details class="more-gate" id="keyAdminDetails" style="margin-top:14px">
-    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>Preview administration — tap to open.</span></span></summary>
+    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>Pilot next — tap to open.</span></span></summary>
     <div class="card" style="margin-top:14px">
       <div class="q-label" style="margin-bottom:4px">Keys you have shared</div>
-      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">Preview keys, limited by time. Cancelling here stops the preview key; live keys stop when the gate service is connected.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">Pilot next: limited returning keys, cancelled in one tap when People Keys go live.</p>
       <div id="sharedKeyList"></div>
     </div>
     <div class="card" style="margin-top:14px">
       <div class="q-label" style="margin-bottom:4px">Family / Friends</div>
       <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0">Give wife, son, family or helper a limited returning key.</p>
       <div class="family-limits">
-        <div><b>Limited passes</b><span>Only as many visitor passes as you put in the link. They cannot make more.</span></div>
-        <div><b>Visitor passes only</b><span>No Keys, no owner secret, no changes to your plot or gates.</span></div>
-        <div><b>One entry each</b><span>Each pass is finished after use. The log is on the owner phone until the gate service connects.</span></div>
+        <div><b>Limited key</b><span>Your limits: gate, days and time. They cannot extend it.</span></div>
+        <div><b>Their own key</b><span>No owner secret, no changes to your plot or gates.</span></div>
+        <div><b>Recorded</b><span>Every entry is recorded. Cancel any time.</span></div>
       </div>
       <button class="btn gold wide" type="button" id="familyAccessBtn" style="min-height:60px">Give a People Key</button>
     </div>
@@ -2709,7 +2544,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
         <div style="max-width:620px">
           <span class="phase-tag">Coming in a later phase</span>
           <h2 style="font-size:clamp(26px,3.6vw,34px);margin:14px 0 8px">Presence key, later</h2>
-          <p style="color:var(--muted);line-height:1.6;margin:0;font-size:15px">Step 2 after signed Bluetooth keys: Channel Sounding proves you are truly at the gate. Not in Sunday demo.</p>
+          <p style="color:var(--muted);line-height:1.6;margin:0;font-size:15px">Step 2 after signed Bluetooth keys: Channel Sounding proves you are truly at the gate. Coming later.</p>
         </div>
         <div class="statusline" style="margin-top:4px"><span class="dot"></span>Next phase · after visitor digital keys</div>
       </div>
@@ -2737,7 +2572,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           </div>
           <div class="range-row">
             <div class="top"><span>Your distance from the gate</span><span id="distLabel">18 m</span></div>
-            <input type="range" id="distSlider" min="1" max="30" value="18" step="1" aria-label="Simulated distance from the gate in metres">
+            <input type="range" id="distSlider" min="1" max="30" value="18" step="1" aria-label="Distance from the gate in metres">
             <div style="display:flex;justify-content:space-between;color:var(--faint);font-size:12px;font-weight:700"><span>At the gate · 1 m</span><span>Down the road · 30 m</span></div>
           </div>
         </div>
@@ -2775,9 +2610,9 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
   <section>
     <div class="card">
       <div class="q-label">Warnings on my phone</div>
-      <div class="trow"><div class="tx"><b>Someone at the gate without a pass</b><span>Preview setting — live warnings need the connected gate service.</span></div>
+      <div class="trow"><div class="tx"><b>Someone at the gate without a pass</b><span>Real used/cancelled-pass alerts are in Alerts today. Movement alerts come with radar/camera later.</span></div>
         <button class="switch" role="switch" aria-checked="true" data-toast-on="Intrusion alerts on" data-toast-off="Intrusion alerts off" aria-label="Intrusion alerts"></button></div>
-      <div class="trow"><div class="tx"><b>Visitor arrived</b><span>Preview setting, until the gate sends entries back by itself.</span></div>
+      <div class="trow"><div class="tx"><b>Visitor arrived</b><span>Pilot next, when the gate reports every entry by itself.</span></div>
         <button class="switch" role="switch" aria-checked="true" data-toast-on="Arrival alerts on" data-toast-off="Arrival alerts off" aria-label="Visitor arrived alerts"></button></div>
       <div class="trow"><div class="tx"><b>Gate opened or locked</b><span>Every time your plot gate opens or locks</span></div>
         <button class="switch" role="switch" aria-checked="false" data-toast-on="Lock event alerts on" data-toast-off="Lock event alerts off" aria-label="Gate opened or locked alerts"></button></div>
@@ -3231,7 +3066,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
   <div class="fl">Silver Kites · Jangamakote</div>
   Site photos are real drone frames from December 2026. Project details and launch prices from
   <a href="https://silverkites.in/" target="_blank" rel="noopener" style="color:var(--gold2)">silverkites.in</a> — this phase is fully sold; please confirm future releases with the sales team.
-  <br><button class="estate-office-link" id="estateOfficeBtn" type="button">Estate office preview</button>
+  <br><button class="estate-office-link" id="estateOfficeBtn" type="button" hidden></button>
 </footer>
 </main>
 
@@ -3263,25 +3098,25 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="sheet" id="loginSheet" role="dialog" aria-modal="true" aria-label="Owner login">
   <div class="grab"></div>
   <h2>Owner login</h2>
-  <p class="sub" id="loginSub">Enter your plot number to open your owner home — your plot and your visitor passes.</p>
+  <p class="sub" id="loginSub">Enter your plot number to open your owner home. Visitor passes are created after Owner sign-in under Visitor Keys.</p>
   <form id="loginForm" style="margin-top:16px">
     <label class="f"><span>Your plot number</span><input id="loginPlot" type="text" inputmode="numeric" value="247" placeholder="e.g. 247" autocomplete="off" required></label>
     <button class="btn gold wide" type="submit">Open my owner home</button>
-    <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:12px 0 0">Demo entry: plot number only, so this does not prove ownership. Real owner sign-in arrives with the live service; visitor passes still need the owner key or a private pass link.</p>
+    <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:12px 0 0">Your plot home opens here. Creating a visitor pass asks for Owner sign-in under Visitor Keys.</p>
   </form>
-  <button class="btn gold wide" id="loginPrivateLink" type="button" style="margin-top:14px;min-height:60px">Were you sent a private pass link? Do not log in — tap here</button>
+  <button class="btn gold wide" id="loginPrivateLink" type="button" style="margin-top:14px;min-height:60px" hidden></button>
   <button class="btn ghost wide" id="loginVisit" style="margin-top:10px">Not an owner yet? Book a site visit</button>
 </div>
 
 <div class="sheet" id="estateSheet" role="dialog" aria-modal="true" aria-label="Estate office preview">
   <div class="grab"></div>
-  <h2>Estate office preview</h2>
-  <p class="sub">Demo only — no sign-in yet, and no real owner or guard data behind these screens. Anyone with this link can open the preview. In the live service, the Guard and the Estate Admin each sign in with their own account first.</p>
+  <h2>Estate office · Pilot next</h2>
+  <p class="sub">Pilot next: the Guard and the Estate Admin each sign in with their own account. Visitor passes and owner alerts are live today.</p>
   <div class="role-choices">
     <button class="role-choice" type="button" id="estateGuardBtn"><b>Guard</b><span>Expected visitors, the entry log, checking a pass, and opening the gate by hand with a recorded reason.</span></button>
     <button class="role-choice" type="button" id="estateAdminBtn"><b>Estate Admin</b><span>Owners, plots, digital keys, care queue, reservations, services and announcements.</span></button>
   </div>
-  <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:16px 0 0">Owners use Owner login; visitors use the one link they were sent. Nothing here is private until real sign-in is connected.</p>
+  <p style="color:var(--faint);font-size:13px;line-height:1.55;margin:16px 0 0">Owners use Owner login; visitors use the short link they were sent.</p>
 </div>
 
 <dialog class="photo" id="photoDialog" aria-label="Site photo, enlarged">
@@ -3358,8 +3193,8 @@ function applyPlotEverywhere(){
     :"You are viewing "+label+". The live gate is registered for Plot 247, so passes for "+label+" are preview only and will not open it.");
   var keyText=$("#keySetupText");
   if(keyText)keyText.innerHTML=live
-    ?'Paste your owner key backup below, then tap <b>Use this key for passes</b>. After that, create a visitor pass and send it.'
-    :'The live gate is registered for <b>Plot 247</b>, not '+label+'. Passes for '+label+' stay preview only until the estate office registers a gate for '+label+'. To use the live gate, log in as Plot 247.';
+    ?''
+     :'The live gate is registered for <b>Plot 247</b>, not '+label+'. Log in as Plot 247 to create visitor passes.';
   setText("walletGateMeta",live
     ?label+" · Key preview · use Visitor pass today"
     :label+" · preview · live gate is Plot 247");
@@ -6196,7 +6031,7 @@ A.simulate=function(kind){
  var m=map[kind]||map.cancelled;var e=(A.log||log)(m[0],m[1],m[2]);e.validKey=false;return e};
 function render(){var box=document.getElementById('intrusionList');if(!box)return;
  var shown=A.events.filter(function(e){return e.severity==='alert'||e.severity==='warn'});
- if(!shown.length){box.innerHTML='<p style="color:var(--muted)">Nothing to worry about. No one has tried a wrong key in this demo.</p>';return}
+ if(!shown.length){box.innerHTML='<p style="color:var(--muted)">Nothing to worry about. No wrong-key attempts recorded here yet.</p>';return}
  box.innerHTML=shown.slice(0,8).map(function(e){return '<div class="people-row"><b>'+e.message+'</b><p>'+e.gate+' · '+new Date(e.ts).toLocaleTimeString()+'</p></div>'}).join('')}
 A.render=render;
 function initAlerts(){
@@ -6435,9 +6270,10 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.129 REAL backend candidate: owner sign-in, short visitor link, alerts sync.
-     Fixes Anna-journey defects: guard QR generation + duplicate old create UI.
-     Local candidate only; deploy only on Abhishek Go after Anna test. -->
+<!-- sk1.131: demo-era items removed from visible journey; latest real
+     backend flow only. Owner sign-in, short visitor link, send any way,
+     visitor Open Gate/QR, countdown/locked/reuse denial, real Alerts.
+     My/People Keys labelled Pilot next. Local only; deploy on Go. -->
 <style>
 #realBackendCard{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
 #realBackendCard h3{font-size:24px;margin:4px 0 8px}
@@ -6451,17 +6287,21 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 #visitorOverlay h2{font-family:Marcellus,serif;font-size:42px;margin:18px 0 8px}
 #visitorOverlay p{color:#c6d6c7;line-height:1.6;font-size:17px;max-width:520px;margin:10px auto}
 #voOpen{min-height:68px;font-size:22px;width:min(420px,100%);margin-top:18px}
+#voOpen:disabled{opacity:.55;cursor:wait}
+#voText{min-height:52px}
 #voQr{background:#fff;border-radius:18px;padding:16px;width:232px;margin:16px auto}
 #voQr img,#voQr canvas,#voQr table{margin:auto}
 #voQr{min-height:232px;box-sizing:border-box;color:#1c1503;font-weight:700;line-height:1.5}
 #voQr .vo-qr-msg{display:grid;place-items:center;min-height:200px;padding:18px;text-align:center}
-/* sk1.129: Real service card is the only visitor-pass create path.
-   Old demo create/send/setup blocks stay in DOM for code compatibility
-   and rollback, but must never confuse the owner beside the real card. */
+/* sk1.131: Visitor Keys card is the only visitor-pass create path.
+   Demo-era create/send/setup/private-link blocks were stripped of
+   visible copy and stay only as inert hidden shells because legacy
+   JS binds their IDs unguarded; deleting them would crash the page
+   (DFR). They are unreachable in the owner/visitor journey. */
 #view-keys #ownerAccessCard,#view-keys #visitorPassStart,
 #view-keys .passes-head.aurum-visitor-block,#view-keys #passList,
 #view-keys #keySetup,#view-keys #ownerAccessSetup,
-#view-keys .live-note.aurum-visitor-block{display:none!important}
+#view-keys .live-note.aurum-visitor-block,#view-keys #gateLogDetails,#privateLinkRecovery{display:none!important}
 </style>
 <script>
 (function(){
@@ -6479,15 +6319,15 @@ function api(path,opts){
 }
 /* ---------- Owner card ---------- */
 var card=document.createElement("div");card.id="realBackendCard";card.className="aurum-visitor-block";
-card.innerHTML='<div class="eyebrow">Real service · Plot 247</div><h3>Owner sign-in</h3>'+
- '<p class="rb-note">Sign in once. Then create a real visitor pass with a short link. The pass is signed by the Aurum service, not stored inside a long link.</p>'+
+card.innerHTML='<div class="eyebrow">Visitor Keys · Plot 247</div><h3>Owner sign-in</h3>'+
+ '<p class="rb-note">Sign in once. Then create a visitor pass with a short link and send it any way. The visitor installs nothing and taps Open Gate at the gate.</p>'+
  '<div id="rbSignin"><label class="f"><span>Owner email</span><input id="rbEmail" type="email" value="owner@example.test" autocomplete="username"></label>'+
  '<label class="f"><span>Owner code</span><input id="rbCode" type="password" autocomplete="current-password" placeholder="Your saved owner code"></label>'+
  '<button class="btn gold wide" type="button" id="rbSigninBtn" style="min-height:58px;font-size:18px">Sign in</button></div>'+
  '<div id="rbCreate" hidden><p class="rb-note"><b>Signed in.</b> Alerts now come from the real gate service.</p>'+
  '<label class="f"><span>Visitor name</span><input id="rbName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>'+
  '<label class="f"><span>Visitor type</span><select id="rbType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>'+
- '<button class="btn gold wide" type="button" id="rbCreateBtn" style="min-height:62px;font-size:19px">Create real visitor pass</button>'+
+ '<button class="btn gold wide" type="button" id="rbCreateBtn" style="min-height:62px;font-size:19px">Create visitor pass</button>'+
  '<div id="rbResult" hidden><p class="rb-note">Short visitor link ready. Send it any way. The visitor installs nothing.</p>'+
  '<textarea id="rbMessage" readonly></textarea><div class="rb-row">'+
  '<a class="btn gold" id="rbWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Send on WhatsApp</a>'+
@@ -6552,32 +6392,57 @@ if(!m)return;
 var code=m[1].toUpperCase();
 var ov=document.createElement("div");ov.id="visitorOverlay";
 ov.innerHTML='<div class="eyebrow">Silver Kites · Main Gate</div><h2>Visitor Pass</h2>'+
- '<p id="voText">Checking your pass…</p>'+
+ '<p id="voText" role="status" aria-live="polite">Checking your pass…</p>'+
  '<button class="btn gold" type="button" id="voOpen" disabled>Open Gate</button>'+
  '<div id="voQrWrap" hidden><p id="voQrText">Show this square code to the guard at the gate. Only show it at the gate.</p><div id="voQr"></div>'+
  '<button class="btn" type="button" id="voHideQr" style="min-height:52px">Hide square code</button></div>'+
  '<p><button class="btn" type="button" id="voShowQr" style="min-height:52px">Show guard QR</button></p>';
 document.body.appendChild(ov);
-var pass=null,busy=false;
+var pass=null,busy=false,gateState="checking",passFinished=false,countdownTimer=null;
 function vo(t){el("voText").textContent=t}
+function setOpenButton(label,disabled,hidden){
+  var button=el("voOpen");
+  button.textContent=label;
+  button.disabled=!!disabled;
+  button.hidden=!!hidden;
+}
+function hideGuardQr(){
+  clearTimeout(qrTimer);
+  el("voQrWrap").hidden=true;
+  el("voShowQr").hidden=true;
+}
 function reportToBackend(){
   return api("/gate/verify",{method:"POST",body:{code:code,gateId:"gate_main"}}).catch(function(){return null});
 }
 api("/v/"+encodeURIComponent(code)).then(function(r){
   pass=r.body;
-  if(r.status!==200){vo("This pass was not found. Please ask the owner for a new link.");el("voShowQr").hidden=true;return}
+  if(r.status!==200){
+    gateState="denied";passFinished=true;
+    vo("Gate stayed shut. This pass was not found. Please ask the owner for a new link.");
+    setOpenButton("Open Gate",true,true);hideGuardQr();return;
+  }
   if(pass.reason==="ALREADY_USED"){
-    vo("This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
-    el("voShowQr").hidden=true;
+    gateState="used";passFinished=true;
+    vo("Gate stayed shut. This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
+    setOpenButton("Open Gate",true,true);hideGuardQr();
     var k="aurumReportedUsed"+code;
     try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");reportToBackend()}}catch(e){reportToBackend()}
     return;
   }
-  if(pass.reason!=="PASS_READY"){vo("This pass cannot be used now. Please ask the owner for a new link.");el("voShowQr").hidden=true;return}
+  if(pass.reason!=="PASS_READY"){
+    gateState="denied";passFinished=true;
+    vo("Gate stayed shut. This pass cannot be used now. Please ask the owner for a new link.");
+    setOpenButton("Open Gate",true,true);hideGuardQr();return;
+  }
+  gateState="ready";
   vo("Hello "+pass.visitorName+". Stand within about 1 metre of the gate, then tap Open Gate.");
-  if(navigator.bluetooth){el("voOpen").disabled=false}
-  else{vo("Hello "+pass.visitorName+". This phone browser cannot connect to the gate by Bluetooth. Tap Show guard QR and show it to the guard at the gate.");el("voOpen").hidden=true}
-}).catch(function(){vo("Could not reach the Aurum service. Please check internet and open the link again.")});
+  if(navigator.bluetooth){setOpenButton("Open Gate",false,false)}
+  else{vo("Hello "+pass.visitorName+". This phone browser cannot connect to the gate by Bluetooth. Tap Show guard QR and show it to the guard at the gate.");setOpenButton("Open Gate",true,true)}
+}).catch(function(){
+  gateState="error";
+  vo("Could not reach the Aurum service. Please check internet and open the link again.");
+  setOpenButton("Open Gate",true,true);hideGuardQr();
+});
 var qrTimer=null,qrLoading=false,qrReady=false,qrWaiters=[];
 function guardQrLink(){return location.origin+location.pathname+"#v="+code}
 function qrMessage(text){
@@ -6625,8 +6490,29 @@ el("voShowQr").addEventListener("click",showGuardQr);
    without delaying the owner/public pages. Failure is retried on tap. */
 loadGuardQrLibrary(function(){});
 el("voHideQr").addEventListener("click",function(){el("voQrWrap").hidden=true;clearTimeout(qrTimer)});
+function startGateCountdown(){
+  var seconds=10;
+  gateState="open";passFinished=true;hideGuardQr();
+  function tick(){
+    if(seconds>0){
+      vo("Gate open. Please go in now. Locks in "+seconds+(seconds===1?" second.":" seconds."));
+      setOpenButton("Gate open",true,false);
+      seconds--;
+      countdownTimer=setTimeout(tick,1000);
+    }else{
+      countdownTimer=null;gateState="locked";
+      vo("Gate locked. This pass is finished.");
+      setOpenButton("Try Open Gate again",false,false);
+    }
+  }
+  clearTimeout(countdownTimer);
+  tick();
+}
 el("voOpen").addEventListener("click",async function(){
-  if(busy||!pass||!pass.openGateToken)return;busy=true;el("voOpen").disabled=true;
+  if(busy||gateState==="open"||!pass||!pass.openGateToken)return;
+  var retryLabel=passFinished?"Try Open Gate again":"Open Gate";
+  busy=true;gateState="checking";clearTimeout(countdownTimer);
+  setOpenButton("Checking…",true,false);
   var device=null;
   try{
     vo("Please choose the gate from the list. It is called AGate.");
@@ -6656,20 +6542,29 @@ el("voOpen").addEventListener("click",async function(){
     vo("Checking with the gate…");
     raw=await done;clearInterval(window.__voPoll);
     if(raw.indexOf("ENTRY GRANTED")===0){
-      vo("Gate open. Please go in now. The gate locks again in 10 seconds.");
+      startGateCountdown();
       reportToBackend();
     }else if(raw.indexOf("already used")>=0){
-      vo("This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
+      gateState="used";passFinished=true;hideGuardQr();
+      vo("Gate stayed shut. This pass has already been used. It cannot be used again. Please ask the owner for a new link.");
+      setOpenButton("Try Open Gate again",false,false);
       reportToBackend();
     }else if(raw){
-      vo("The gate did not accept this pass. Please ask the owner for a new link.");
+      gateState="denied";hideGuardQr();
+      vo("Gate stayed shut. The gate did not accept this pass. Please ask the owner for a new link.");
+      setOpenButton("Try Open Gate again",false,false);
       reportToBackend();
     }else{
+      gateState="error";
       vo("The gate did not confirm the result. If the gate light is on, please go in now. Please ask the owner before trying again.");
+      setOpenButton(retryLabel,false,false);
+      if(!passFinished)el("voShowQr").hidden=false;
     }
   }catch(e){
-    vo("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate again, and choose AGate. Or tap Show guard QR.");
-    el("voOpen").disabled=false;
+    gateState="error";
+    vo("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap "+retryLabel+", and choose AGate."+(passFinished?"":" Or tap Show guard QR."));
+    setOpenButton(retryLabel,false,false);
+    if(!passFinished)el("voShowQr").hidden=false;
   }finally{
     try{if(device&&device.gatt.connected)device.gatt.disconnect()}catch(e){}
     busy=false;
