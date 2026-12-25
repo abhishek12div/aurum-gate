@@ -2241,7 +2241,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="card">
       <h2>Visitor pass, or Key?</h2>
       <p><b>Visitor pass</b> — for a person who visits. Short time, one entry by default, then finished. This works today.</p>
-      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Your own <b>My Key</b> lives on your phone; <b>People Keys</b> for family are pilot next.</p>
+      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Your own <b>My Key</b> lives on your phone; <b>People Keys</b> give family entry and the power to invite visitors, and a helper entry only.</p>
       <p>People Keys are limited returning keys. Visitor Keys are short guest passes.</p>
     </div>
   </div>
@@ -2443,7 +2443,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
-      <p class="aurum-module-note">My Key lives on this phone and opens your Main Gate. Visitor passes are live: sign in under Visitor Keys to create a short-link pass. People Keys are pilot next.</p>
+      <p class="aurum-module-note">My Key lives on this phone and opens your Main Gate. Add your door under <b>My Locks</b>. Visitor passes are live. Family can enter and invite visitors; a helper can enter only.</p>
     </div>
 
     <div class="owner-access-card aurum-visitor-block" id="ownerAccessCard"><h3 id="ownerAccessTitle"></h3><p class="owner-access-lede" id="ownerAccessLede"></p><div class="owner-access-flow"></div><label class="f"><span></span><input id="ownerAccessDisplayName" type="text" placeholder="" autocomplete="off"></label><label class="f"><span></span><select id="ownerAccessVisitorType"><option></option><option></option><option></option><option></option></select></label><button class="btn gold make-btn" type="button" id="ownerAccessPassBtn"></button><div><span class="owner-access-left" id="ownerAccessLeft" hidden></span></div><p class="owner-access-def"></p><p class="owner-access-note" id="ownerAccessNote"></p></div>
@@ -2468,15 +2468,50 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
   <details class="more-gate keys-wrap aurum-visitor-block" id="gateLogDetails"><summary><span style="color:var(--ink);font-size:17px;font-weight:800"></span></summary><div class="passes-head" style="margin-top:18px"><h3></h3></div><div class="grid2 even"><div class="card gate-lock-card min-hidden"><div class="lockwrap"><button class="lockbtn" id="gateLockBtn" aria-label="Plot gate lock. Currently locked. Tap to unlock."><span class="ring"><svg id="gateLockIcon" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path id="gateShackle" d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg></span></button><div class="lockstate" id="gateLockState"></div><div class="locksub" id="gateLockSub"></div><div class="statusline"><span class="dot" id="gateDot"></span><span id="gateStatusText"></span></div></div><button class="btn wide" id="previewAlert" style="margin-top:20px"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></button></div><div class="card" id="entryLogCard"><div class="feed" id="activityFeed"></div></div></div></details>
 
 
-  <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card"><div class="eyebrow">People Keys · Pilot next</div><h3>Give a key to your people</h3><p style="color:var(--muted);line-height:1.55">For wife, son, family or helper who returns. This is a limited key, not a visitor pass.</p><form id="peopleKeyForm">
-<label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Wife, Son, Helper name"></label>
-<label class="f"><span>Who is this for?</span><select id="peopleRole"><option>Wife / Husband</option><option>Son / Daughter</option><option>Parent</option><option>Family</option><option>Friend</option><option>Helper</option><option>Driver</option><option>Contractor</option></select></label>
-<div class="frow"><label class="f"><span>Gate</span><select id="peopleGate"><option>Main Gate</option><option>Lake Gate</option><option>Clubhouse Gate</option></select></label>
-<label class="f"><span>Valid for</span><select id="peopleDuration"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">1 year</option><option value="7">7 days</option></select></label></div>
-<div class="frow"><label class="f"><span>Days</span><select id="peopleDays"><option>Every day</option><option>Weekdays</option><option>Weekends</option></select></label>
-<label class="f"><span>Time</span><select id="peopleTime"><option>Any time</option><option>6 am - 10 pm</option><option>9 am - 12 noon</option><option>9 am - 6 pm</option></select></label></div>
-<button class="btn gold wide" type="submit" style="min-height:64px">Create People Key</button>
-<div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div></form><div id="peopleKeyList"></div><div class="people-row" id="peopleRecipient" hidden><b id="peopleRecipientTitle"></b><p id="peopleRecipientText"></p><button class="btn gold wide" type="button" id="peopleRecipientOpen" style="min-height:64px">Open Gate</button><div class="mykey-status" id="peopleRecipientStatus" role="status" aria-live="polite"></div></div></div></section>
+  <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card">
+    <div class="eyebrow">People Keys · Plot 247</div>
+    <h3>Give a key to your people</h3>
+    <p style="color:var(--muted);line-height:1.55">For wife, son and family who belong here, or a helper who returns. This is a returning key, not a visitor pass.</p>
+    <div class="family-limits">
+      <div><b>Family</b><span>Entry + can invite visitors. Your son can invite his own friend.</span></div>
+      <div><b>Helper</b><span>Entry only. A helper cannot invite visitors.</span></div>
+      <div><b>You stay in control</b><span>Every key is recorded by the Aurum service.</span></div>
+    </div>
+    <form id="peopleKeyForm">
+      <label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Anna, Son, Helper name" autocomplete="off"></label>
+      <label class="f"><span>Who is this for?</span><select id="peopleRole">
+        <option value="family" selected>Family — entry + can invite visitors</option>
+        <option value="helper">Helper — entry only</option>
+      </select></label>
+      <p class="rb-note" id="peopleRoleNote" role="status">Family: entry + can invite visitors.</p>
+      <label class="f"><span>Which lock?</span><select id="peopleLock"><option value="">Main Gate</option></select></label>
+      <button class="btn gold wide" type="submit" id="peopleGiveBtn" style="min-height:64px;font-size:18px">Give access</button>
+      <div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div>
+    </form>
+    <div id="peopleKeyList"><p style="color:var(--muted)">Sign in as Owner to see your People Keys.</p></div>
+  </div></section>
+  <section class="keys-wrap aurum-key-block" id="myLocks">
+    <div class="people-card locks-card">
+      <div class="eyebrow">My Locks · Plot 247</div>
+      <h3>My Locks</h3>
+      <p style="color:var(--muted);line-height:1.55">One app for your locks. Your Main Gate is real and ready today. Add your home door next.</p>
+      <div id="lockList" aria-live="polite"></div>
+      <div class="mykey-status" id="lockStatus" role="status" aria-live="polite"></div>
+      <button class="btn gold wide" type="button" id="addLockToggle" style="min-height:64px;font-size:18px;margin-top:14px">+ Add a lock</button>
+      <form id="addLockForm" hidden>
+        <span class="q-label" id="lockTypeLabel" style="margin-top:18px">1 · What kind of lock?</span>
+        <div class="choice-row lock-type-row" role="group" aria-labelledby="lockTypeLabel">
+          <button type="button" class="choice" id="lockTypeGate" data-lock-type="gate" aria-pressed="false"><b>Gate</b><span>An estate or home gate.</span></button>
+          <button type="button" class="choice" id="lockTypeDoor" data-lock-type="door" aria-pressed="true"><b>Door</b><span>Your home front door.</span></button>
+        </div>
+        <label class="f"><span>2 · Name this lock</span><input id="lockName" type="text" placeholder="e.g. Front Door" autocomplete="off"></label>
+        <label class="f"><span>3 · Serial number on the lock</span><input id="lockSerial" type="text" placeholder="e.g. AG-DOOR-001" autocomplete="off"></label>
+        <button class="btn gold wide" type="submit" id="addLockBtn" style="min-height:64px;font-size:18px">Add lock</button>
+        <div class="mykey-status" id="addLockStatus" role="status" aria-live="polite"></div>
+      </form>
+      <p style="color:var(--faint);font-size:13.5px;line-height:1.55;margin:14px 0 0">Later on the roadmap: car keys in the same app.</p>
+    </div>
+  </section>
   <section class="keys-wrap wallet-section aurum-key-block" id="keyWallet">
     <div class="passes-head" style="margin-top:6px">
       <h3>My Keys</h3>
@@ -2515,10 +2550,10 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       </div>
     </div>
     <details class="more-gate" id="keyAdminDetails" style="margin-top:14px">
-    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>People Keys pilot next — tap to open.</span></span></summary>
+    <summary><span style="color:var(--ink);font-size:17px;font-weight:800">Shared keys &amp; Family / Friends<span>Family entry + invite, helper entry only — tap to open.</span></span></summary>
     <div class="card" style="margin-top:14px">
       <div class="q-label" style="margin-bottom:4px">Keys you have shared</div>
-      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">People Keys are pilot next: limited returning keys, cancelled in one tap when People Keys go live. Your own My Key above works today.</p>
+      <p style="color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 8px">Family can enter and invite visitors. A helper can enter only. You give and control every People Key under the People Keys tab.</p>
       <div id="sharedKeyList"></div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -4924,12 +4959,10 @@ if(familyBtn)familyBtn.addEventListener("click",function(){
 /* sk1.134: simulated My Key flow removed. The real P-256 holder-key
    flow lives in the real-backend script at the end of this file,
    beside the API base and owner-token handling it reuses. */
-/* People Keys: limited returning keys for family/helper. Demo record only; pilot backend signs, revokes and audits. */
-var peopleKeys=[];
-function peopleExpiry(days){return new Date(Date.now()+days*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
-function peopleKeyMessage(k){return "Hello "+k.name+", this is your Silver Kites People Key for "+k.gate+". Valid "+k.days+", "+k.time+", until "+k.expiry+". Key code: "+k.id+". Please do not forward it."}function renderPeopleKeys(){var box=$("#peopleKeyList");if(!box)return;box.innerHTML=peopleKeys.length?"":'<p style="color:var(--muted)">No People Keys yet.</p>';peopleKeys.forEach(function(k){var row=document.createElement("div");row.className="people-row";row.innerHTML="<b></b><p></p><div class=\"people-actions\"><button class=\"btn\" type=\"button\" data-act=\"pause\"></button><button class=\"btn gold\" type=\"button\" data-act=\"send\">Send key</button><button class=\"btn\" type=\"button\" data-act=\"view\">Recipient view</button><button class=\"btn\" type=\"button\" data-act=\"copy\">Copy message</button><button class=\"btn danger\" type=\"button\" data-act=\"revoke\">Cancel key</button></div>";row.querySelector("b").textContent=k.name+" · "+k.role;row.querySelector("p").textContent=k.gate+" · "+k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;row.querySelector("[data-act=pause]").textContent=k.status==="Paused"?"Resume key":"Pause key";row.querySelector("[data-act=pause]").disabled=k.status==="Cancelled";row.querySelector("[data-act=revoke]").disabled=k.status==="Cancelled";row.querySelector("[data-act=view]").addEventListener("click",function(){window.currentPeopleKey=k;$("#peopleRecipient").hidden=false;$("#peopleRecipientTitle").textContent=k.name+" · "+k.gate;$("#peopleRecipientText").textContent=k.days+" · "+k.time+" · until "+k.expiry+" · "+k.status;$("#peopleRecipientStatus").textContent="";$("#peopleRecipient").scrollIntoView({behavior:"smooth",block:"center"})});row.querySelector("[data-act=send]").addEventListener("click",function(){var msg=peopleKeyMessage(k);if(navigator.share){navigator.share({title:"Your Silver Kites key",text:msg}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")}});row.querySelector("[data-act=copy]").addEventListener("click",function(){copyText(peopleKeyMessage(k),"People Key message copied. Send it any way you like.")});row.querySelector("[data-act=pause]").addEventListener("click",function(){k.status=k.status==="Paused"?"Active":"Paused";renderPeopleKeys();toast(k.name+" key "+k.status.toLowerCase())});row.querySelector("[data-act=revoke]").addEventListener("click",function(){k.status="Cancelled";renderPeopleKeys();pushLog("denied","People Key cancelled",k.name+" · "+k.gate,"247");toast("People Key cancelled for "+k.name)});box.appendChild(row)})}
-var peopleForm=$("#peopleKeyForm");if(peopleForm)peopleForm.addEventListener("submit",function(e){e.preventDefault();var name=$("#peopleName").value.trim();if(!name)return;var k={id:"PK-"+Math.random().toString(36).slice(2,8).toUpperCase(),name:name,role:$("#peopleRole").value,gate:$("#peopleGate").value,days:$("#peopleDays").value,time:$("#peopleTime").value,expiry:peopleExpiry(+$("#peopleDuration").value),status:"Active",used:0};peopleKeys.unshift(k);renderPeopleKeys();$("#peopleKeyStatus").textContent="People Key ready for "+name+". Send it any way below.";pushLog("made","People Key created",name+" · "+k.role+" · "+k.gate+" · until "+k.expiry,"247")});renderPeopleKeys();var intrusionBtn=$("#intrusionTest");if(intrusionBtn)intrusionBtn.addEventListener("click",function(){$("#intrusionList").innerHTML="<div class=\"people-row\"><b>Example: cancelled key tried at Main Gate</b><p>The gate stayed shut. You and the guard would be told, and it would be recorded here.</p></div>";pushLog("denied","Intrusion activity","Cancelled key tried at Main Gate. Entry denied.","247")});
-var peopleOpen=$("#peopleRecipientOpen");if(peopleOpen)peopleOpen.addEventListener("click",function(){var k=window.currentPeopleKey;if(!k)return;if(k.status!=="Active"){$("#peopleRecipientStatus").textContent="Gate denied: this key is "+k.status.toLowerCase()+".";return}k.used++;$("#peopleRecipientStatus").textContent="Gate open for "+k.name+". Entry "+k.used+" recorded in demo.";pushLog("granted",k.name+" entered",k.role+" · "+k.gate+" · People Key","247")});
+/* sk1.135: demo People Keys removed. Real family/helper rights live in
+   the real-backend script at the end of this file (GET/POST /rights),
+   beside the API base and owner-token handling they reuse. */
+var intrusionBtn=$("#intrusionTest");if(intrusionBtn)intrusionBtn.addEventListener("click",function(){$("#intrusionList").innerHTML="<div class=\"people-row\"><b>Example: cancelled key tried at Main Gate</b><p>The gate stayed shut. You and the guard would be told, and it would be recorded here.</p></div>";pushLog("denied","Intrusion activity","Cancelled key tried at Main Gate. Entry denied.","247")});
 /* ---------- Living: association minutes, RSVP, community board ---------- */
 renderExpandable("#minutesList",[
   {title:"Association rules & first agenda",sub:"Circulars · preview",body:"How the township governs itself — common-area use, construction hours, and the agenda for the first owners' association meeting: maintenance accounts, security review, clubhouse opening and Living services."},
@@ -6134,7 +6167,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>/* sk1.105 Naming consistency guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('names',['My Keys','People Keys','Visitor Keys','Registered locks'])})()}catch(e){}A.releases.push('sk1.105');})();</script>
 
-<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Real service: My Key on this phone opens the Main Gate; sign in to create a short-link visitor pass. People Keys are pilot next.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
+<script>/* sk1.106 Demo honesty one line guard */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('demoLine','Real service: My Key on this phone opens the Main Gate; family can enter and invite visitors, a helper can enter only.')})()}catch(e){}A.releases.push('sk1.106');})();</script>
 
 <script>/* sk1.107 Activity empty state calm */(function(){var A=window.AURUM_ACTIVITY;if(!A)return;var log=A.log,reg=A.reg,rule=A.rule;try{(function(){return reg('emptyState','No intrusion activity.')})()}catch(e){}A.releases.push('sk1.107');})();</script>
 
@@ -6187,9 +6220,10 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 </script>
 <script>/* sk1.123 Chain verification */</script>
 <script>/* sk1.124 Tamper-evident activity centre */</script>
-<!-- sk1.134: real My Key (P-256 holder key on this phone, Ed25519
-     issuer credential, gate challenge-response). People Keys stay
-     pilot next. Local only; upload on Go.
+<!-- sk1.135: Aurum Platform add-locks (Gate + Door), family People
+     Key entry+invite / helper entry only, visitor lock selector.
+     sk1.134: real My Key (P-256 holder key on this phone, Ed25519
+     issuer credential, gate challenge-response). Local only; upload on Go.
      sk1.133: Owner login is authentication; Visitor Keys only creates
      and sends visitor passes. Sign-in form lives in the Owner login
      sheet, one-tap link lands signed-in on My Plot, signed-out Visitor
@@ -6207,6 +6241,30 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 #rbStatus{margin-top:12px;line-height:1.55;color:var(--muted)}
 #loginSheet label.f input{min-height:54px;font-size:17px;box-sizing:border-box}
 #rbSignedOut{margin-top:14px}
+/* sk1.135: My Locks (Gate + Door) and People Key rights */
+#myLocks{scroll-margin-top:92px}
+.locks-card h3{font-size:28px}
+.lock-row{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line2);border-radius:20px;padding:18px;margin-top:12px;background:linear-gradient(165deg,rgba(201,164,92,.07),rgba(8,19,16,.38));box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.lock-row.is-main{border-color:var(--line);background:linear-gradient(165deg,rgba(201,164,92,.14),rgba(8,19,16,.4))}
+@media(max-width:640px){.lock-row{padding:16px;gap:12px}.lock-ic{width:46px;height:46px;border-radius:14px}.lock-main b{font-size:19px}}
+.lock-ic{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--goldsoft);color:var(--gold2);border:1px solid var(--line)}
+.lock-ic svg{width:27px;height:27px;stroke:currentColor}
+.lock-main{flex:1 1 auto;min-width:0}
+.lock-main b{font-size:20px;display:block;line-height:1.25}
+.lock-main p{color:var(--muted);margin:5px 0 0;line-height:1.5;font-size:15px}
+.lock-pill{display:inline-block;margin-top:9px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font-size:13px;font-weight:800}
+.lock-pill.dim{color:var(--muted)}
+.lock-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.lock-actions .btn{min-height:52px;flex:1 1 130px}
+.lock-type-row{grid-template-columns:1fr 1fr}
+#addLockForm label.f{display:block;margin:14px 0}
+#addLockForm input,#peopleKeys input,#peopleKeys select{width:100%;box-sizing:border-box;min-height:54px;font-size:17px}
+.right-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.right-badge{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font-size:13.5px;font-weight:800}
+.right-badge.dim{color:var(--muted)}
+#rbLockNote{margin-top:6px}
+#realBackendCard select{width:100%;box-sizing:border-box;min-height:54px;font-size:17px}
+#peopleKeys label.f{display:block;margin:14px 0}
 #visitorOverlay{position:fixed;inset:0;z-index:999;background:#081310;color:#f7f1de;overflow:auto;padding:28px 20px;text-align:center}
 #visitorOverlay h2{font-family:Marcellus,serif;font-size:42px;margin:18px 0 8px}
 #visitorOverlay p{color:#c6d6c7;line-height:1.6;font-size:17px;max-width:520px;margin:10px auto}
@@ -6251,6 +6309,8 @@ card.innerHTML='<div class="eyebrow">Visitor Keys · Plot 247</div><h3>Create a 
  '<button class="btn gold wide" type="button" id="rbGuardSigninBtn" style="min-height:58px;font-size:18px">Sign in as Owner</button></div>'+
  '<div id="rbCreate" hidden><p class="rb-note"><b>Signed in.</b> Alerts now come from the real gate service.</p>'+
  '<label class="f"><span>Visitor name</span><input id="rbName" type="text" placeholder="e.g. Guest name" autocomplete="off"></label>'+
+ '<label class="f"><span>Which lock?</span><select id="rbLock"><option value="">Main Gate</option></select></label>'+
+ '<p class="rb-note" id="rbLockNote" role="status"></p>'+
  '<label class="f"><span>Visitor type</span><select id="rbType"><option>Guest</option><option>Family / Friends</option><option>Delivery</option><option>Service / Contractor</option></select></label>'+
  '<button class="btn gold wide" type="button" id="rbCreateBtn" style="min-height:62px;font-size:19px">Create visitor pass</button>'+
  '<div id="rbResult" hidden><p class="rb-note">Short visitor link ready. Send it any way. The visitor installs nothing.</p>'+
@@ -6275,7 +6335,7 @@ function openOwnerLogin(view){
   if(window.__skOpenOwnerLogin)window.__skOpenOwnerLogin(view||"plot");
   else{var b=el("loginBtn");if(b)b.click()}
 }
-function signedInUi(){el("rbSignedOut").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}if(window.__aurumMyKeyRefresh)window.__aurumMyKeyRefresh()}
+function signedInUi(){el("rbSignedOut").hidden=!!token();el("rbCreate").hidden=!token();if(token()){refreshAlerts();startAlerts()}refreshLocks();refreshRights();if(window.__aurumMyKeyRefresh)window.__aurumMyKeyRefresh()}
 el("rbGuardSigninBtn").addEventListener("click",function(){openOwnerLogin("visitors")});
 /* Owner sign-in form lives in the Owner login sheet (sk1.133). */
 document.addEventListener("aurum:owner-signin",function(e){
@@ -6300,18 +6360,25 @@ document.addEventListener("aurum:owner-signin",function(e){
 });
 el("rbCreateBtn").addEventListener("click",function(){
   var name=el("rbName").value.trim()||"Guest";
+  var lock=selectedVisitorLock();
   status("Creating pass…");
-  api("/passes/create",{method:"POST",body:{visitorName:name,type:el("rbType").value,entries:1}})
+  var passBody={visitorName:name,type:el("rbType").value,entries:1};
+  if(lock&&lock.id)passBody.lockId=lock.id;
+  api("/passes/create",{method:"POST",body:passBody})
   .then(function(r){
     if(r.status===401){clearToken();signedInUi();status("Sign-in finished. Please sign in again.");openOwnerLogin("visitors");return}
     if(r.status!==201){status("Pass could not be created. Please try again.");return}
     var code=r.body.pass.shortCode;
     var link=location.origin+location.pathname+"#v="+code;
-    var msg="Hello "+name+", you have a visitor pass for Silver Kites, Main Gate.\nAt the gate, tap this link and then tap Open Gate:\n"+link;
+    var lockName=(r.body.pass&&r.body.pass.lockName)||(lock&&lock.name)||"Main Gate";
+    var doorPass=lock&&lock.type==="door";
+    var msg=doorPass
+      ?"Hello "+name+", your visitor pass for Silver Kites, "+lockName+", is recorded.\nDoor opening hardware is next, so this pass cannot open the door yet. Please wait for the owner to let you in.\n"+link
+      :"Hello "+name+", you have a visitor pass for Silver Kites, "+lockName+".\nAt the gate, tap this link and then tap Open Gate:\n"+link;
     el("rbMessage").value=msg;
     el("rbWhats").href="https://wa.me/?text="+encodeURIComponent(msg);
     el("rbResult").hidden=false;
-    status("Pass ready. Short link code "+code+". Send the message above any way.");
+    status(doorPass?"Pass recorded for "+lockName+". Door hardware is next, so it cannot open the door yet.":"Pass ready for "+lockName+". Short link code "+code+". Send the message above any way.");
     el("rbResult").scrollIntoView({behavior:"smooth",block:"center"});
   }).catch(function(){status("Could not reach the Aurum service. No pass was created.")});
 });
@@ -6370,6 +6437,262 @@ if(signinMatch){
     loginStatus("Could not reach the Aurum service. Please check internet and ask the owner for a new sign-in link.");
   });
 }
+/* ---------- My Locks + People Key rights (sk1.135) ----------
+   Aurum Platform add-locks, Gate + Door only. Main Gate is the real,
+   ready lock (My Key below opens it). A registered door has no Open
+   button: door hardware is next, and the page says so plainly.
+   Family rights = entry + can invite visitors; helper = entry only.
+   If /locks cannot be loaded, Main Gate alone is shown with a plain
+   error and the proven visitor-pass path is left untouched. */
+var locksCache=null,locksLoaded=false,addLockType="door";
+var FALLBACK_MAIN_GATE={id:"",type:"gate",name:"Main Gate",site:"Silver Kites",plot:"247",status:"ready",real:true,fallback:true};
+function lockNameById(id){
+  if(!id||!locksCache)return "";
+  for(var i=0;i<locksCache.length;i++)if(String(locksCache[i].id)===String(id))return locksCache[i].name||"";
+  return "";
+}
+function isMainGateLock(l){return !!l&&(l.fallback===true||l.real===true)}
+function lockTypeLabel(l){return l&&l.type==="door"?"Door":"Gate"}
+function lockPill(l){
+  var st=String((l&&l.status)||"").toLowerCase();
+  if(st==="paused")return{text:"Paused",dim:true};
+  if(st==="revoked"||st==="cancelled"||st==="canceled")return{text:"Cancelled",dim:true};
+  if(isMainGateLock(l))return{text:"Real · Ready",dim:false};
+  return{text:"Registered · Hardware next",dim:true};
+}
+function lockIcon(l){
+  if(l&&l.type==="door")return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="13.2" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8M20 21V8M4 8h16M4 14h16M8 21v-7M12 21v-7M16 21v-7"/></svg>';
+}
+function lockMeta(l){
+  var parts=[lockTypeLabel(l)];
+  if(l.site)parts.push(l.site);
+  if(l.plot)parts.push("Plot "+String(l.plot).replace(/^Plot\s*/i,""));
+  if(l.serial)parts.push("Serial "+l.serial);
+  return parts.join(" · ");
+}
+function lockNote(l){
+  var st=String((l&&l.status)||"").toLowerCase();
+  if(st==="paused")return "Paused. This lock will not open until you resume it.";
+  if(st==="revoked"||st==="cancelled"||st==="canceled")return "Cancelled. This lock no longer opens for anyone.";
+  if(isMainGateLock(l))return "Your real gate. Use My Key below to open it.";
+  if(l.type==="door")return "Registered. Door hardware is next, so there is no Open button yet.";
+  return "Registered. Gate hardware setup is next, so there is no Open button yet.";
+}
+function renderLocks(locks){
+  var list=el("lockList");if(!list)return;
+  list.innerHTML=(locks||[]).map(function(l){
+    var pill=lockPill(l),st=String(l.status||"").toLowerCase();
+    var cancelled=st==="revoked"||st==="cancelled"||st==="canceled";
+    var actions="";
+    if(!isMainGateLock(l)&&!cancelled){
+      actions='<div class="lock-actions">'+
+        '<button class="btn" type="button" data-lock-action="'+(st==="paused"?"resume":"pause")+'" data-lock-id="'+esc(l.id)+'">'+(st==="paused"?"Resume lock":"Pause lock")+'</button>'+
+        '<button class="btn danger" type="button" data-lock-action="revoke" data-lock-id="'+esc(l.id)+'">Cancel lock</button></div>';
+    }
+    return '<div class="lock-row'+(isMainGateLock(l)?" is-main":"")+'" data-lock-row="'+esc(l.id||"main-gate")+'">'+
+      '<span class="lock-ic">'+lockIcon(l)+'</span>'+
+      '<div class="lock-main"><b>'+esc(l.name||lockTypeLabel(l))+'</b>'+
+      '<p>'+esc(lockMeta(l))+'</p><p>'+esc(lockNote(l))+'</p>'+
+      '<span class="lock-pill'+(pill.dim?" dim":"")+'">'+esc(pill.text)+'</span>'+actions+
+      '</div></div>';
+  }).join("");
+  var toggle=el("addLockToggle");
+  if(toggle)toggle.hidden=!token();
+}
+function lockStatus(t){var s=el("lockStatus");if(s)s.textContent=t}
+function currentLocks(){return locksCache&&locksCache.length?locksCache:[FALLBACK_MAIN_GATE]}
+function populateLockSelectors(){
+  var locks=currentLocks();
+  ["rbLock","peopleLock"].forEach(function(id){
+    var sel=el(id);if(!sel)return;
+    var keep=sel.value;
+    sel.innerHTML=locks.map(function(l){
+      var suffix=(!isMainGateLock(l)&&l.type==="door")?" — hardware next":"";
+      return '<option value="'+esc(l.id||"")+'">'+esc((l.name||lockTypeLabel(l))+suffix)+'</option>';
+    }).join("");
+    var found=false;
+    for(var i=0;i<locks.length;i++)if(String(locks[i].id||"")===String(keep))found=true;
+    if(found&&keep)sel.value=keep;
+    else{
+      var main=null;
+      for(var j=0;j<locks.length;j++)if(isMainGateLock(locks[j])){main=locks[j];break}
+      sel.value=main?String(main.id||""):String((locks[0]&&locks[0].id)||"");
+    }
+  });
+  updateVisitorLockNote();
+}
+function selectedVisitorLock(){
+  var sel=el("rbLock"),locks=currentLocks();
+  if(sel)for(var i=0;i<locks.length;i++)if(String(locks[i].id||"")===String(sel.value))return locks[i];
+  for(var j=0;j<locks.length;j++)if(isMainGateLock(locks[j]))return locks[j];
+  return locks[0]||FALLBACK_MAIN_GATE;
+}
+function updateVisitorLockNote(){
+  var note=el("rbLockNote");if(!note)return;
+  var l=selectedVisitorLock();
+  if(!l||isMainGateLock(l)){note.textContent="Main Gate is real and ready. The visitor taps Open Gate at the gate.";return}
+  if(l.type==="door"){note.textContent="The pass will be recorded for "+l.name+". Door hardware is next, so this pass cannot open the door yet.";return}
+  note.textContent="The pass will be recorded for "+l.name+". Gate hardware setup is next, so this pass cannot open it yet.";
+}
+function locksFallback(message){
+  locksCache=null;locksLoaded=false;
+  renderLocks([FALLBACK_MAIN_GATE]);
+  populateLockSelectors();
+  lockStatus(message);
+}
+function refreshLocks(){
+  if(!token()){
+    locksFallback("Sign in as Owner to see and add your locks. Your Main Gate is shown above.");
+    return Promise.resolve(null);
+  }
+  return api("/locks").then(function(r){
+    if(r.status===401){clearToken();signedInUi();locksFallback("Sign-in finished. Please sign in again to see your locks.");return null}
+    if(r.status!==200||!r.body||!Array.isArray(r.body.locks)){
+      locksFallback("Could not load your locks from the Aurum service. Showing Main Gate only. Your Main Gate key still works below.");
+      return null;
+    }
+    locksCache=r.body.locks.length?r.body.locks:[FALLBACK_MAIN_GATE];
+    locksLoaded=true;
+    renderLocks(locksCache);
+    populateLockSelectors();
+    lockStatus("");
+    return locksCache;
+  }).catch(function(){
+    locksFallback("Could not reach the Aurum service to load your locks. Showing Main Gate only. Your Main Gate key still works below.");
+    return null;
+  });
+}
+function addLockStatus(t){var s=el("addLockStatus");if(s)s.textContent=t}
+function setAddLockType(type){
+  addLockType=type==="gate"?"gate":"door";
+  ["lockTypeGate","lockTypeDoor"].forEach(function(id){
+    var b=el(id);if(b)b.setAttribute("aria-pressed",b.getAttribute("data-lock-type")===addLockType?"true":"false");
+  });
+  var name=el("lockName");
+  if(name)name.placeholder=addLockType==="door"?"e.g. Front Door":"e.g. Side Gate";
+}
+if(el("addLockToggle"))el("addLockToggle").addEventListener("click",function(){
+  var form=el("addLockForm");if(!form)return;
+  form.hidden=!form.hidden;
+  el("addLockToggle").textContent=form.hidden?"+ Add a lock":"Close";
+  if(!form.hidden)form.scrollIntoView({behavior:"smooth",block:"center"});
+});
+["lockTypeGate","lockTypeDoor"].forEach(function(id){
+  var b=el(id);if(b)b.addEventListener("click",function(){setAddLockType(b.getAttribute("data-lock-type"))});
+});
+if(el("addLockForm"))el("addLockForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=el("lockName").value.trim(),serial=el("lockSerial").value.trim();
+  if(!token()){addLockStatus("Sign in as Owner first, then add your lock.");openOwnerLogin("keys");return}
+  if(!name){addLockStatus("Please name this lock, for example Front Door.");el("lockName").focus();return}
+  if(!serial){addLockStatus("Please type the serial number printed on the lock.");el("lockSerial").focus();return}
+  var btn=el("addLockBtn");btn.disabled=true;
+  addLockStatus("Adding "+name+"…");
+  api("/locks",{method:"POST",body:{type:addLockType,name:name,serial:serial}}).then(function(r){
+    btn.disabled=false;
+    if(r.status===401){clearToken();signedInUi();addLockStatus("Sign-in finished. Please sign in again.");openOwnerLogin("keys");return}
+    if(r.status!==200&&r.status!==201){addLockStatus((r.body&&r.body.error)||"This lock could not be added. Please check the serial number and try again.");return}
+    el("lockName").value="";el("lockSerial").value="";
+    el("addLockForm").hidden=true;el("addLockToggle").textContent="+ Add a lock";
+    addLockStatus("");
+    return refreshLocks().then(function(){
+      lockStatus(addLockType==="door"
+        ?name+" added. Registered — door hardware is next, so there is no Open button yet."
+        :name+" added. Registered — gate hardware setup is next.");
+      var list=el("lockList");if(list)list.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  }).catch(function(){btn.disabled=false;addLockStatus("Could not reach the Aurum service. No lock was added.")});
+});
+if(el("lockList"))el("lockList").addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-lock-action]"):null;
+  if(!b)return;
+  var action=b.getAttribute("data-lock-action"),id=b.getAttribute("data-lock-id");
+  if(action==="revoke"&&b.getAttribute("data-armed")!=="1"){
+    b.setAttribute("data-armed","1");b.textContent="Tap again to cancel this lock";return;
+  }
+  b.disabled=true;
+  api("/locks/"+encodeURIComponent(id)+"/"+action,{method:"POST",body:{}}).then(function(r){
+    if(r.status===401){clearToken();signedInUi();lockStatus("Sign-in finished. Please sign in again.");return}
+    if(r.status!==200){b.disabled=false;lockStatus("That change could not be saved. Please try again.");return}
+    return refreshLocks().then(function(){
+      lockStatus(action==="pause"?"Lock paused. It will not open until you resume it."
+        :action==="resume"?"Lock resumed."
+        :"Lock cancelled. It no longer opens for anyone.");
+    });
+  }).catch(function(){b.disabled=false;lockStatus("Could not reach the Aurum service. Nothing was changed.")});
+});
+if(el("rbLock"))el("rbLock").addEventListener("change",updateVisitorLockNote);
+/* ---------- People Key rights: family entry+invite, helper entry only ---------- */
+function peopleStatus(t){var s=el("peopleKeyStatus");if(s)s.textContent=t}
+function updatePeopleRoleNote(){
+  var note=el("peopleRoleNote"),role=el("peopleRole");
+  if(note&&role)note.textContent=role.value==="helper"
+    ?"Helper: entry only. A helper cannot invite visitors."
+    :"Family: entry + can invite visitors.";
+}
+function renderRights(rights){
+  var box=el("peopleKeyList");if(!box)return;
+  if(!rights||!rights.length){box.innerHTML='<p style="color:var(--muted)">No People Keys yet. Give family or a helper access above.</p>';return}
+  box.innerHTML=rights.map(function(r){
+    var family=r.role==="family";
+    var lockName=r.lockName||(r.lock&&r.lock.name)||lockNameById(r.lockId)||"Main Gate";
+    var st=String(r.status||"").toLowerCase();
+    var badges='<span class="right-badge">✓ Entry</span>'+
+      (family?'<span class="right-badge">✓ Can invite visitors</span>'
+             :'<span class="right-badge dim">Entry only — cannot invite visitors</span>');
+    if(st==="paused")badges+='<span class="right-badge dim">Paused</span>';
+    if(st==="revoked"||st==="cancelled"||st==="canceled")badges+='<span class="right-badge dim">Cancelled</span>';
+    return '<div class="people-row"><b>'+esc(r.personName||r.name||"")+' · '+(family?"Family":"Helper")+'</b>'+
+      '<p>'+esc(lockName)+'</p><div class="right-badges">'+badges+'</div></div>';
+  }).join("");
+}
+function refreshRights(){
+  var box=el("peopleKeyList");if(!box)return Promise.resolve(null);
+  if(!token()){box.innerHTML='<p style="color:var(--muted)">Sign in as Owner to see your People Keys.</p>';return Promise.resolve(null)}
+  return api("/rights").then(function(r){
+    if(r.status===401){clearToken();signedInUi();return null}
+    if(r.status!==200||!r.body||!Array.isArray(r.body.rights)){
+      box.innerHTML='<p style="color:var(--muted)">Could not load People Keys from the Aurum service. Nothing was changed.</p>';return null;
+    }
+    renderRights(r.body.rights);
+    return r.body.rights;
+  }).catch(function(){
+    box.innerHTML='<p style="color:var(--muted)">Could not reach the Aurum service to load People Keys. Nothing was changed.</p>';return null;
+  });
+}
+if(el("peopleRole"))el("peopleRole").addEventListener("change",updatePeopleRoleNote);
+updatePeopleRoleNote();
+if(el("peopleKeyForm"))el("peopleKeyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=el("peopleName").value.trim(),role=el("peopleRole").value;
+  var lockId=el("peopleLock")?el("peopleLock").value:"";
+  if(!name){peopleStatus("Please type their name first.");el("peopleName").focus();return}
+  if(!token()){peopleStatus("Sign in as Owner first, then give access.");openOwnerLogin("keys");return}
+  if(!locksLoaded||!lockId){peopleStatus("Your locks could not be loaded, so access was not recorded. Please try again in a moment.");refreshLocks();return}
+  var btn=el("peopleGiveBtn");btn.disabled=true;
+  peopleStatus("Giving access to "+name+"…");
+  api("/rights",{method:"POST",body:{personName:name,role:role,lockId:lockId}}).then(function(r){
+    btn.disabled=false;
+    if(r.status===401){clearToken();signedInUi();peopleStatus("Sign-in finished. Please sign in again.");openOwnerLogin("keys");return}
+    if(r.status!==200&&r.status!==201){peopleStatus((r.body&&r.body.error)||"Access could not be recorded. Please try again.");return}
+    el("peopleName").value="";
+    var lockName=lockNameById(lockId)||"Main Gate";
+    peopleStatus(role==="family"
+      ?name+" can enter "+lockName+" and can invite visitors."
+      :name+" can enter "+lockName+". Entry only — "+name+" cannot invite visitors.");
+    return refreshRights();
+  }).catch(function(){btn.disabled=false;peopleStatus("Could not reach the Aurum service. Access was not recorded.")});
+});
+document.querySelectorAll('[data-nav="keys"],[data-nav="visitors"]').forEach(function(b){
+  b.addEventListener("click",function(){refreshLocks()});
+});
+document.querySelectorAll('[data-aurum-tab-btn="people"]').forEach(function(b){
+  b.addEventListener("click",function(){refreshLocks();refreshRights()});
+});
+window.__aurumLocksRefresh=refreshLocks;
+renderLocks([FALLBACK_MAIN_GATE]);
+populateLockSelectors();
 /* ---------- Alerts sync ---------- */
 function refreshAlerts(){
   if(!token())return;
@@ -6378,7 +6701,8 @@ function refreshAlerts(){
     var alerts=r.body.alerts||[];
     if(!alerts.length){list.innerHTML='<p style="color:var(--muted)">No safety alerts from the real service yet.</p>';return}
     list.innerHTML=alerts.slice(0,10).map(function(a){
-      return '<div class="people-row"><b>'+esc(a.text)+'</b><p>'+esc(new Date(a.at).toLocaleString("en-IN"))+
+      var lockName=a.lockName||(a.lock&&a.lock.name)||lockNameById(a.lockId);
+      return '<div class="people-row"><b>'+esc(a.text)+'</b>'+(lockName?'<div class="right-badges"><span class="right-badge">'+esc(lockName)+'</span></div>':"")+'<p>'+esc(new Date(a.at).toLocaleString("en-IN"))+
       (a.status==="unread"?' · <button type="button" class="btn" data-ack="'+esc(a.id)+'" style="min-height:44px">Mark read</button>':" · Read")+"</p></div>";
     }).join("");
     list.querySelectorAll("[data-ack]").forEach(function(b){b.addEventListener("click",function(){
@@ -6775,7 +7099,7 @@ var m=/(?:^|[#?&])v=([A-Za-z0-9]+)/.exec(location.hash+" "+location.search);
 if(!m)return;
 var code=m[1].toUpperCase();
 var ov=document.createElement("div");ov.id="visitorOverlay";
-ov.innerHTML='<div class="eyebrow">Silver Kites · Main Gate</div><h2>Visitor Pass</h2>'+
+ov.innerHTML='<div class="eyebrow" id="voEyebrow">Silver Kites · Main Gate</div><h2>Visitor Pass</h2>'+
  '<p id="voText" role="status" aria-live="polite">Checking your pass…</p>'+
  '<button class="btn gold" type="button" id="voOpen" disabled>Open Gate</button>'+
  '<div id="voQrWrap" hidden><p id="voQrText">Show this square code to the guard at the gate. Only show it at the gate.</p><div id="voQr"></div>'+
@@ -6818,6 +7142,15 @@ api("/v/"+encodeURIComponent(code)).then(function(r){
     vo("Gate stayed shut. This pass cannot be used now. Please ask the owner for a new link.");
     setOpenButton("Open Gate",true,true);hideGuardQr();return;
   }
+  var passLockType=pass.lockType||(pass.lock&&pass.lock.type)||"";
+  var passLockName=pass.lockName||(pass.lock&&pass.lock.name)||"";
+  if(passLockType==="door"){
+    gateState="recorded";passFinished=true;
+    if(passLockName)el("voEyebrow").textContent="Silver Kites · "+passLockName;
+    vo("Hello "+pass.visitorName+". Your pass for "+(passLockName||"the door")+" is recorded. Door opening hardware is next, so this pass cannot open the door yet. Please wait for the owner to let you in.");
+    setOpenButton("Open Gate",true,true);hideGuardQr();return;
+  }
+  if(passLockName)el("voEyebrow").textContent="Silver Kites · "+passLockName;
   gateState="ready";
   vo("Hello "+pass.visitorName+". Stand within about 1 metre of the gate, then tap Open Gate.");
   if(navigator.bluetooth){setOpenButton("Open Gate",false,false)}
