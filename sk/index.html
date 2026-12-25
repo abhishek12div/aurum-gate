@@ -1444,6 +1444,19 @@ html,body{overflow-x:clip}
 .living-min p{color:var(--muted);font-size:17px;line-height:1.65}
 .living-min p b{color:var(--gold2)}
 @media(max-width:640px){.owner-actions{grid-template-columns:1fr}.owner-actions .action{min-height:118px}}
+
+/* sk1.138 Presence Key */
+.presence-card{margin:16px 0;padding:18px;border:1px solid rgba(201,164,92,.45);border-radius:20px;background:linear-gradient(160deg,rgba(201,164,92,.14),rgba(20,43,32,.55));box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.presence-card h4{margin:0 0 6px;font-size:19px}
+.presence-band{font-size:30px;font-weight:900;letter-spacing:.02em;color:var(--gold2,#e8cd8f);margin:8px 0 2px}
+.presence-meta{color:var(--muted);font-size:14px;line-height:1.55}
+.presence-meter{height:12px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin:12px 0}
+.presence-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#8a6d2f,#e8cd8f,#93d3a2);transition:width .45s ease}
+.presence-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.presence-row .btn{flex:1 1 150px;min-height:56px}
+.presence-profile{display:flex;gap:9px;margin-top:12px}
+.presence-profile .choice{flex:1}
+@media(max-width:480px){.presence-band{font-size:26px}.presence-row .btn{flex-basis:100%}}
 </style>
 <noscript><style>:is(#view-home,#view-about,#view-plots,#view-nearby-public) .rv{opacity:1!important;transform:none!important}.land-bar .land-open{width:46%}.scale-fill{width:var(--w)}.about-photo img{transform:none}</style></noscript>
 <style>
@@ -2533,6 +2546,24 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
         <div class="mykey-stats">
           <div class="mykey-stat"><b id="myKeyRemaining">Ready</b><span>Main Gate</span></div>
           <div class="mykey-stat"><b>Owner</b><span>Your key</span></div>
+        </div>
+        <div class="presence-card" id="presenceCard">
+          <div class="eyebrow">Presence Key · Main Gate</div>
+          <h4>Is the gate signal strong enough?</h4>
+          <p class="presence-meta">Late night, rain, sitting in your car: check presence first, then tap Open Gate. Presence shows Bluetooth signal strength only. Signal strength is not distance. It never opens the gate by itself.</p>
+          <div class="presence-band" id="presenceBand">Not checked yet</div>
+          <div class="presence-meter" aria-hidden="true"><div class="presence-fill" id="presenceFill"></div></div>
+          <div class="presence-meta" id="presenceMeta" role="status" aria-live="polite">Strong signal: ready to try. Medium signal: ready to try. Weak signal: move closer. No distance is shown, because signal strength changes with phone, car body, rain and obstacles.</div>
+          <div class="presence-profile" role="group" aria-label="Reader profile">
+            <button type="button" class="choice" id="presenceProfilePed" aria-pressed="true"><b>Pedestrian gate</b><span>Low power, 0 dBm, walk-up reader.</span></button>
+            <button type="button" class="choice" id="presenceProfileVeh" aria-pressed="false"><b>Vehicle gate</b><span>Reader facing the car approach lane.</span></button>
+          </div>
+          <div class="presence-row">
+            <button class="btn gold" type="button" id="presenceCheckBtn">Check presence</button>
+            <button class="btn" type="button" id="presenceCalNearBtn">Calibrate Strong-signal edge</button>
+            <button class="btn" type="button" id="presenceCalCarBtn">Calibrate Car-mode edge</button>
+          </div>
+          <p class="presence-meta" style="margin-top:10px">Security is unchanged: your signed My Key and this phone's private key open the gate. Signal strength alone never authorises entry.</p>
         </div>
         <button class="btn gold wide" type="button" id="myKeyOpenBtn" style="min-height:76px;font-size:21px">Open Gate</button>
         <div class="mykey-status" id="myKeyOpenStatus" role="status" aria-live="polite"></div>
@@ -6289,7 +6320,7 @@ A.releases.push('sk1.122','sk1.123','sk1.124');
 (function(){
 "use strict";
 var API="https://aurum-gate-pilot.aurumgatepilot.workers.dev";
-var SVC="a1b2c3d4-0001-4000-8000-000000000001",TOK="a1b2c3d4-0002-4000-8000-000000000002",RES="a1b2c3d4-0003-4000-8000-000000000003";
+var SVC="a1b2c3d4-0001-4000-8000-000000000001",TOK="a1b2c3d4-0002-4000-8000-000000000002",RES="a1b2c3d4-0003-4000-8000-000000000003",PRES="a1b2c3d4-0004-4000-8000-000000000004";
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function token(){try{return localStorage.getItem("aurumOwnerToken")||sessionStorage.getItem("aurumOwnerToken")||""}catch(e){return""}}
@@ -6987,10 +7018,207 @@ function mkOpen(){
       return mkBleOpen();
     }).catch(function(){
       mkBusy=false;btn.disabled=false;btn.textContent="Open Gate";
-      mkStatus("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate, and choose AGate.");
+      mkStatus("Could not reach the gate. Please check Bluetooth is ON, move closer to the gate, tap Open Gate, and choose AGate.");
     });
   });
 }
+
+/* sk1.138 gate-reach helper (low-radiation sk1.137 kept) (from sk1.136): cached AGate + retry BEFORE any token write.
+   Once a caller starts writing a pass/credential, no automatic retry here,
+   so a grant can never be duplicated by reconnect logic. */
+var aurumGateDevice=null;
+function aurumBleTimeout(promise,ms,label){
+  return Promise.race([promise,new Promise(function(_,reject){
+    setTimeout(function(){reject(new Error(label||"gate timeout"))},ms);
+  })]);
+}
+function aurumBlePickDevice(status){
+  if(aurumGateDevice)return Promise.resolve(aurumGateDevice);
+  var cached=Promise.resolve(null);
+  try{
+    if(navigator.bluetooth.getDevices){
+      cached=navigator.bluetooth.getDevices().then(function(list){
+        for(var i=0;i<list.length;i++){
+          if(list[i]&&list[i].name==="AGate")return list[i];
+        }
+        return null;
+      }).catch(function(){return null});
+    }
+  }catch(e){}
+  return cached.then(function(d){
+    if(d){aurumGateDevice=d;return d}
+    status("Searching for the gate… Please choose AGate from the list.");
+    return navigator.bluetooth.requestDevice({
+      filters:[{services:[SVC]},{name:"AGate"}],
+      optionalServices:[SVC]
+    }).then(function(dev){aurumGateDevice=dev;return dev});
+  });
+}
+function aurumBleConnect(status){
+  return aurumBlePickDevice(status).then(function(device){
+    var attempt=0;
+    function tryConnect(){
+      attempt++;
+      status(attempt===1?"Connecting to the gate…":
+        "Gate busy or out of reach. Trying again ("+attempt+" of 3)…");
+      var connectP=device.gatt.connect();
+      return aurumBleTimeout(connectP,window.__aurumBleConnectTimeoutMs||9000,"connect timeout")
+      .then(function(server){
+        return aurumBleTimeout(server.getPrimaryService(SVC),6000,"service timeout");
+      }).then(function(service){
+        return Promise.all([service.getCharacteristic(TOK),service.getCharacteristic(RES),
+          service.getCharacteristic(PRES).catch(function(){return null})]);
+      }).then(function(chars){
+        return {device:device,tokenChar:chars[0],resultChar:chars[1],presenceChar:chars[2]};
+      }).catch(function(err){
+        try{if(device.gatt&&device.gatt.connected)device.gatt.disconnect()}catch(e){}
+        if(attempt>=3)throw err;
+        return new Promise(function(r){setTimeout(r,attempt*900)}).then(tryConnect);
+      });
+    }
+    return tryConnect();
+  });
+}
+
+/* sk1.138 Presence Key: RSSI signal bands, explicit tap only.
+   RSSI never authorises entry and never calls mkOpen. The signed
+   Ed25519 credential + P-256 phone proof remain the only authority.
+   Phone-side advertisement RSSI needs watchAdvertisements() or
+   requestLEScan(); many browsers (incl. iPhone Safari) expose neither,
+   in which case we say so honestly and Open Gate still works. */
+var presenceSamples=[],presenceSmoothed=null,presenceProfile="pedestrian";
+try{presenceProfile=localStorage.getItem("aurumPresenceProfile")||"pedestrian"}catch(e){}
+var PRESENCE_DEFAULTS={pedestrian:{strong:-65,carMode:-80},vehicle:{strong:-62,carMode:-78}};
+function presenceThresholds(){
+  var d=PRESENCE_DEFAULTS[presenceProfile]||PRESENCE_DEFAULTS.pedestrian;
+  try{
+    var raw=localStorage.getItem("aurumPresenceCal_"+presenceProfile);
+    if(raw){var c=JSON.parse(raw);if(typeof c.strong==="number"&&typeof c.carMode==="number"&&c.strong>c.carMode)return c;if(typeof c.near==="number"&&typeof c.car==="number"&&c.near>c.car)return {strong:c.near,carMode:c.car}}
+  }catch(e){}
+  return {strong:d.strong,carMode:d.carMode};
+}
+function presenceBandFor(rssi){
+  if(rssi===null||rssi===undefined||isNaN(rssi))return "Unknown";
+  var t=presenceThresholds();
+  if(rssi>=t.strong)return "Strong";
+  if(rssi>=t.carMode)return "Medium";
+  return "Weak";
+}
+function presenceConfidence(){return presenceSamples.length>=5?"High":presenceSamples.length>=3?"Medium":"Low"}
+function presenceSmooth(rssi){
+  presenceSamples.push(rssi);
+  if(presenceSamples.length>9)presenceSamples.shift();
+  var sorted=presenceSamples.slice().sort(function(a,b){return a-b});
+  var median=sorted[Math.floor(sorted.length/2)];
+  presenceSmoothed=(presenceSmoothed===null)?median:(0.35*median+0.65*presenceSmoothed);
+  return presenceSmoothed;
+}
+function presenceRender(note){
+  var bandEl=el("presenceBand"),meta=el("presenceMeta"),fill=el("presenceFill");
+  if(!bandEl)return;
+  var ped=el("presenceProfilePed"),veh=el("presenceProfileVeh");
+  if(ped)ped.setAttribute("aria-pressed",presenceProfile==="pedestrian"?"true":"false");
+  if(veh)veh.setAttribute("aria-pressed",presenceProfile==="vehicle"?"true":"false");
+  if(presenceSmoothed===null){
+    bandEl.textContent="Not checked yet";
+    if(fill)fill.style.width="0%";
+    if(note&&meta)meta.textContent=note;
+    return;
+  }
+  var band=presenceBandFor(presenceSmoothed);
+  var label=band==="Strong"?"Strong signal · Ready to try":band==="Medium"?"Medium signal · Ready to try":"Weak signal · Move closer";
+  bandEl.textContent=label;
+  var pct=Math.max(4,Math.min(100,Math.round((presenceSmoothed+100)/55*100)));
+  if(fill)fill.style.width=pct+"%";
+  if(meta)meta.textContent=(note?note+" ":"")+
+    "Signal "+Math.round(presenceSmoothed)+" dBm ("+presenceProfile+" profile, smoothed). "+
+    (band==="Weak"?"Move closer, then tap Open Gate.":"Ready to try: tap Open Gate. Presence alone does not open the gate.")+" Presence confidence: "+presenceConfidence()+".";
+}
+function presenceOnAdvertisement(event){
+  var rssi=(event&&typeof event.rssi==="number")?event.rssi:null;
+  if(rssi===null)return;
+  presenceSmooth(rssi);
+  presenceRender();
+}
+function presenceCheck(){
+  presenceSamples=[];presenceSmoothed=null;
+  presenceRender("Listening for the gate signal…");
+  if(!navigator.bluetooth){
+    presenceRender("This browser cannot measure Bluetooth signal strength. Open Gate still works: tap it at the gate and choose AGate.");
+    return Promise.resolve(false);
+  }
+  var stopAfter=function(cleanup){
+    return new Promise(function(resolve){
+      setTimeout(function(){try{cleanup&&cleanup()}catch(e){}
+        if(presenceSmoothed===null)presenceRender("No gate signal heard. Move closer, check Bluetooth is ON, and check again. You can still tap Open Gate.");
+        resolve(presenceSmoothed!==null);
+      },window.__aurumPresenceListenMs||6000);
+    });
+  };
+  /* Preferred: watchAdvertisements on the known AGate device. */
+  return aurumBlePickDevice(function(s){presenceRender(s)}).then(function(device){
+    if(device&&device.watchAdvertisements){
+      var handler=function(e){presenceOnAdvertisement(e)};
+      device.addEventListener("advertisementreceived",handler);
+      return device.watchAdvertisements().then(function(){
+        return stopAfter(function(){
+          device.removeEventListener("advertisementreceived",handler);
+          if(device.unwatchAdvertisements)device.unwatchAdvertisements();
+        });
+      }).catch(function(){return presenceScanFallback(stopAfter)});
+    }
+    return presenceScanFallback(stopAfter);
+  }).catch(function(){return presenceScanFallback(stopAfter)});
+}
+function presenceScanFallback(stopAfter){
+  if(navigator.bluetooth&&navigator.bluetooth.requestLEScan){
+    var handler=function(e){
+      if(e&&e.device&&e.device.name&&e.device.name!=="AGate")return;
+      presenceOnAdvertisement(e);
+    };
+    navigator.bluetooth.addEventListener("advertisementreceived",handler);
+    return navigator.bluetooth.requestLEScan({filters:[{services:[SVC]},{name:"AGate"}],keepRepeatedDevices:true})
+    .then(function(scan){
+      return stopAfter(function(){
+        navigator.bluetooth.removeEventListener("advertisementreceived",handler);
+        if(scan&&scan.stop)scan.stop();
+      });
+    }).catch(function(){
+      presenceRender("This browser will not share Bluetooth signal strength here. Open Gate still works: tap it at the gate and choose AGate.");
+      return false;
+    });
+  }
+  presenceRender("This browser cannot measure Bluetooth signal strength (common on iPhone). Open Gate still works: tap it at the gate and choose AGate.");
+  return Promise.resolve(false);
+}
+function presenceCalibrate(which){
+  if(presenceSmoothed===null){
+    presenceRender("Check presence first, standing at the edge you want to save, then calibrate.");
+    return;
+  }
+  var t=presenceThresholds();
+  t[which]=Math.round(presenceSmoothed);
+  if(t.strong<=t.carMode){
+    presenceRender("That calibration does not make sense: Strong-signal edge must be stronger than Car-mode edge. Check again at the right place.");
+    return;
+  }
+  try{localStorage.setItem("aurumPresenceCal_"+presenceProfile,JSON.stringify(t))}catch(e){}
+  presenceRender("Saved "+(which==="strong"?"Strong-signal":"Car-mode")+" edge at "+t[which]+" dBm for the "+presenceProfile+" profile.");
+}
+function presenceSetProfile(p){
+  presenceProfile=(p==="vehicle")?"vehicle":"pedestrian";
+  try{localStorage.setItem("aurumPresenceProfile",presenceProfile)}catch(e){}
+  presenceRender(presenceProfile==="vehicle"
+    ?"Vehicle gate: reader faces the car approach lane. Sit in the car, check presence, then tap Open Gate."
+    :"Pedestrian gate: low-power walk-up reader. Check presence, then tap Open Gate.");
+}
+if(el("presenceCheckBtn"))el("presenceCheckBtn").addEventListener("click",presenceCheck);
+if(el("presenceCalNearBtn"))el("presenceCalNearBtn").addEventListener("click",function(){presenceCalibrate("strong")});
+if(el("presenceCalCarBtn"))el("presenceCalCarBtn").addEventListener("click",function(){presenceCalibrate("carMode")});
+if(el("presenceProfilePed"))el("presenceProfilePed").addEventListener("click",function(){presenceSetProfile("pedestrian")});
+if(el("presenceProfileVeh"))el("presenceProfileVeh").addEventListener("click",function(){presenceSetProfile("vehicle")});
+presenceRender();
+
 function mkBleOpen(){
   var btn=el("myKeyOpenBtn"),device=null,poll=null;
   var waiters=[],lastText="";
@@ -7017,14 +7245,9 @@ function mkBleOpen(){
     mkBusy=false;
     if(!mkCounting){btn.disabled=false;btn.textContent=label||"Open Gate"}
   }
-  mkStatus("Please choose the gate from the list. It is called AGate.");
-  return navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]})
-  .then(function(d){device=d;return device.gatt.connect()})
-  .then(function(server){return server.getPrimaryService(SVC)})
-  .then(function(service){
-    return Promise.all([service.getCharacteristic(TOK),service.getCharacteristic(RES)]);
-  }).then(function(chars){
-    var tokenChar=chars[0],resultChar=chars[1],enc=new TextEncoder();
+  return aurumBleConnect(mkStatus).then(function(conn){
+    device=conn.device;
+    var tokenChar=conn.tokenChar,resultChar=conn.resultChar,enc=new TextEncoder();
     resultChar.oncharacteristicvaluechanged=function(e){accept(e.target.value)};
     poll=setInterval(function(){
       if(!device.gatt.connected){clearInterval(poll);return}
@@ -7038,7 +7261,7 @@ function mkBleOpen(){
     .then(function(){mkStatus("Asking the gate for a fresh challenge…");return chalPromise})
     .then(function(chal){
       if(!chal){
-        mkStatus("The gate did not answer with a challenge. Please stand within one metre of the gate, check Bluetooth is ON, and tap Open Gate again.");
+        mkStatus("The gate did not answer with a challenge. Please move closer to the gate, check Bluetooth is ON, and tap Open Gate again.");
         finish();return null;
       }
       var nonce=chal.slice(5).toLowerCase();
@@ -7068,12 +7291,12 @@ function mkBleOpen(){
         mkStatus("Gate stayed shut. The gate did not accept My Key. It may be paused, cancelled or expired — check My Key above, then tap Open Gate again.");
         finish();
       }else{
-        mkStatus("The gate did not confirm the result. If the gate light is on, please go in now. Otherwise stand within one metre and tap Open Gate again.");
+        mkStatus("The gate did not confirm the result. If the gate light is on, please go in now. Otherwise move closer and tap Open Gate again.");
         finish();
       }
     });
   }).catch(function(){
-    mkStatus("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap Open Gate, and choose AGate.");
+    mkStatus("Could not reach the gate. Please check Bluetooth is ON, move closer to the gate, tap Open Gate, and choose AGate.");
     finish();
   });
 }
@@ -7152,7 +7375,7 @@ api("/v/"+encodeURIComponent(code)).then(function(r){
   }
   if(passLockName)el("voEyebrow").textContent="Silver Kites · "+passLockName;
   gateState="ready";
-  vo("Hello "+pass.visitorName+". Stand within about 1 metre of the gate, then tap Open Gate.");
+  vo("Hello "+pass.visitorName+". Stand near the gate, then tap Open Gate.");
   if(navigator.bluetooth){setOpenButton("Open Gate",false,false)}
   else{vo("Hello "+pass.visitorName+". This phone browser cannot connect to the gate by Bluetooth. Tap Show guard QR and show it to the guard at the gate.");setOpenButton("Open Gate",true,true)}
 }).catch(function(){
@@ -7232,12 +7455,10 @@ el("voOpen").addEventListener("click",async function(){
   setOpenButton("Checking…",true,false);
   var device=null;
   try{
-    vo("Please choose the gate from the list. It is called AGate.");
-    device=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}]});
-    var server=await device.gatt.connect();
-    var service=await server.getPrimaryService(SVC);
-    var tokenChar=await service.getCharacteristic(TOK);
-    var resultChar=await service.getCharacteristic(RES);
+    var conn=await aurumBleConnect(vo);
+    device=conn.device;
+    var tokenChar=conn.tokenChar;
+    var resultChar=conn.resultChar;
     var enc=new TextEncoder(),raw="",settled=false;
     var done=new Promise(function(resolve){
       function accept(v){var t=new TextDecoder().decode(v).trim();
@@ -7279,7 +7500,7 @@ el("voOpen").addEventListener("click",async function(){
     }
   }catch(e){
     gateState="error";
-    vo("Could not reach the gate. Please check Bluetooth is ON, stand within one metre, tap "+retryLabel+", and choose AGate."+(passFinished?"":" Or tap Show guard QR."));
+    vo("Could not reach the gate. Please check Bluetooth is ON, move closer to the gate, tap "+retryLabel+", and choose AGate."+(passFinished?"":" Or tap Show guard QR."));
     setOpenButton(retryLabel,false,false);
     if(!passFinished)el("voShowQr").hidden=false;
   }finally{
