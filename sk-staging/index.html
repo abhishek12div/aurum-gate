@@ -8767,6 +8767,27 @@ el("voOpen").addEventListener("click",async function(){
 .presence-card{padding:14px!important;margin:14px 0!important;border-radius:18px!important}.presence-card h4{font-size:18px!important;margin:4px 0!important}.presence-meta{font-size:13px!important}
 #myLocks .locks-card{padding:16px!important}#myLocks h3{font-size:20px;margin:4px 0}#lockList{display:none!important}
 @media(max-width:560px){.keys-primary{padding:18px;border-radius:22px}.keys-primary h3{font-size:27px}.aurum-tab b{font-size:14px}.lock-chip{flex:1}}
+
+/* sk1.141 staging fix 27 Dec: tabs in first viewport, no huge Keys hero */
+#view-keys .keys-wrap{margin-top:14px!important}
+#view-keys .keys-head .eyebrow{margin:0 0 4px;font-size:12px}
+#view-keys .keys-head h2{font-size:27px;line-height:1.15;margin:0;max-width:340px}
+#view-keys .keys-head p.gate-plot-note{margin-top:10px;padding:9px 14px;font-size:13.5px}
+.keys-primary{margin:12px 0 10px;padding:16px 18px}
+.keys-primary h3{font-size:25px}
+.keys-primary p{font-size:14.5px;margin-bottom:12px}
+.lock-chips{margin-bottom:12px}.lock-chip{min-height:46px;padding:8px 14px}
+.keys-primary #myKeyOpenBtn,.keys-primary .keys-open-proxy{min-height:62px;font-size:20px}
+#view-keys .aurum-module{display:none!important}
+#view-keys .aurum-tabs{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:35;background:rgba(8,19,16,.94);backdrop-filter:blur(12px);margin:10px 0 14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+#view-keys .aurum-tab{min-height:50px;padding:10px 6px!important}
+@media(max-width:560px){
+ #view-keys .keys-head h2{font-size:24px}
+ .keys-primary{padding:15px 16px}.keys-primary h3{font-size:24px}
+ .aurum-tab b{font-size:13.5px}
+ /* public hero: no floating/rising words on phone */
+ .home-hero .rise-in,.home-hero>img{animation:none!important}
+}
 </style>
 <script id="keys-compact-js">
 (function(){
@@ -8784,12 +8805,12 @@ el("voOpen").addEventListener("click",async function(){
   if(openBtn){openSlot.appendChild(openBtn);var st=document.getElementById("myKeyOpenStatus");if(st)openSlot.appendChild(st);}
   else{var proxy=document.createElement("button");proxy.className="btn gold wide keys-open-proxy";proxy.textContent="Open Gate";proxy.onclick=function(){var b=document.querySelector("[data-aurum-tab-btn='key']");if(b)b.click();};openSlot.appendChild(proxy);}
   var presence=document.getElementById("presenceCard");
-  if(presence){document.getElementById("keysPrimaryPresence").appendChild(presence);
+  if(presence){/* presence goes below tabs, not between Open Gate and tabs */
     presence.querySelectorAll(".presence-meta,.presence-profile").forEach(function(n){n.classList.add("keys-compact-hidden")});
     var title=presence.querySelector("h4");if(title)title.textContent="Gate signal";
   }
   // Segmented tabs below primary card
-  if(tabs&&module){module.parentNode.insertBefore(tabs,primary.nextSibling);}
+  if(tabs&&module){module.parentNode.insertBefore(tabs,primary.nextSibling);if(presence)tabs.parentNode.insertBefore(presence,tabs.nextSibling);}
   // Hide duplicated headings/notes, keep add-lock management below tabs
   document.querySelectorAll(".aurum-module-note").forEach(function(n){n.classList.add("keys-compact-hidden")});
   var wallet=document.getElementById("keyWallet");if(wallet){var h=wallet.querySelector(".passes-head");if(h)h.classList.add("keys-compact-hidden");}
