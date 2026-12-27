@@ -1545,6 +1545,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       Owner login
     </button>
     <button class="publicbtn owner-only" id="viewPublicBtn">Public page</button>
+    <button class="publicbtn owner-only header-signout" id="headerSignOutBtn" type="button">Sign out</button>
     <button class="bell owner-only min-hidden" id="bellBtn" aria-label="Open notifications">
       <span>Alerts</span>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
@@ -8768,7 +8769,7 @@ el("voOpen").addEventListener("click",async function(){
 
 /* sk1.141 fix3 27 Dec: Keys activity-first, elegant and subtle.
    Hero line + plot pill hidden on Keys only; they remain in DOM/other views.
-   Small eyebrow row (with Sign out) -> Open your gate -> tabs. */
+   Small eyebrow row -> Open your gate -> tabs. Sign out lives in owner header (fix5). */
 #view-keys .keys-wrap{margin-top:18px!important}
 #view-keys .keys-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}
 #view-keys .keys-head .eyebrow{margin:0;font-size:12px;letter-spacing:.14em;opacity:.85}
@@ -8795,11 +8796,39 @@ el("voOpen").addEventListener("click",async function(){
 #view-keys .lock-chip[aria-pressed="true"]{background:rgba(201,164,92,.14)!important;color:#e8cf9a!important;border-color:rgba(201,164,92,.75)!important}
 #view-keys .aurum-tab[aria-selected="true"]{background:rgba(201,164,92,.16)!important;color:#f0ddae!important;box-shadow:inset 0 0 0 1px rgba(201,164,92,.45)}
 .keys-primary{box-shadow:0 14px 40px rgba(0,0,0,.22)}
+
+/* sk1.141 fix5 27 Dec: Sign out in owner header, all owner views.
+   One consistent place; subtle ghost beside Public page, never loud.
+   Hidden on public via .owner-only, hidden guard/admin below. */
+.header-signout{margin-left:2px;color:var(--faint,#8f8875)}
+.header-signout:active{background:rgba(201,164,92,.12);color:var(--muted,#b8b0a0)}
+body.role-guard #headerSignOutBtn,body.role-admin #headerSignOutBtn{display:none!important}
+@media(max-width:560px){
+ .head{gap:6px}
+ .wordmark{gap:9px}.wordmark .name{font-size:15px;letter-spacing:.06em}
+ .kite{width:36px;height:36px}
+ #viewPublicBtn,.header-signout{padding:0 7px;font-size:12.5px;margin-left:0;white-space:nowrap}
+ .header-signout{border-color:transparent}
+}
 </style>
 <script id="keys-compact-js">
 (function(){
  function ready(fn){if(document.readyState!=="loading")fn();else document.addEventListener("DOMContentLoaded",fn)}
  ready(function(){
+  // Sign out: one consistent place, owner header (all owner views).
+  // My Plot account card keeps device management; no duplicate Keys button.
+  var so=document.getElementById("headerSignOutBtn");
+  if(so&&!so.dataset.wired){
+    so.dataset.wired="1";
+    so.addEventListener("click",function(){
+      var real=document.getElementById("logoutBtn");
+      if(real){real.click();return;}
+      // Fallback only if account card not built: clear this build's prefixed session, reload to signed-out.
+      var prefix=/^[a-z0-9-]{0,24}$/.test(String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""))?String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""):"";
+      try{localStorage.removeItem(prefix+"aurumOwnerToken");sessionStorage.removeItem(prefix+"aurumOwnerToken");localStorage.removeItem(prefix+"aurumSession");}catch(e){}
+      location.reload();
+    });
+  }
   var tabs=document.querySelector(".aurum-tabs");
   var module=tabs?tabs.closest(".aurum-module"):null;
   var anchor=module||document.querySelector(".keys-wrap")||document.body;
@@ -8821,20 +8850,6 @@ el("voOpen").addEventListener("click",async function(){
   // Hide duplicated headings/notes, keep add-lock management below tabs
   document.querySelectorAll(".aurum-module-note").forEach(function(n){n.classList.add("keys-compact-hidden")});
   var wallet=document.getElementById("keyWallet");if(wallet){var h=wallet.querySelector(".passes-head");if(h)h.classList.add("keys-compact-hidden");}
-  // Clear Sign out in Keys header row (also in My Plot account card).
-  var head=document.querySelector("#view-keys .keys-head");
-  if(head&&!document.getElementById("keysSignOutBtn")){
-    var so=document.createElement("button");so.type="button";so.id="keysSignOutBtn";so.className="keys-signout";so.textContent="Sign out";
-    so.addEventListener("click",function(){
-      var real=document.getElementById("logoutBtn");
-      if(real){real.click();return;}
-      // Fallback only if account card not built: clear this build's prefixed session, reload to signed-out.
-      var prefix=/^[a-z0-9-]{0,24}$/.test(String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""))?String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""):"";
-      try{localStorage.removeItem(prefix+"aurumOwnerToken");sessionStorage.removeItem(prefix+"aurumOwnerToken");localStorage.removeItem(prefix+"aurumSession");}catch(e){}
-      location.reload();
-    });
-    head.appendChild(so);
-  }
  });
 })();
 </script>
