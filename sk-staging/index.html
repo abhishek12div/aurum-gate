@@ -437,6 +437,14 @@ html.owner-access-mode #bootSplash,html.visitor-pass-mode #bootSplash{display:fl
 #visitorPassStart,#passForm,#keyWallet,#ownerAccessCard,#peopleKeys{scroll-margin-top:92px}
 .owner-access-mode .aurum-module{display:none!important}
 .owner-access-def{margin-top:14px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(8,19,16,.4);color:var(--gold2);font-size:14.5px;font-weight:800;line-height:1.5}
+.people-rights{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line2);border-radius:999px;margin:14px 0 4px}
+.people-rights button{min-height:52px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;padding:8px 6px}
+.people-rights button[aria-pressed="true"]{background:rgba(201,164,92,.16);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line)}
+.people-control{color:var(--faint);font-size:13.5px;line-height:1.5;margin:12px 2px 0}
+.people-list-head{font-size:17px;margin:22px 0 2px}
+#peopleKeys h3{font-size:26px}
+#peopleKeys .people-row{padding:14px 16px}
+#inviteMessage{width:100%;box-sizing:border-box;min-height:104px;font-size:14.5px;border-radius:16px;padding:12px}
 .family-limits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .family-limits div{border:1px solid var(--line2);border-radius:16px;padding:14px;background:rgba(8,19,16,.35)}
 .family-limits b{color:var(--gold2);font-size:15px;display:block;margin-bottom:3px}
@@ -2511,24 +2519,28 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 
   <section class="keys-wrap aurum-people-block" id="peopleKeys"><div class="people-card">
     <div class="eyebrow">People Keys · Plot 247</div>
-    <h3>Give a key to your people</h3>
-    <p style="color:var(--muted);line-height:1.55">For wife, son and family who belong here, or a helper who returns. This is a returning key, not a visitor pass.</p>
-    <div class="family-limits">
-      <div><b>Family</b><span>Entry + can invite visitors. Your son can invite his own friend.</span></div>
-      <div><b>Helper</b><span>Entry only. A helper cannot invite visitors.</span></div>
-      <div><b>You stay in control</b><span>Every key is recorded by the Aurum service.</span></div>
-    </div>
+    <h3>Give a key</h3>
     <form id="peopleKeyForm">
-      <label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Anna, Son, Helper name" autocomplete="off"></label>
-      <label class="f"><span>Who is this for?</span><select id="peopleRole">
-        <option value="family" selected>Family — entry + can invite visitors</option>
-        <option value="helper">Helper — entry only</option>
-      </select></label>
+      <div class="people-rights" role="group" aria-label="What can this person do?">
+        <button type="button" data-people-rights="family" aria-pressed="true">Entry + invite</button>
+        <button type="button" data-people-rights="helper" aria-pressed="false">Entry only</button>
+      </div>
       <p class="rb-note" id="peopleRoleNote" role="status">Family: entry + can invite visitors.</p>
-      <label class="f"><span>Which lock?</span><select id="peopleLock"><option value="">Main Gate</option></select></label>
-      <button class="btn gold wide" type="submit" id="peopleGiveBtn" style="min-height:64px;font-size:18px">Give access</button>
+      <label class="f"><span>Name</span><input id="peopleName" required placeholder="e.g. Anna" autocomplete="off"></label>
+      <label class="f"><span>Their Google email</span><input id="peopleEmail" type="email" required placeholder="name@gmail.com" autocomplete="off"></label>
+      <select id="peopleRole" hidden><option value="family" selected>Family</option><option value="helper">Helper</option></select>
+      <select id="peopleLock" hidden><option value="">Main Gate</option></select>
+      <button class="btn gold wide" type="submit" id="peopleGiveBtn" style="min-height:62px;font-size:17.5px;margin-top:6px">Give access &amp; send invite</button>
       <div class="mykey-status" id="peopleKeyStatus" role="status" aria-live="polite"></div>
+      <div id="inviteResult" hidden>
+        <textarea id="inviteMessage" readonly aria-label="Invite message"></textarea>
+        <div class="rb-row"><a class="btn gold" id="inviteWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;min-height:56px">Send on WhatsApp</a>
+        <button class="btn" type="button" id="inviteCopyBtn" style="min-height:56px">Copy message</button></div>
+      </div>
     </form>
+    <p class="people-control">You stay in control. Every key is recorded, and you can remove it any time.</p>
+    <h4 class="people-list-head">Your people</h4>
+    <div id="pendingInviteList"></div>
     <div id="peopleKeyList"><p style="color:var(--muted)">Sign in as Owner to see your People Keys.</p></div>
   </div></section>
   <section class="keys-wrap aurum-key-block" id="myLocks">
@@ -6977,9 +6989,24 @@ function renderRights(rights){
              :'<span class="right-badge dim">Entry only — cannot invite visitors</span>');
     if(st==="paused")badges+='<span class="right-badge dim">Paused</span>';
     if(st==="revoked"||st==="cancelled"||st==="canceled")badges+='<span class="right-badge dim">Cancelled</span>';
-    return '<div class="people-row"><b>'+esc(r.personName||r.name||"")+' · '+(family?"Family":"Helper")+'</b>'+
-      '<p>'+esc(lockName)+'</p><div class="right-badges">'+badges+'</div></div>';
+    var active=st!=="revoked"&&st!=="cancelled"&&st!=="canceled";
+    if(active)badges='<span class="right-badge">Active</span>'+badges;
+    return '<div class="people-row"><b>'+esc(r.personName||r.name||"")+' · '+(family?"Entry + invite":"Entry only")+'</b>'+
+      '<p>'+esc(lockName)+'</p><div class="right-badges">'+badges+'</div>'+
+      (active&&r.id?'<div class="rb-row"><button class="btn" type="button" data-revoke-right="'+esc(r.id)+'" style="min-height:50px">Remove key</button></div>':"")+'</div>';
   }).join("");
+  box.querySelectorAll("[data-revoke-right]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(window.confirm&&!window.confirm("Remove this key? They will no longer be able to enter with it."))return;
+      b.disabled=true;peopleStatus("Removing key…");
+      api("/rights/"+encodeURIComponent(b.getAttribute("data-revoke-right"))+"/revoke",{method:"POST",body:{}})
+      .then(function(r){
+        if(r.status===200){peopleStatus("Key removed.");return refreshRights()}
+        b.disabled=false;
+        peopleStatus(r.status===403?"For your safety, please sign in again, then remove the key.":"The key could not be removed. Please try again.");
+      }).catch(function(){b.disabled=false;peopleStatus("Could not reach the Aurum service. The key was not removed.")});
+    });
+  });
 }
 function refreshRights(){
   var box=el("peopleKeyList");if(!box)return Promise.resolve(null);
@@ -6997,32 +7024,35 @@ function refreshRights(){
 }
 if(el("peopleRole"))el("peopleRole").addEventListener("change",updatePeopleRoleNote);
 updatePeopleRoleNote();
+document.querySelectorAll("[data-people-rights]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var role=b.getAttribute("data-people-rights");
+    if(el("peopleRole"))el("peopleRole").value=role;
+    document.querySelectorAll("[data-people-rights]").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false")});
+    updatePeopleRoleNote();
+  });
+});
 if(el("peopleKeyForm"))el("peopleKeyForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=el("peopleName").value.trim(),role=el("peopleRole").value;
-  var lockId=el("peopleLock")?el("peopleLock").value:"";
+  var email=(el("peopleEmail").value||"").trim();
   if(!name){peopleStatus("Please type their name first.");el("peopleName").focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    peopleStatus("Please type their Google email. The invite only works for that email.");
+    el("peopleEmail").focus();return}
   if(!token()){peopleStatus("Sign in as Owner first, then give access.");openOwnerLogin("keys");return}
-  if(!locksLoaded||!lockId){peopleStatus("Your locks could not be loaded, so access was not recorded. Please try again in a moment.");refreshLocks();return}
-  var btn=el("peopleGiveBtn");btn.disabled=true;
-  peopleStatus("Giving access to "+name+"…");
-  api("/rights",{method:"POST",body:{personName:name,role:role,lockId:lockId}}).then(function(r){
-    btn.disabled=false;
-    if(r.status===401&&r.authFailed!==false){clearToken();signedInUi();peopleStatus("Sign-in finished. Please sign in again.");openOwnerLogin("keys");return}
-    if(r.status!==200&&r.status!==201){peopleStatus((r.body&&r.body.error)||"Access could not be recorded. Please try again.");return}
-    el("peopleName").value="";
-    var lockName=lockNameById(lockId)||"Main Gate";
-    peopleStatus(role==="family"
-      ?name+" can enter "+lockName+" and can invite visitors."
-      :name+" can enter "+lockName+". Entry only — "+name+" cannot invite visitors.");
-    return refreshRights();
-  }).catch(function(){btn.disabled=false;peopleStatus("Could not reach the Aurum service. Access was not recorded.")});
+  if(typeof window.__aurumGivePeopleAccess==="function"){
+    window.__aurumGivePeopleAccess(name,role,email);
+  }else{
+    peopleStatus("Sign in as Owner first, then give access.");openOwnerLogin("keys");
+  }
 });
 document.querySelectorAll('[data-nav="keys"],[data-nav="visitors"]').forEach(function(b){
   b.addEventListener("click",function(){refreshLocks()});
 });
 document.querySelectorAll('[data-aurum-tab-btn="people"]').forEach(function(b){
-  b.addEventListener("click",function(){refreshLocks();refreshRights()});
+  b.addEventListener("click",function(){refreshLocks();refreshRights();if(window.__aurumCheckPendingInvites)window.__aurumCheckPendingInvites(true)});
 });
 window.__aurumLocksRefresh=refreshLocks;
 renderLocks([FALLBACK_MAIN_GATE]);
@@ -8029,7 +8059,7 @@ function handleSignInSuccess(body,method){
 }
 function showWaitingCard(claim){
   showOnboardingCard("<h3>Your key is created</h3>"
-    +"<p>The owner now taps Approve, then your key starts working. You do not need a visitor pass for your own entry.</p>"
+    +"<p>The owner already gave you access. Your key starts automatically when the owner app checks. If it takes long, ask the owner to open People Keys. You do not need a visitor pass for your own entry.</p>"
     +'<button class="btn gold wide" type="button" id="onboardingCheckBtn" style="min-height:58px">Check again</button>'
     +'<button class="btn wide" type="button" id="onboardingSignOutBtn" style="min-height:56px;margin-top:10px">Sign out</button>'
     +'<p id="onboardingStatus" role="status" aria-live="polite"></p>');
@@ -8158,11 +8188,11 @@ function checkMembershipAgain(){
       savePendingClaim(null);
       hideOnboardingCard();closeLoginSheet();signedInUi();applyRoleUi();
       if(window.__skEnterOwnerHome)window.__skEnterOwnerHome("keys");
-      if(window.__skToast)window.__skToast("Approved. Your key now works.");
+      if(window.__skToast)window.__skToast("Your key is active.");
       mkEnsureCredential();
       return;
     }
-    if(st)st.textContent="Not approved yet. Please ask the owner to tap Approve, then check again.";
+    if(st)st.textContent="Not active yet. Please ask the owner to open People Keys, then check again.";
   });
 }
 function maybeAutoCreateMyKey(){
@@ -8192,108 +8222,139 @@ function pendingInvites(){
 function savePendingInvites(list){
   try{localStorage.setItem(skey("aurumPendingInvites"),JSON.stringify(list.slice(-20)))}catch(e){}
 }
-function inviteStatus(t){var s=el("inviteCreateStatus");if(s)s.textContent=t||""}
+function inviteStatus(t){var s=el("peopleKeyStatus");if(s)s.textContent=t||""}
 function renderInviteCard(){
-  var card=el("realInviteCard");
-  if(!card)return;
-  var isOwner=primaryRole()==="owner";
-  card.hidden=!isOwner;
-  if(!isOwner)return;
   var list=el("pendingInviteList");
   if(!list)return;
+  if(primaryRole()!=="owner"){list.innerHTML="";return}
   var invites=pendingInvites();
-  if(!invites.length){
-    list.innerHTML='<p class="rb-note">No invites waiting on this phone. When family or a helper claims an invite, tap Approve here.</p>';
-    return;
-  }
+  if(!invites.length){list.innerHTML="";return}
   list.innerHTML=invites.map(function(inv){
-    var roleLabel=inv.role==="helper"?"Helper — entry only":"Family — entry + can invite visitors";
-    return '<div class="people-row"><b>'+esc(roleLabel)+'</b>'
-      +'<p>'+esc(inv.emailHint?("Invited: "+inv.emailHint+" · only that verified email can claim it")
-        :"Invite link sent by you, not addressed to an email. This screen cannot prove who claimed it, so approve only if that person just told you they claimed it.")
-      +' · If they have signed in and claimed it, tap Approve.</p>'
-      +'<div class="rb-row"><button class="btn gold" type="button" data-approve-invite="'+esc(inv.inviteId)+'" style="min-height:54px">Approve</button>'
-      +'<button class="btn" type="button" data-forget-invite="'+esc(inv.inviteId)+'" style="min-height:54px">Remove from list</button></div></div>';
+    var who=inv.name||inv.emailHint||"Your person";
+    var rights=inv.role==="helper"?"Entry only":"Entry + invite";
+    var expired=inv.expiresAt&&Date.now()>Date.parse(inv.expiresAt);
+    return '<div class="people-row"><b>'+esc(who)+' · '+rights+'</b>'
+      +'<p>'+(expired?"Invite expired. Give access again to send a new invite."
+        :"Waiting for "+esc(who)+" to tap the link and sign in. Their key then starts automatically.")
+      +'</p><div class="right-badges"><span class="right-badge dim">'
+      +(expired?"Expired":"Waiting")+'</span></div>'
+      +'<div class="rb-row">'
+      +(expired?"":'<button class="btn" type="button" data-check-invite="'+esc(inv.inviteId)+'" style="min-height:50px">Check now</button>')
+      +'<button class="btn" type="button" data-forget-invite="'+esc(inv.inviteId)+'" style="min-height:50px">Remove from list</button></div></div>';
   }).join("");
-  list.querySelectorAll("[data-approve-invite]").forEach(function(b){
-    b.addEventListener("click",function(){approveInvite(b.getAttribute("data-approve-invite"),b)});
+  list.querySelectorAll("[data-check-invite]").forEach(function(b){
+    b.addEventListener("click",function(){checkPendingInvite(b.getAttribute("data-check-invite"),true,b)});
   });
   list.querySelectorAll("[data-forget-invite]").forEach(function(b){
     b.addEventListener("click",function(){
       savePendingInvites(pendingInvites().filter(function(i){return i.inviteId!==b.getAttribute("data-forget-invite")}));
       renderInviteCard();
-      inviteStatus("Removed from this phone's list. The invite itself was not cancelled.");
+      inviteStatus("Removed from this list. The invite link itself was not cancelled.");
     });
   });
 }
 function stepUpMessage(){
-  inviteStatus("For your safety, please sign in again, then come back to People Keys and tap Create invite link again. What you typed stays here.");
+  inviteStatus("For your safety, please sign in again, then tap Give access & send invite again. What you typed stays here.");
   var sheet=el("loginSheet"),scrim=el("scrim");
   if(sheet)sheet.classList.add("show");
   if(scrim)scrim.classList.add("show");
   googleNonce=null;googleNonceAt=0;
   prepareGoogle();
 }
-function createRealInvite(){
-  var role=(el("inviteRole")||{}).value||"family";
-  var email=((el("inviteEmail")||{}).value||"").trim();
-  var btn=el("inviteCreateBtn");if(btn)btn.disabled=true;
-  inviteStatus("Creating the invite…");
-  var body={role:role};
-  if(email)body.emailHint=email;
-  api("/invites",{method:"POST",body:body}).then(function(r){
+function givePeopleAccess(name,role,email){
+  var btn=el("peopleGiveBtn");if(btn)btn.disabled=true;
+  inviteStatus("Giving access to "+name+"…");
+  api("/invites",{method:"POST",body:{role:role,emailHint:email}}).then(function(r){
     if(btn)btn.disabled=false;
     if(r.status===201&&r.body&&r.body.token){
       var link=location.origin+location.pathname+"#invite="+r.body.token;
       var roleWords=role==="helper"?"entry only":"entry, and you can invite visitors";
       var expiry=r.body.expiresAt?new Date(r.body.expiresAt).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
-      var msg="Hello, you are invited to Silver Kites.\n"
-        +"Tap this link, sign in with Google, and your key will be created on your phone automatically. "
+      var msg="Hello "+name+", you are invited to Silver Kites.\n"
+        +"Tap this link and sign in with Google ("+email+"). Your key will be created on your phone automatically. "
         +"Your key gives you "+roleWords+".\n"
         +"The link works once"+(expiry?(" and expires on "+expiry):"")+", so please tap it soon. "
         +"Do not forward it:\n"+link;
       var box=el("inviteResult");if(box)box.hidden=false;
       var text=el("inviteMessage");if(text)text.value=msg;
       var wa=el("inviteWhats");if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(msg);
-      var list=pendingInvites();
-      list.push({inviteId:r.body.inviteId,role:role,emailHint:email||null,
+      var list=pendingInvites().filter(function(i){return i.inviteId!==r.body.inviteId});
+      list.push({inviteId:r.body.inviteId,name:name,role:role,emailHint:email,
         createdAt:new Date().toISOString(),expiresAt:r.body.expiresAt||null});
       savePendingInvites(list);
       renderInviteCard();
-      inviteStatus("Invite ready. Send it only to that person. After they claim it, tap Approve below.");
+      inviteStatus("Access given. Now send the invite to "+name+". Waiting for "+name+" to tap the link and sign in — their key then starts automatically.");
       if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
       return;
     }
     if(r.status===403&&r.body&&r.body.reason==="STEP_UP_REQUIRED"){stepUpMessage();return}
-    if(r.status===401&&r.authFailed===false){inviteStatus((r.body&&r.body.error)||"Only the owner can invite people.");return}
-    if(r.status===401){inviteStatus("Sign-in finished. Please sign in again, then create the invite.");showLoginSheet();return}
-    inviteStatus((r.body&&r.body.error)||"The invite could not be created. Please try again.");
+    if(r.status===401&&r.authFailed===false){inviteStatus((r.body&&r.body.error)||"Only the owner can give access.");return}
+    if(r.status===401){inviteStatus("Sign-in finished. Please sign in again, then give access.");showLoginSheet();return}
+    inviteStatus((r.body&&r.body.error)||"Access could not be given. Please try again.");
   }).catch(function(){
     if(btn)btn.disabled=false;
     inviteStatus("Could not reach the Aurum service. No invite was created.");
   });
 }
-function approveInvite(inviteId,btn){
+window.__aurumGivePeopleAccess=givePeopleAccess;
+/* Owner already approved by giving access. Backend activation is a
+   state transition after the person registers their phone key, not a
+   second human decision: poll/check it automatically, never show a
+   dead Approve button before claim. 409 = not claimed yet, no change. */
+var pendingCheckInFlight=false;
+function checkPendingInvite(inviteId,manual,btn){
   if(btn)btn.disabled=true;
-  inviteStatus("Approving…");
-  api("/invites/"+encodeURIComponent(inviteId)+"/activate",{method:"POST",body:{}})
+  return api("/invites/"+encodeURIComponent(inviteId)+"/activate",{method:"POST",body:{}})
   .then(function(r){
     if(btn)btn.disabled=false;
     if(r.status===200){
+      var inv=pendingInvites().find(function(i){return i.inviteId===inviteId});
+      var who=(inv&&(inv.name||inv.emailHint))||"They";
       savePendingInvites(pendingInvites().filter(function(i){return i.inviteId!==inviteId}));
       renderInviteCard();refreshRights();
-      inviteStatus("Approved. Their key now works.");
-      return;
+      inviteStatus(who+" signed in. Their key is active.");
+      return true;
     }
-    if(r.status===403&&r.body&&r.body.reason==="STEP_UP_REQUIRED"){stepUpMessage();return}
-    inviteStatus(r.status===409
-      ?"Not ready yet. They must tap the invite link, sign in, and let their key be created first. Then tap Approve again."
-      :((r.body&&r.body.error)||"Approval could not be finished. Please try again."));
+    if(r.status===403&&r.body&&r.body.reason==="STEP_UP_REQUIRED"){
+      inviteStatus("They signed in. For your safety, please sign in again, then open People Keys and their key will finish automatically.");
+      return false;
+    }
+    if(manual)inviteStatus(r.status===409
+      ?"Not yet. They still need to tap the invite link and sign in. Their key then starts automatically."
+      :((r.body&&r.body.error)||"Could not check yet. Please try again."));
+    return false;
   }).catch(function(){
     if(btn)btn.disabled=false;
-    inviteStatus("Could not reach the Aurum service. Approval was not finished.");
+    if(manual)inviteStatus("Could not reach the Aurum service to check. Nothing was changed.");
+    return false;
   });
 }
+function checkPendingInvites(manual){
+  if(pendingCheckInFlight||primaryRole()!=="owner")return Promise.resolve(false);
+  var invites=pendingInvites().filter(function(i){
+    return !(i.expiresAt&&Date.now()>Date.parse(i.expiresAt))});
+  if(!invites.length){renderInviteCard();return Promise.resolve(false)}
+  pendingCheckInFlight=true;
+  /* Only attempt activation once someone has actually registered a
+     phone key (membership key_registered); avoids blind 409 polling
+     and lets step-up expiry be reported only when it matters. */
+  return api("/memberships").then(function(r){
+    var ready=r.status===200&&r.body&&Array.isArray(r.body.memberships)
+      &&r.body.memberships.some(function(m){
+        return m.state==="key_registered"&&(m.role==="family"||m.role==="helper")});
+    if(!ready){pendingCheckInFlight=false;renderInviteCard();return false}
+    var chain=Promise.resolve(false);
+  invites.forEach(function(inv){
+    chain=chain.then(function(){return checkPendingInvite(inv.inviteId,false,null)});
+  });
+    return chain.then(function(r){pendingCheckInFlight=false;return r},
+      function(){pendingCheckInFlight=false;return false});
+  }).catch(function(){pendingCheckInFlight=false;return false});
+}
+window.__aurumCheckPendingInvites=checkPendingInvites;
+setInterval(function(){
+  if(document.visibilityState==="visible")checkPendingInvites(false);
+},15000);
 /* ----- Sign-in and phones (account card) ----- */
 function accountStatus(t){var s=el("accountStatus");if(s)s.textContent=t||""}
 function renderAccountCard(){
@@ -8307,7 +8368,7 @@ function renderAccountCard(){
   if(who){
     who.textContent=session
       ?("Signed in"+(signedInName()?(" as "+signedInName()):"")
-        +" · "+(primaryRole()==="none"?(pendingClaim()?"Waiting for owner approval":"No plot connected yet")
+        +" · "+(primaryRole()==="none"?(pendingClaim()?"Waiting for key to start":"No plot connected yet")
           :primaryRole().replace(/^./,function(c){return c.toUpperCase()}))
         +(session.authMethod==="email"?" · Email code":" · Google"))
       :"Signed in with the temporary pilot sign-in.";
@@ -8418,34 +8479,16 @@ function revokeDevice(sessionId,isCurrent,btn){
 }
 /* ----- Build the new cards once, wire everything ----- */
 function buildAuthCards(){
-  var peopleSection=el("peopleKeys");
-  if(peopleSection&&!el("realInviteCard")){
-    var invite=document.createElement("div");
-    invite.className="people-card";invite.id="realInviteCard";invite.hidden=true;
-    invite.style.marginTop="18px";
-    invite.innerHTML='<div class="eyebrow">Invite to their phone</div>'
-      +'<h3>Invite family or a helper to sign in</h3>'
-      +'<p style="color:var(--muted);line-height:1.55">Send one invite link. They tap it, sign in with Google, and their key is created on their phone automatically. Family can enter and invite visitors. A helper can enter only. You approve them here.</p>'
-      +'<label class="f"><span>Who is this for?</span><select id="inviteRole">'
-      +'<option value="family" selected>Family — entry + can invite visitors</option>'
-      +'<option value="helper">Helper — entry only</option></select></label>'
-      +'<label class="f"><span>Their email (only if the invite must go to that email)</span>'
-      +'<input id="inviteEmail" type="email" placeholder="Leave blank to send the link any way" autocomplete="off"></label>'
-      +'<button class="btn gold wide" type="button" id="inviteCreateBtn" style="min-height:62px;font-size:18px">Create invite link</button>'
-      +'<div id="inviteResult" hidden><p class="rb-note" style="margin-top:14px">Invite ready. Send it only to that person. It works once.</p>'
-      +'<textarea id="inviteMessage" readonly style="width:100%;box-sizing:border-box;min-height:120px;font-size:15px"></textarea>'
-      +'<div class="rb-row"><a class="btn gold" id="inviteWhats" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Send on WhatsApp</a>'
-      +'<button class="btn" type="button" id="inviteCopyBtn">Copy message</button></div></div>'
-      +'<div class="mykey-status" id="inviteCreateStatus" role="status" aria-live="polite"></div>'
-      +'<h4 style="margin:20px 0 4px">Waiting for your approval</h4>'
-      +'<div id="pendingInviteList"></div>';
-    peopleSection.appendChild(invite);
-    el("inviteCreateBtn").addEventListener("click",createRealInvite);
-    el("inviteCopyBtn").addEventListener("click",function(){
-      var t=el("inviteMessage");t.focus();t.select();
-      if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){inviteStatus("Invite message copied.")});
+  var copyBtn=el("inviteCopyBtn");
+  if(copyBtn&&!copyBtn.__wired){
+    copyBtn.__wired=true;
+    copyBtn.addEventListener("click",function(){
+      var t=el("inviteMessage");if(!t)return;t.focus();t.select();
+      if(navigator.clipboard)navigator.clipboard.writeText(t.value)
+        .then(function(){inviteStatus("Invite message copied. Send it only to that person.")});
     });
   }
+  renderInviteCard();
   var plotView=el("view-plot");
   if(plotView&&!el("accountCard")){
     var account=document.createElement("section");
@@ -8516,7 +8559,7 @@ function initRealAuth(){
       if(claim&&claim.state==="waiting_owner"
           &&(role==="owner"||role==="family"||role==="helper")){
         savePendingClaim(null);
-        if(window.__skToast)window.__skToast("Approved. Your key now works.");
+        if(window.__skToast)window.__skToast("Your key is active.");
         mkEnsureCredential();
       }else if(claim&&claim.state==="claimed"&&!pendingInviteToken){
         showOnboardingCard("<h3>Finish creating your key</h3>"
