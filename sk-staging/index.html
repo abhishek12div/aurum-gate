@@ -2290,7 +2290,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
     <div class="card">
       <h2>Visitor pass, or Key?</h2>
       <p><b>Visitor pass</b> — for a person who visits. Short time, one entry by default, then finished. This works today.</p>
-      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Your own <b>My Key</b> lives on your phone; <b>People Keys</b> give family entry and the power to invite visitors, and a helper entry only.</p>
+      <p><b>Key</b> — for a person who belongs or returns again and again. Works until cancelled. Your own <b>My Key</b> lives on your phone; <b><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18.5 15.4c1.6.7 2.5 2.2 2.5 4.6"/></svg>People Keys</b> give family entry and the power to invite visitors, and a helper entry only.</p>
       <p>People Keys are limited returning keys. Visitor Keys are short guest passes.</p>
     </div>
   </div>
@@ -2309,7 +2309,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       </svg>
     </div>
     <div class="hero-in">
-      <span class="hero-badge"><i></i>Owner home</span>
+      <div class="eyebrow owner-eyebrow">Plot 247 · My Plot</div>
       <div class="greet" id="greeting">Good evening</div>
       <h1 id="ownerPlotTitle">Plot 247</h1>
       <div class="where">Silver Kites · Jangamakote Cross, near Devanahalli, North Bengaluru</div>
@@ -2444,9 +2444,9 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
 <div class="view" id="view-alerts">
   <section class="alerts-wrap">
     <div class="alerts-head">
-      <div class="eyebrow">Alerts · Plot 247</div>
+      <div class="eyebrow">Plot 247 · Alerts</div>
       <h2>Who tried to get in</h2>
-      <p><b>Keys open the gate. This page only watches.</b> If someone tries with a key that should not work, the gate stays shut and you are told.</p>
+      <p>Entry, denied tries, guard opening and intrusion. Nothing is silent.</p>
     </div>
     <div class="alert-steps" aria-label="How alerts work">
       <div class="alert-step"><b>1 · Someone tries</b><span>A cancelled key, a used pass, or the wrong time.</span></div>
@@ -2457,11 +2457,11 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <div class="eyebrow">Safety alerts</div>
       <h3>No silent entry</h3>
       <p style="color:var(--muted);line-height:1.55">What you do: nothing urgent. The gate stayed shut. Check here when you are free.</p>
-      <div id="intrusionList"><p style="color:var(--muted)">Sign in as Owner to load real alerts. Used or cancelled passes that try again appear here, and the gate stays shut.</p></div>
-      <div class="people-row"><b>Guard opens the gate by hand</b><p>It is recorded, and you are told. A guard opening is never silent.</p></div>
-      <div class="people-row"><b>Coming later: movement with no key</b><p>Radar notices movement and wakes the camera. If no valid key was used at that time, you get an alert with a clip.</p></div>
+      <div id="intrusionList"><p style="color:var(--muted)">No alerts yet. The gate is quiet.</p></div>
+      <div class="people-row alerts-extra"><b>Guard opens the gate by hand</b><p>Recorded, and you are told.</p></div>
+      <div class="people-row alerts-extra"><b>Coming later: movement with no key</b><p>Radar notices movement and wakes the camera. If no valid key was used at that time, you get an alert with a clip.</p></div>
       <button class="btn wide" type="button" id="intrusionTest" style="min-height:56px" hidden></button>
-      <p style="color:var(--muted);line-height:1.55;margin-top:10px">Real alerts from the Aurum service appear above after owner sign-in. Radar and camera movement alerts are coming later.</p>
+      <p class="alerts-extra">Real alerts appear above after owner sign-in.</p>
     </div>
   </section>
 </div>
@@ -2480,7 +2480,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
       <div class="aurum-module-head"><b>Aurum Gate Platform</b><span id="aurumModulePlot">Plot 247 · live gate</span></div>
       <div class="aurum-tabs" role="tablist" aria-label="Choose My Keys, People Keys or Visitor Keys">
         <button type="button" class="aurum-tab" role="tab" id="aurumTabKey" aria-selected="true" data-aurum-tab-btn="key">
-          <span class="tag">Owner</span><b>My Keys</b>
+          <span class="tag">Owner</span><b><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>My Keys</b>
           <span class="def">Your own gate key.</span>
         </button>
         <button type="button" class="aurum-tab" role="tab" id="aurumTabPeople" aria-selected="false" data-aurum-tab-btn="people">
@@ -2488,7 +2488,7 @@ body.private-owner .make-card,body.private-owner #keySetup,body.private-owner #o
           <span class="def">Wife, son, family, helper. Returning key, your limits.</span>
         </button>
         <button type="button" class="aurum-tab" role="tab" id="aurumTabVisitor" aria-selected="false" data-aurum-tab-btn="visitor">
-          <span class="tag">Guests</span><b>Visitor Keys</b>
+          <span class="tag">Guests</span><b><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Visitor Keys</b>
           <span class="def">Guest. Short time, one entry.</span>
         </button>
       </div>
@@ -6075,7 +6075,7 @@ A.simulate=function(kind){
  var m=map[kind]||map.cancelled;var e=(A.log||log)(m[0],m[1],m[2]);e.validKey=false;return e};
 function render(){var box=document.getElementById('intrusionList');if(!box)return;
  var shown=A.events.filter(function(e){return e.severity==='alert'||e.severity==='warn'});
- if(!shown.length){box.innerHTML='<p style="color:var(--muted)">Nothing to worry about. No wrong-key attempts recorded here yet.</p>';return}
+ if(!shown.length){box.innerHTML='<p style="color:var(--muted)">No alerts yet. The gate is quiet.</p>';return}
  box.innerHTML=shown.slice(0,8).map(function(e){return '<div class="people-row"><b>'+e.message+'</b><p>'+e.gate+' · '+new Date(e.ts).toLocaleTimeString()+'</p></div>'}).join('')}
 A.render=render;
 function initAlerts(){
@@ -6977,6 +6977,48 @@ function updatePeopleRoleNote(){
     ?"Helper: entry only. A helper cannot invite visitors."
     :"Family: entry + can invite visitors.";
 }
+
+/* Remove-key confirmation: custom sheet, never native confirm.
+   Native confirm did not pop up on Abhishek's phone (27 Dec 2026)
+   and Anna's key was cancelled by one tap. Destructive action
+   runs only after explicit Remove tap in this sheet. */
+function showRemoveConfirm(title,body,confirmLabel,keepLabel,onConfirm){
+  var old=document.getElementById("removeConfirmSheet");if(old)old.remove();
+  var oldScrim=document.getElementById("removeConfirmScrim");if(oldScrim)oldScrim.remove();
+  if(!document.getElementById("removeConfirmStyle")){
+    var st=document.createElement("style");st.id="removeConfirmStyle";
+    st.textContent="#removeConfirmScrim{position:fixed;inset:0;background:rgba(3,8,6,.66);backdrop-filter:blur(4px);z-index:90}"
+      +"#removeConfirmSheet{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;max-width:560px;margin:0 auto;background:var(--panel2,#122019);border:1px solid var(--line,rgba(244,238,221,.16));border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}"
+      +"#removeConfirmSheet h2{font-size:23px;line-height:1.25;margin:0 0 8px}"
+      +"#removeConfirmSheet p{color:var(--muted,#b9c4bb);font-size:15px;line-height:1.55;margin:0 0 18px}"
+      +"#removeConfirmSheet .rc-row{display:flex;gap:10px}"
+      +"#removeConfirmSheet .rc-row button{flex:1;min-height:54px;border-radius:16px;font-size:16px;font-weight:650;cursor:pointer}"
+      +"#removeConfirmKeep{background:transparent;color:var(--text,#f4eedd);border:1px solid var(--line,rgba(244,238,221,.25))}"
+      +"#removeConfirmGo{background:rgba(190,70,55,.16);color:#f0a294;border:1px solid rgba(220,110,90,.45)}";
+    document.head.appendChild(st);
+  }
+  var scrim=document.createElement("div");scrim.id="removeConfirmScrim";
+  var sheet=document.createElement("div");sheet.id="removeConfirmSheet";
+  sheet.setAttribute("role","alertdialog");sheet.setAttribute("aria-modal","true");
+  sheet.setAttribute("aria-label",title);
+  var h=document.createElement("h2");h.textContent=title;
+  var p=document.createElement("p");p.textContent=body;
+  var row=document.createElement("div");row.className="rc-row";
+  var keep=document.createElement("button");keep.type="button";keep.id="removeConfirmKeep";keep.textContent=keepLabel;
+  var go=document.createElement("button");go.type="button";go.id="removeConfirmGo";go.textContent=confirmLabel;
+  row.appendChild(keep);row.appendChild(go);
+  sheet.appendChild(h);sheet.appendChild(p);sheet.appendChild(row);
+  function close(){sheet.remove();scrim.remove();document.removeEventListener("keydown",onKey)}
+  function onKey(e){if(e.key==="Escape")close()}
+  keep.addEventListener("click",close);
+  scrim.addEventListener("click",close);
+  document.addEventListener("keydown",onKey);
+  go.addEventListener("click",function(){close();onConfirm()});
+  document.body.appendChild(scrim);document.body.appendChild(sheet);
+  keep.focus();
+}
+window.__skConfirmRemove=showRemoveConfirm;
+
 function renderRights(rights){
   var box=el("peopleKeyList");if(!box)return;
   if(!rights||!rights.length){box.innerHTML='<p style="color:var(--muted)">No People Keys yet. Give family or a helper access above.</p>';return}
@@ -6984,20 +7026,24 @@ function renderRights(rights){
     var family=r.role==="family";
     var lockName=r.lockName||(r.lock&&r.lock.name)||lockNameById(r.lockId)||"Main Gate";
     var st=String(r.status||"").toLowerCase();
-    var badges='<span class="right-badge">✓ Entry</span>'+
-      (family?'<span class="right-badge">✓ Can invite visitors</span>'
+    var badges='<span class="right-badge"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Entry</span>'+
+      (family?'<span class="right-badge"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Can invite visitors</span>'
              :'<span class="right-badge dim">Entry only — cannot invite visitors</span>');
     if(st==="paused")badges+='<span class="right-badge dim">Paused</span>';
-    if(st==="revoked"||st==="cancelled"||st==="canceled")badges+='<span class="right-badge dim">Cancelled</span>';
+    if(st==="revoked"||st==="cancelled"||st==="canceled")badges+='<span class="right-badge dim"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Removed</span>';
     var active=st!=="revoked"&&st!=="cancelled"&&st!=="canceled";
     if(active)badges='<span class="right-badge">Active</span>'+badges;
     return '<div class="people-row"><b>'+esc(r.personName||r.name||"")+' · '+(family?"Entry + invite":"Entry only")+'</b>'+
       '<p>'+esc(lockName)+'</p><div class="right-badges">'+badges+'</div>'+
-      (active&&r.id?'<div class="rb-row"><button class="btn" type="button" data-revoke-right="'+esc(r.id)+'" style="min-height:50px">Remove key</button></div>':"")+'</div>';
+      (active&&r.id?'<div class="rb-row"><button class="btn" type="button" data-revoke-right="'+esc(r.id)+'" data-revoke-name="'+esc(r.personName||r.name||"this person")+'" data-revoke-lock="'+esc(lockName)+'" style="min-height:50px">Remove key</button></div>':"")+'</div>';
   }).join("");
   box.querySelectorAll("[data-revoke-right]").forEach(function(b){
     b.addEventListener("click",function(){
-      if(window.confirm&&!window.confirm("Remove this key? They will no longer be able to enter with it."))return;
+      var who=b.getAttribute("data-revoke-name")||"this person";
+      var lock=b.getAttribute("data-revoke-lock")||"Main Gate";
+      showRemoveConfirm("Remove "+who+"\u2019s key?",
+        who+" will no longer be able to enter "+lock+". You can give access again later.",
+        "Remove key","Keep key",function(){
       b.disabled=true;peopleStatus("Removing key…");
       api("/rights/"+encodeURIComponent(b.getAttribute("data-revoke-right"))+"/revoke",{method:"POST",body:{}})
       .then(function(r){
@@ -7005,6 +7051,7 @@ function renderRights(rights){
         b.disabled=false;
         peopleStatus(r.status===403?"For your safety, please sign in again, then remove the key.":"The key could not be removed. Please try again.");
       }).catch(function(){b.disabled=false;peopleStatus("Could not reach the Aurum service. The key was not removed.")});
+      });
     });
   });
 }
@@ -7063,7 +7110,7 @@ function refreshAlerts(){
   api("/alerts").then(function(r){
     var list=el("intrusionList");if(!list||r.status!==200)return;
     var alerts=r.body.alerts||[];
-    if(!alerts.length){list.innerHTML='<p style="color:var(--muted)">No safety alerts from the real service yet.</p>';return}
+    if(!alerts.length){list.innerHTML='<p style="color:var(--muted)">No alerts yet. The gate is quiet.</p>';return}
     list.innerHTML=alerts.slice(0,10).map(function(a){
       var lockName=a.lockName||(a.lock&&a.lock.name)||lockNameById(a.lockId);
       return '<div class="people-row"><b>'+esc(a.text)+'</b>'+(lockName?'<div class="right-badges"><span class="right-badge">'+esc(lockName)+'</span></div>':"")+'<p>'+esc(new Date(a.at).toLocaleString("en-IN"))+
@@ -7130,15 +7177,21 @@ function mkRender(){
   var mirror=mkMirror();
   var hasKey=!!(mkRecord&&mkRecord.privateKey);
   var copiedOnly=!hasKey&&!!(mirror&&mirror.credential);
-  create.hidden=hasKey||copiedOnly;
-  issued.hidden=!hasKey&&!copiedOnly;
+  var removed=!!(mkRecord&&(mkRecord.revoked||mkRecord.serverStatus==="revoked"||mkRecord.serverStatus==="paused"));
+  create.hidden=hasKey||copiedOnly||removed;
+  issued.hidden=!hasKey&&!copiedOnly&&!removed;
   var bleNote=el("myKeyBleNote");
   if(bleNote){bleNote.hidden=!!navigator.bluetooth;bleNote.textContent=navigator.bluetooth?"":mkNoBleText()}
   var bleNote2=el("myKeyBleNoteReady");
   if(bleNote2){bleNote2.hidden=!!navigator.bluetooth;bleNote2.textContent=navigator.bluetooth?"":mkNoBleText()}
   var signinNote=el("myKeySigninNote");
   if(signinNote)signinNote.hidden=!!token();
-  if(hasKey){
+  if(removed){
+    el("myKeyIssuedText").textContent="Your key was removed by the owner. You can no longer enter Main Gate or invite visitors. Please ask the owner if you need access again.";
+    el("myKeyRemaining").textContent="Removed";
+    var rb=el("myKeyOpenBtn");if(rb){rb.disabled=true;rb.textContent="Key removed"}
+    var vt=el("aurumTabVisitor");if(vt)vt.hidden=true;
+  }else if(hasKey){
     var expiry=mkCredentialExpiry(mkRecord);
     el("myKeyIssuedText").textContent="Ready · Main Gate. My Key is held on this phone"+
       (expiry?". Key paper valid until "+new Date(expiry*1000).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"")+
@@ -7151,7 +7204,7 @@ function mkRender(){
     mkStatus("Gate stayed shut. This phone does not hold the private key for this My Key.");
   }
   var recreate=el("myKeyRecreateBtn");
-  if(recreate)recreate.hidden=!copiedOnly&&!(mkRecord&&mkRecord.revoked);
+  if(recreate)recreate.hidden=!copiedOnly;
 }
 function mkLoad(){
   if(!window.indexedDB){mkLoaded=true;mkRender();return Promise.resolve(null)}
@@ -7172,8 +7225,13 @@ function mkSyncStatus(){
     for(var i=0;i<list.length;i++){
       if(String(list[i].id)===String(mkRecord.holderKeyId)){
         mkRecord.serverStatus=list[i].status||"active";
-        if(mkRecord.serverStatus==="paused")mkStatus("This My Key is paused. Resume it below before opening the gate.");
-        if(mkRecord.serverStatus==="revoked"){mkRecord.revoked=true;mkStatus("This My Key was cancelled. It cannot open the gate. Create a new My Key on this phone.");mkRender()}
+        if(mkRecord.serverStatus==="paused"||mkRecord.serverStatus==="revoked"){
+          mkRecord.revoked=true;mkRecord.credential=null;mkRecord.expiresAt=null;
+          mkSaveMirror(mkRecord);mkPut(mkRecord).catch(function(){});
+          mkRender();
+          mkStatus("Your key was removed by the owner. You can no longer enter Main Gate or invite visitors.");
+          var vt2=el("aurumTabVisitor");if(vt2)vt2.hidden=true;
+        }
         return list[i];
       }
     }
@@ -8179,6 +8237,44 @@ function refreshMe(){
     return null;
   }).catch(function(){return null});
 }
+
+/* Revocation propagation to holder phone: refresh membership +
+   holder-key status on open, on return to app, and on Keys tap.
+   Server revoke must never leave this phone claiming Active.
+   Honest limit: an already-issued offline credential may still
+   work at an offline gate until expiry unless revocation reaches
+   the gate; we clear the cached credential here so this phone
+   stops presenting it. */
+function refreshHolderStatus(){
+  if(!hasRealSession())return Promise.resolve(null);
+  return refreshMe().then(function(me){
+    if(!me)return null;
+    var role=primaryRole();
+    if(role==="none"||role==="guard"||role==="admin"){
+      if(mkRecord&&mkRecord.privateKey&&!mkRecord.revoked){
+        mkRecord.revoked=true;mkRecord.serverStatus="revoked";
+        mkRecord.credential=null;mkRecord.expiresAt=null;
+        mkSaveMirror(mkRecord);mkPut(mkRecord).catch(function(){});
+      }
+      applyRoleUi();mkRender();
+      mkStatus("Your key was removed by the owner. You can no longer enter Main Gate or invite visitors.");
+      return me;
+    }
+    applyRoleUi();
+    if(mkRecord&&mkRecord.privateKey)return mkSyncStatus().then(function(){return me});
+    return me;
+  }).catch(function(){return null});
+}
+window.__skRefreshHolderStatus=refreshHolderStatus;
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")refreshHolderStatus();
+});
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("[data-owner-go='keys'],[data-aurum-tab-btn]"):null;
+  if(t)refreshHolderStatus();
+},true);
+setTimeout(function(){refreshHolderStatus()},1200);
+
 function checkMembershipAgain(){
   var st=el("onboardingStatus");
   if(st)st.textContent="Checking…";
@@ -8192,7 +8288,10 @@ function checkMembershipAgain(){
       mkEnsureCredential();
       return;
     }
-    if(st)st.textContent="Not active yet. Please ask the owner to open People Keys, then check again.";
+    if(st)st.textContent=(me&&primaryRole()==="none")
+      ?"Your key was removed by the owner. You can no longer enter Main Gate or invite visitors."
+      :"Not active yet. Please ask the owner to open People Keys, then check again.";
+    if(me&&primaryRole()==="none")refreshHolderStatus();
   });
 }
 function maybeAutoCreateMyKey(){
@@ -8247,9 +8346,18 @@ function renderInviteCard(){
   });
   list.querySelectorAll("[data-forget-invite]").forEach(function(b){
     b.addEventListener("click",function(){
-      savePendingInvites(pendingInvites().filter(function(i){return i.inviteId!==b.getAttribute("data-forget-invite")}));
-      renderInviteCard();
-      inviteStatus("Removed from this list. The invite link itself was not cancelled.");
+      var invId=b.getAttribute("data-forget-invite");
+      var inv=pendingInvites().filter(function(i){return i.inviteId===invId})[0];
+      var who=(inv&&(inv.name||inv.emailHint))||"this person";
+      var ask=window.__skConfirmRemove;
+      var doRemove=function(){
+        savePendingInvites(pendingInvites().filter(function(i){return i.inviteId!==invId}));
+        renderInviteCard();
+        inviteStatus("Removed from this list. The invite link itself was not cancelled.");
+      };
+      if(ask)ask("Remove "+who+" from this list?",
+        "This only removes the waiting row here. The invite link itself is not cancelled.",
+        "Remove from list","Keep in list",doRemove);
     });
   });
 }
@@ -8853,6 +8961,44 @@ body.role-guard #headerSignOutBtn,body.role-admin #headerSignOutBtn{display:none
  #viewPublicBtn,.header-signout{padding:0 7px;font-size:12.5px;margin-left:0;white-space:nowrap}
  .header-signout{border-color:transparent}
 }
+
+/* sk1.141 fix8 27 Dec: ONE owner template My Plot / Alerts / Keys.
+   Same eyebrow, title size, card radius/padding/gaps, gold restraint.
+   Minimal: objective first screen, no huge hero words on activity pages. */
+#view-plot .owner-hero,#view-alerts .alerts-wrap,#view-keys .keys-wrap{max-width:760px;margin-left:auto;margin-right:auto}
+#view-plot .owner-hero{min-height:0!important;border-radius:24px;margin-top:18px}
+#view-plot .owner-hero .hero-in{padding:20px!important}
+#view-plot .hero-badge{display:none!important}
+#view-plot .owner-eyebrow,#view-alerts .alerts-head .eyebrow,#view-keys .keys-head .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:0 0 6px;opacity:.9}
+#view-plot .owner-hero h1,#view-alerts .alerts-head h2,#view-keys .keys-primary h3{font-size:26px!important;line-height:1.15;margin:0 0 6px;font-weight:400}
+#view-plot .greet{font-size:14.5px;color:var(--muted);margin:0}
+#view-plot .where{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
+#view-plot .chips{gap:7px}#view-plot .chip{font-size:12.5px;padding:6px 11px}
+#view-plot .chip.gold{background:rgba(201,164,92,.16)!important;color:#e8cf9a!important;border:1px solid rgba(201,164,92,.5)}
+#view-plot .card,#view-alerts .people-card,#view-keys .people-card,#view-keys .keys-primary{border-radius:22px;padding:20px}
+#view-plot section{margin-top:22px}
+#view-alerts .alerts-wrap{margin-top:18px}
+#view-alerts .alerts-head{margin:0 2px 14px}
+#view-alerts .alerts-head p{font-size:14.5px;line-height:1.5;margin:0;color:var(--muted)}
+#view-alerts .alert-steps,#view-alerts #activitySim,#view-alerts .alerts-extra{display:none!important}
+#view-alerts .people-card{margin-bottom:14px}
+#view-alerts .people-card>.eyebrow,#view-alerts .people-card>h3{display:none!important}
+#view-alerts #intrusionList>p{margin:2px 0;font-size:15px}
+#view-alerts .people-row{border:0;border-top:1px solid var(--line2);border-radius:0;padding:13px 2px;margin:0;background:transparent}
+#view-alerts .people-row b{font-size:15.5px;font-weight:700}
+#view-alerts .people-row p{font-size:13.5px;margin:3px 0 0;color:var(--muted)}
+#view-keys .lock-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:0 0 8px}
+#view-keys .lock-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line2);border-radius:999px;margin:0 0 8px}
+#view-keys .lock-chip{min-height:52px;border:0!important;border-radius:999px;padding:8px 6px;font-size:14.5px;line-height:1.25}
+#view-keys .lock-chip small{display:block;font-size:11.5px;font-weight:700;opacity:.75}
+#view-keys .lock-note{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.45}
+#view-keys .presence-band{font-size:17px!important;font-weight:800;margin:4px 0 2px}
+@media(max-width:560px){#view-plot .card,#view-alerts .people-card,#view-keys .people-card,#view-keys .keys-primary{padding:18px;border-radius:22px}}
+
+.ic-inline{width:16px;height:16px;vertical-align:-3px;margin-right:6px;flex:0 0 auto}
+.aurum-tab b{display:inline-flex;align-items:center;justify-content:center}
+.lock-chip .ic-inline{width:17px;height:17px}
+.right-badge .ic-inline{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
 </style>
 <script id="keys-compact-js">
 (function(){
@@ -8877,7 +9023,7 @@ body.role-guard #headerSignOutBtn,body.role-admin #headerSignOutBtn{display:none
   var anchor=module||document.querySelector(".keys-wrap")||document.body;
   if(document.getElementById("keysPrimary"))return;
   var primary=document.createElement("section");primary.id="keysPrimary";primary.className="keys-primary";
-  primary.innerHTML='<div class="eyebrow">My Key</div><h3>Open your gate</h3><p>Choose a lock, then tap once. Signal strength is not distance.</p><div class="lock-chips" role="group" aria-label="Choose lock"><button type="button" class="lock-chip" id="lockChipGate" aria-pressed="true">Main Gate · Ready</button><button type="button" class="lock-chip" id="lockChipDoor" aria-pressed="false" disabled>Door · Hardware next</button></div><div id="keysPrimaryOpen"></div><div id="keysPrimaryPresence"></div>';
+  primary.innerHTML='<div class="eyebrow">My Key</div><h3>Open your gate</h3><div class="lock-label" id="lockLabel">Which lock?</div><div class="lock-chips" role="group" aria-labelledby="lockLabel"><button type="button" class="lock-chip" id="lockChipGate" aria-pressed="true"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8M20 21V8M4 8h16M8 21V8M12 21V8M16 21V8"/></svg>Main Gate<small>Ready to open</small></button><button type="button" class="lock-chip" id="lockChipDoor" aria-pressed="false" disabled><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M4 21h16"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg>Door<small>Coming soon</small></button></div><p class="lock-note">Main Gate is selected. Ready means the gate reader is online.</p><div id="keysPrimaryOpen"></div><div id="keysPrimaryPresence"></div>';
   if(module&&module.parentNode)module.parentNode.insertBefore(primary,module);else anchor.appendChild(primary);
   var openBtn=document.getElementById("myKeyOpenBtn");
   var openSlot=document.getElementById("keysPrimaryOpen");
