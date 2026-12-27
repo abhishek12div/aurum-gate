@@ -5509,7 +5509,9 @@ var loginSheet=$("#loginSheet");
 /* sk1.133: Owner login is authentication. Visitor Keys only creates
    and sends passes; it never carries the sign-in form. */
 function hasOwnerSession(){
-  try{return !!(localStorage.getItem("aurumOwnerToken")||sessionStorage.getItem("aurumOwnerToken"))}catch(e){return false}
+  var prefix=/^[a-z0-9-]{0,24}$/.test(String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""))?String((window.AURUM_CONFIG||{}).STORAGE_PREFIX||""):"";
+  var key=prefix+"aurumOwnerToken";
+  try{return !!(localStorage.getItem(key)||sessionStorage.getItem(key))}catch(e){return false}
 }
 function enterOwnerHome(view){
   closeSheet();
